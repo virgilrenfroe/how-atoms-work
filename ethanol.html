@@ -228,6 +228,15 @@
     .floor-lab b { font-size: 22vw; }
     .hud { max-height: 34vh; overflow: auto; }
     .lesson .uses { grid-template-columns: minmax(0, 1fr); }
+    /* phones: title and links above the model, readout below it, nothing on top of the atoms */
+    .screen { height: auto; min-height: 0; overflow: visible; overflow-x: clip; display: flex; flex-direction: column; }
+    .top { position: relative; order: 1; left: auto; top: auto; right: auto; padding: max(12px, var(--safe-t)) 18px 10px; pointer-events: auto; }
+    .top .back { display: inline-flex; align-items: center; min-height: 40px; margin: 0 14px 0 0; font-size: 1.05rem; }
+    .back + .back { margin-left: 0; }
+    .stage, #stage { position: relative; order: 2; inset: auto; height: 56svh; min-height: 300px; touch-action: none; }
+    .hud { position: relative; order: 3; left: auto; bottom: auto; width: auto; max-height: none; overflow: visible; padding: 14px 18px 18px; }
+    .floor-lab { display: none; }
+    #err { position: relative; order: 4; left: auto; bottom: auto; padding: 0 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .top, .hud, .floor-lab, .horizon { transform: none !important; }
@@ -654,6 +663,8 @@ function resize() {
   const w = stage.clientWidth || 1;
   const h = stage.clientHeight || 1;
   camera.aspect = w / Math.max(1, h);
+  // wide screens: slide the model right so the title, links and caption on the left stay clear
+  if (w > 900) camera.setViewOffset(w, h, -Math.round(w * 0.13), 0, w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(w, h, isMobile);

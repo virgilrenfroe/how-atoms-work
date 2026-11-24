@@ -57,3 +57,6 @@ footer a, .foot a { color: var(--lime) !important; }
 /* atlas stage (hub lower half): chips and switcher */
 .atlas-hub .chip { border-radius: 999px !important; font-family: var(--font-display) !important; }
 .atlas-hub .chip.on { color: var(--lime) !important; }
+
+/* tap room for fold-out questions and the card guide */
+details > summary { padding-block: 9px; }
