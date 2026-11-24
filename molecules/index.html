@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lab="atoms">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&family=Manrope:wght@400..800&family=Martian+Mono:wght@300..600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <title>115 incredible molecules · How Atoms Work</title>
 <link rel="canonical" href="https://virgilrenfroe.github.io/how-atoms-work/molecules/" />
 <meta name="description" content="A molecule is two or more atoms held together by chemical bonds. A gallery of 115 molecules for intro chemistry: what each one is, and the jobs where people meet it." />
@@ -443,12 +443,18 @@
   }
 </style>
 <link rel="stylesheet" href="../theme.css" />
+  <link rel="stylesheet" href="../sts-system.css" />
 </head>
 <body>
+
+  <nav class="sts-nav">
+    <!-- hall-link: later change href to https://seethesystems.com/labs/ -->
+    <a class="sts-hub" href="../">Back to How Atoms Work</a>
+    <span class="sts-nav-name">How Atoms Work</span>
+  </nav>
 <div class="app">
   <header class="top">
-    <p class="tag">Intro chemistry</p>
-    <nav class="nav">
+<nav class="nav">
       <a href="../index.html">← Atom room</a>
       <a href="../bonds/">How atoms bond</a>
       <a href="../shape/">How molecules shape</a>
@@ -971,5 +977,7 @@ window.addEventListener("hashchange", () => {
   if (byId[id]) openMolecule(id, true);
 });
 </script>
+
+  <footer class="sts-foot">Virgil Renfroe</footer>
 </body>
 </html>
