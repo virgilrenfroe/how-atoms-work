@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lab="atoms">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&family=Manrope:wght@400..800&family=Martian+Mono:wght@300..600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <title>How Atoms Work · H–Og</title>
 <link rel="canonical" href="https://virgilrenfroe.github.io/how-atoms-work/" />
 <meta name="description" content="An atom is the smallest piece of an element that still has that element's chemistry. Tap any element, hydrogen through oganesson, and walk from the atom to the nucleus, the quarks, and the Standard Model." />
@@ -1033,6 +1033,7 @@
   }
 </style>
 <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./sts-system.css" />
 </head>
 <body class="atlas-hub">
 <script>
@@ -1046,13 +1047,18 @@
 })();
 </script>
 
+
+  <nav class="sts-nav">
+    <!-- hall-link: later change href to https://seethesystems.com/labs/ -->
+    <a class="sts-hub" href="index.html">Back to How Atoms Work</a>
+    <span class="sts-nav-name">How Atoms Work</span>
+  </nav>
 <div class="app">
   <header class="top">
     <p class="mega" aria-hidden="true"><span>How</span><span>atoms</span><span>work</span></p>
     <div class="mast-row">
       <div class="mast-copy">
-        <p class="tag">Intro chemistry</p>
-        <p class="teach">Atom structure → nucleus → quarks → Standard Model atlas</p>
+<p class="teach">Atom structure → nucleus → quarks → Standard Model atlas</p>
       </div>
       <nav class="lesson-nav">
         <a class="lesson-door" href="molecules/index.html">115 molecules</a>
@@ -1125,7 +1131,7 @@
               </div>
               <div class="row" id="nucleonPick" hidden role="group" aria-label="Nucleon"></div>
             </div>
-            <p class="hint-atom" id="atomHint">Intro chem · atom structure · Next is the nucleus</p>
+            <p class="hint-atom" id="atomHint">atom structure · Next is the nucleus</p>
             <p class="badge" id="stageBadge" hidden>Bohr-ish · not to scale</p>
           </div>
         </aside>
@@ -2325,7 +2331,7 @@ function syncLadderUi() {
   syncRoomChrome();
   if (!atomHint) return;
   if (st === 'atom' && still) atomHint.textContent = 'Motion is paused so you can read the atom.';
-  else if (st === 'atom') atomHint.textContent = 'Intro chem · atom structure · Next is the nucleus';
+  else if (st === 'atom') atomHint.textContent = 'atom structure · Next is the nucleus';
   else if (st === 'nucleus') atomHint.textContent = 'Nucleus · protons and neutrons only · Next opens quarks';
   else if (st === 'quark') atomHint.textContent = 'Quarks inside one nucleon · Next is the Standard Model door';
   else atomHint.textContent = 'Standard Model atlas · separate room · Esc returns to the quark';
@@ -3126,5 +3132,7 @@ else if (renderer) {
 console.info('[periodic-table-atoms] mass source:', MASS_SOURCE, '· ladder: Atom → Nucleus → Quark → Atlas door');
 </script>
 <script src="./tilt.js"></script>
+
+  <footer class="sts-foot">Virgil Renfroe</footer>
 </body>
 </html>

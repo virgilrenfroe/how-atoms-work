@@ -1031,6 +1031,14 @@
     width: auto !important;
     height: auto !important;
   }
+
+  .atlas-hub header.top { padding-left: 0; padding-right: 0; padding-top: 0; background: transparent; gap: 0; }
+  .atlas-hub header.top .sts-hero { margin: 0 0 0.8rem; }
+  .atlas-hub header.top .mast-row,
+  .atlas-hub header.top .atom-def {
+    padding-left: max(16px, var(--safe-l, 16px));
+    padding-right: max(18px, var(--safe-r, 18px));
+  }
 </style>
 <link rel="stylesheet" href="./theme.css" />
   <link rel="stylesheet" href="./sts-system.css" />
@@ -1055,12 +1063,12 @@
   </nav>
 
   <header class="top">
-    <p class="mega" aria-hidden="true"><span>How</span><span>atoms</span><span>work</span></p>
+    <div class="sts-hero sts-hero-exhibit">
+      <svg class="sts-motif" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="40" ry="16" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(-25 50 50)"/><ellipse cx="50" cy="50" rx="40" ry="16" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(35 50 50)"/><circle cx="50" cy="50" r="7" fill="currentColor"/><circle cx="88" cy="40" r="5" fill="currentColor"/></svg>
+      <h1 class="sts-title"><span>How</span> <span>Atoms</span> <span>Work</span></h1>
+      <p class="sts-lead">Tap an element, hydrogen through oganesson, and step from the atom toward the nucleus.</p>
+    </div>
     <div class="mast-row">
-      <div class="mast-copy">
-        <p class="tag">Intro chemistry</p>
-        <p class="teach">Atom structure → nucleus → quarks → Standard Model atlas</p>
-      </div>
       <nav class="lesson-nav">
         <a class="lesson-door" href="molecules/index.html">115 molecules</a>
         <a class="lesson-door" href="ethanol.html">Ethanol · C₂H₆O</a>
@@ -1132,7 +1140,7 @@
               </div>
               <div class="row" id="nucleonPick" hidden role="group" aria-label="Nucleon"></div>
             </div>
-            <p class="hint-atom" id="atomHint">Intro chem · atom structure · Next is the nucleus</p>
+            <p class="hint-atom" id="atomHint">atom structure · Next is the nucleus</p>
             <p class="badge" id="stageBadge" hidden>Bohr-ish · not to scale</p>
           </div>
         </aside>
@@ -2332,7 +2340,7 @@ function syncLadderUi() {
   syncRoomChrome();
   if (!atomHint) return;
   if (st === 'atom' && still) atomHint.textContent = 'Motion is paused so you can read the atom.';
-  else if (st === 'atom') atomHint.textContent = 'Intro chem · atom structure · Next is the nucleus';
+  else if (st === 'atom') atomHint.textContent = 'atom structure · Next is the nucleus';
   else if (st === 'nucleus') atomHint.textContent = 'Nucleus · protons and neutrons only · Next opens quarks';
   else if (st === 'quark') atomHint.textContent = 'Quarks inside one nucleon · Next is the Standard Model door';
   else atomHint.textContent = 'Standard Model atlas · separate room · Esc returns to the quark';
@@ -3133,5 +3141,7 @@ else if (renderer) {
 console.info('[periodic-table-atoms] mass source:', MASS_SOURCE, '· ladder: Atom → Nucleus → Quark → Atlas door');
 </script>
 <script src="./tilt.js"></script>
+
+  <footer class="sts-foot">Virgil Renfroe</footer>
 </body>
 </html>

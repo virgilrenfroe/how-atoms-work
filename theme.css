@@ -1,9 +1,9 @@
-/* How Atoms Work theme: Persona City-inspired night map. Fonts: Unbounded, Manrope, Martian Mono (all OFL). */
-@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&family=Manrope:wght@400..800&family=Martian+Mono:wght@300..600&display=swap");
+/* How Atoms Work theme: Persona City-inspired night map. Fonts: Bricolage Grotesque, Instrument Sans, Space Mono. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap");
 :root {
-  --font-display: "Unbounded", system-ui, sans-serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
-  --font-mono: "Martian Mono", ui-monospace, monospace;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Instrument Sans", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
   --void: #0a0f3d;
   --pearl: #eef0ff;
   --mute: rgba(238, 240, 255, 0.62);

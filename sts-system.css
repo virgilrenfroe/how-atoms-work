@@ -253,3 +253,95 @@ html[data-lab="samples"] .sts-lessons .num { color: var(--sts-ink); }
 @media (prefers-reduced-motion: reduce) {
   .sts-lessons a, .sts-lessons .name, .sts-motif { transition: none; transform: none !important; }
 }
+
+
+/* —— Lesson / exhibit chrome (lessons pass). Does not require body.sts, so
+   canvases, tables, and specimens keep their own layout CSS. Load this file
+   after each lab's theme.css. */
+
+.sts-hub {
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 0.12rem;
+  white-space: nowrap;
+}
+.sts-hub:hover, .sts-hub:focus-visible { opacity: 0.85; }
+.sts-nav-credit {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-left: auto;
+}
+
+/* Compact hero for interactive hubs so the exhibit still gets the page. */
+.sts-hero-exhibit { min-height: 0; padding: 0.5rem var(--sts-padr) 1.5rem var(--sts-pad); }
+.sts-hero-exhibit .sts-title {
+  font-size: clamp(2.6rem, 13vw, 6.4rem);
+  padding-right: 4.5rem;
+}
+.sts-hero-exhibit .sts-lead { margin-top: 0.85rem; max-width: 36rem; }
+.sts-hero-exhibit .sts-motif { width: 6.2rem; height: 6.2rem; top: 0.1rem; }
+@media (min-width: 900px) {
+  .sts-hero-exhibit { padding: 0.7rem 3vw 1.8rem; min-height: 0; }
+  .sts-hero-exhibit .sts-title { font-size: clamp(4rem, 8vw, 7rem); padding-right: 9rem; }
+  .sts-hero-exhibit .sts-motif { width: 10rem; height: 10rem; right: 3vw; top: 0.6rem; }
+}
+
+/* Map existing lab type tokens onto the locked families (theme.css may set Anton,
+   Unbounded, Fraunces, etc.). Specificity beats :root. */
+html[data-lab] {
+  --display: var(--sts-display);
+  --body: var(--sts-body);
+  --mono: var(--sts-mono);
+  --sans: var(--sts-body);
+  --font-display: var(--sts-display);
+  --font-sans: var(--sts-body);
+  --font-mono: var(--sts-mono);
+  --font-body: var(--sts-body);
+}
+
+/* Hide lab chrome when a lesson is embedded. */
+body.embed .sts-nav,
+body.embed .sts-hero,
+body.embed .sts-foot,
+html.embed .sts-nav,
+html.embed .sts-hero,
+html.embed .sts-foot { display: none !important; }
+
+/* Fixed credit for full-viewport canvas lessons — keeps the document from growing. */
+.sts-foot-overlay {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 18;
+  margin: 0;
+  padding: 0.45rem var(--sts-padr) max(0.55rem, env(safe-area-inset-bottom, 0px)) var(--sts-pad);
+  background: transparent;
+  color: var(--sts-ink);
+  pointer-events: none;
+  text-shadow: 0 0 4px var(--sts-paper), 0 0 10px var(--sts-paper);
+}
+html[data-lab="physics"] .sts-foot-overlay,
+html[data-lab="machines"] .sts-foot-overlay,
+html[data-lab="atoms"] .sts-foot-overlay,
+html[data-lab="soft"] .sts-foot-overlay,
+html[data-lab="samples"] .sts-foot-overlay {
+  color: #fff;
+  text-shadow: 0 0 6px rgba(0,0,0,.55);
+}
+
+html[data-lab="geometry"] body.demo > .top .brand { display: none; }
+
+/* Keep hero titles from inheriting exhibit rules like `h1 span:last-child { color: accent }`. */
+.sts-title span,
+.sts-title span:last-child {
+  color: inherit;
+  padding-left: 0;
+  margin-left: 0;
+}

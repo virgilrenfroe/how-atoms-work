@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lab="atoms">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&family=Manrope:wght@400..800&family=Martian+Mono:wght@300..600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <title>Ethanol · C₂H₆O · How Atoms Work</title>
 <link rel="canonical" href="https://virgilrenfroe.github.io/how-atoms-work/ethanol.html" />
 <meta name="description" content="Ethanol is C2H6O, the alcohol in beer, wine, and spirits: two carbons, six hydrogens, and one oxygen, joined by single bonds." />
@@ -243,15 +243,22 @@
   }
 </style>
 <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./sts-system.css" />
 </head>
 <body>
+
+  <nav class="sts-nav">
+    <!-- hall-link: later change href to https://seethesystems.com/labs/ -->
+    <a class="sts-hub" href="index.html">Back to How Atoms Work</a>
+    <span class="sts-nav-name">How Atoms Work</span>
+  </nav>
 <div class="screen">
 <div class="stage" id="stage">
   <div class="horizon" aria-hidden="true"></div>
   <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </div>
 <header class="top">
-  <p class="tag">Intro chem · molecular structure / bonding</p>
+  <p class="tag">molecular structure / bonding</p>
   <h1><span class="display">C₂H₆O</span><em>ethanol</em></h1>
   <a class="back" href="index.html">← Atom room</a>
   <a class="back" href="bonds/">How atoms bond</a>
@@ -742,5 +749,7 @@ document.addEventListener('visibilitychange', () => {
 
 if (renderer) start();
 </script>
+
+  <footer class="sts-foot">Virgil Renfroe</footer>
 </body>
 </html>
