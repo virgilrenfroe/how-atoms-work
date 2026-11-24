@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&family=Manrope:wght@400..800&family=Martian+Mono:wght@300..600&display=swap" rel="stylesheet" />
 <title>Ethanol · C₂H₆O · How Atoms Work</title>
 <link rel="canonical" href="https://virgilrenfroe.github.io/how-atoms-work/ethanol.html" />
 <meta name="description" content="Ethanol is C2H6O, the alcohol in beer, wine, and spirits: two carbons, six hydrogens, and one oxygen, joined by single bonds." />
@@ -233,6 +233,7 @@
     .top, .hud, .floor-lab, .horizon { transform: none !important; }
   }
 </style>
+<link rel="stylesheet" href="./theme.css" />
 </head>
 <body>
 <div class="screen">
@@ -315,7 +316,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const VOID = 0x140818;
+const VOID = 0x0a0f3d;
 const CPK = { C: 0x909090, H: 0xffffff, O: 0xff0d0d };
 const SATIN = { metalness: 0.32, roughness: 0.45, clearcoat: 0.22, clearcoatRoughness: 0.38 };
 
