@@ -21,10 +21,10 @@
     --font-display: "Bricolage Grotesque", system-ui, sans-serif;
     --font-sans: "Instrument Sans", system-ui, sans-serif;
     --font-mono: "Space Mono", ui-monospace, monospace;
-    --void: #140818;
+    --void: #0a0f3d;
     --pearl: #efe6f2;
     --mute: rgba(239, 230, 242, 0.58);
-    --accent: #ffb36b;
+    --accent: #c8ff3d;
     --line: rgba(239, 230, 242, 0.14);
     --safe-t: env(safe-area-inset-top, 0px);
     --safe-b: env(safe-area-inset-bottom, 0px);
@@ -63,7 +63,7 @@
     font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(255, 179, 107, 0.82);
+    color: rgba(200, 255, 61, 0.82);
   }
   .nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
   .nav a {
@@ -72,7 +72,7 @@
     letter-spacing: -0.04em;
     color: var(--accent);
     text-decoration: none;
-    border-bottom: 1px solid rgba(255, 179, 107, 0.55);
+    border-bottom: 1px solid rgba(200, 255, 61, 0.55);
   }
   .nav a:hover, .nav a:focus-visible { color: var(--pearl); }
   .workspace {
@@ -129,7 +129,7 @@
     font-weight: 400;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(255, 179, 107, 0.78);
+    color: rgba(200, 255, 61, 0.78);
   }
   .blurb {
     margin: 0 0 8px;
@@ -190,7 +190,7 @@
     font-size: 11px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(255, 179, 107, 0.9);
+    color: rgba(200, 255, 61, 0.9);
   }
   .primer .groups { margin: 0; padding: 0; list-style: none; }
   .primer .groups li { margin: 0 0 8px; color: var(--mute); font-size: 0.95rem; line-height: 1.4; }
@@ -219,7 +219,7 @@
     font: inherit;
   }
   .mol:hover, .door:hover, .mol:focus-visible, .door:focus-visible {
-    border-left-color: rgba(255, 179, 107, 0.7);
+    border-left-color: rgba(200, 255, 61, 0.7);
   }
   .mol[aria-current="true"] {
     border-left-color: var(--accent);
@@ -244,7 +244,7 @@
   .meta b {
     display: block;
     font-weight: 400;
-    color: rgba(255, 179, 107, 0.9);
+    color: rgba(200, 255, 61, 0.9);
   }
   .view {
     min-width: 0;
@@ -271,7 +271,7 @@
     bottom: 0;
     height: 42px;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgba(20, 8, 24, 0), rgba(20, 8, 24, 0.94) 72%, #140818);
+    background: linear-gradient(to bottom, rgba(10, 15, 61, 0), rgba(10, 15, 61, 0.94) 72%, #0a0f3d);
     opacity: 0;
   }
   .lesson.is-more::after { opacity: 1; }
@@ -335,7 +335,7 @@
     font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 179, 107, 0.88);
+    color: rgba(200, 255, 61, 0.88);
   }
   .fact .v {
     margin: 6px 0 0;
@@ -366,7 +366,7 @@
     font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 179, 107, 0.88);
+    color: rgba(200, 255, 61, 0.88);
   }
   .teach, .note, .bonds, .pick, .hold {
     margin: 10px 0 0;
@@ -383,7 +383,7 @@
     font-weight: 400;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 179, 107, 0.88);
+    color: rgba(200, 255, 61, 0.88);
   }
   .world p {
     margin: 8px 0 0;
@@ -395,7 +395,7 @@
     font-size: 12px;
     color: var(--mute);
   }
-  .hold { color: rgba(255, 179, 107, 0.9); }
+  .hold { color: rgba(200, 255, 61, 0.9); }
   .swatch { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 10px; }
   .swatch span {
     font-family: var(--font-mono);
@@ -829,7 +829,7 @@ function patternSketch(kind) {
   fig.className = "sketch";
   const svg = svgEl("svg", { viewBox: "0 0 420 150", role: "img" });
   const ink = "rgba(239,230,242,0.88)";
-  const accent = "#ffb36b";
+  const accent = "#c8ff3d";
   if (kind === "graphyne") {
     const title = svgEl("title", {});
     title.textContent = "Predicted graphyne pattern: hexagons joined by a triple-bond link";
