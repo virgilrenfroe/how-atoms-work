@@ -39,3 +39,21 @@ h1, h2 { letter-spacing: -0.03em !important; }
 .atlas-hub .legend { color: var(--mute); }
 @media (prefers-reduced-motion: reduce) { .atlas-hub .ptable { transform: none !important; transition: none; } }
 @media (max-width: 760px) { .atlas-hub .ptable { transform: none; } .atlas-hub .mega { font-size: 15vw; } .atlas-hub .lesson-nav { justify-content: flex-start; } .atlas-hub .mast-row { flex-direction: column; align-items: flex-start; } }
+
+/* ================= lesson pages: lime / sky / pink night map ================= */
+body:not(.atlas-hub) .kicker { color: var(--lime) !important; }
+h1 .hot { color: var(--pink) !important; }
+.num { -webkit-text-stroke-color: var(--lime) !important; }
+.real { background: var(--lime) !important; color: var(--void) !important; position: relative; }
+.real::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: linear-gradient(90deg, var(--sky), var(--pink)); }
+.shape-card { border-radius: 18px !important; border: 1.5px solid rgba(99, 230, 255, .35) !important; background: rgba(7, 11, 46, .7) !important; }
+.shape-card .ang { color: var(--lime) !important; }
+.stage .lbl.angle { color: var(--pink) !important; }
+.steps button { border-radius: 999px !important; font-family: var(--font-mono) !important; }
+.steps button[aria-pressed="true"] { background: var(--lime) !important; border-color: var(--lime) !important; color: var(--void) !important; }
+.steps button:focus-visible { outline-color: var(--pink) !important; }
+details summary { cursor: pointer; }
+footer a, .foot a { color: var(--lime) !important; }
+/* atlas stage (hub lower half): chips and switcher */
+.atlas-hub .chip { border-radius: 999px !important; font-family: var(--font-display) !important; }
+.atlas-hub .chip.on { color: var(--lime) !important; }
