@@ -29,7 +29,7 @@ Query params:
 
 Local three r170 via `./vendor/three/` import map.
 
-## Chemistry (Virgil)
+## Chemistry
 
 | Quantity | Rule |
 |----------|------|

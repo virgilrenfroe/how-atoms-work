@@ -1,10 +1,9 @@
 # How Atoms Work
 
-Intro chemistry · atom structure → nucleus → quarks → Standard Model atlas — by Virgil Renfroe.
+Intro chemistry · atom structure → nucleus → quarks → Standard Model atlas.
 
-**Live:** https://virgilrenfroe.github.io/how-atoms-work/
+**Live:** https://seethesystems.com/how-atoms-work/
 
-Repo: https://github.com/virgilrenfroe/how-atoms-work
 
 Railway is a deploy preview only, not the public share link: https://how-atoms-work-production.up.railway.app/
 
@@ -47,5 +46,5 @@ Open http://localhost:8877/
 - three.js r170, local import map (`vendor/three`)
 - Google Fonts: Bricolage Grotesque, Instrument Sans, Space Mono
 - No backend
-- Public site: GitHub Pages at https://virgilrenfroe.github.io/how-atoms-work/
+- Public site: GitHub Pages at https://seethesystems.com/how-atoms-work/
 - Railway (Caddy static) is a deploy preview, not the featured link
