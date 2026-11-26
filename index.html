@@ -6,22 +6,64 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<title>How Atoms Work · H–Og</title>
-<link rel="canonical" href="https://virgilrenfroe.github.io/how-atoms-work/" />
-<meta name="description" content="An atom is the smallest piece of an element that still has that element's chemistry. Tap any element, hydrogen through oganesson, and walk from the atom to the nucleus, the quarks, and the Standard Model." />
-<meta property="og:title" content="How Atoms Work" />
-<meta property="og:description" content="An atom is the smallest piece of an element that still has that element's chemistry. Tap any element, hydrogen through oganesson, and walk from the atom to the nucleus, the quarks, and the Standard Model." />
+<title>Interactive Periodic Table & Atom Builder · How Atoms Work</title>
+<link rel="canonical" href="https://seethesystems.com/how-atoms-work/" />
+<meta name="description" content="A free interactive chemistry lab for middle school: build any of 118 atoms, then explore chemical bonding and molecular shapes in 3D. No sign-in needed." />
+<meta property="og:site_name" content="See the Systems" />
+<meta property="og:title" content="How Atoms Work · an interactive periodic table and chemistry lab" />
+<meta property="og:description" content="Tap any of 118 elements to build its atom, step into the nucleus and quarks, then see how atoms bond, how molecules take shape, and how acids and bases work." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://virgilrenfroe.github.io/how-atoms-work/" />
-<meta property="og:image" content="https://virgilrenfroe.github.io/how-atoms-work/og.png" />
+<meta property="og:url" content="https://seethesystems.com/how-atoms-work/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://seethesystems.com/how-atoms-work/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="628" />
 <meta property="og:image:alt" content="How Atoms Work. The periodic table, for intro chemistry." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="How Atoms Work" />
-<meta name="twitter:description" content="An atom is the smallest piece of an element that still has that element's chemistry. Tap any element, hydrogen through oganesson, and walk from the atom to the nucleus, the quarks, and the Standard Model." />
-<meta name="twitter:image" content="https://virgilrenfroe.github.io/how-atoms-work/og.png" />
+<meta name="twitter:title" content="How Atoms Work · an interactive periodic table and chemistry lab" />
+<meta name="twitter:description" content="Tap any of 118 elements to build its atom, step into the nucleus and quarks, then see how atoms bond, how molecules take shape, and how acids and bases work." />
+<meta name="twitter:image" content="https://seethesystems.com/how-atoms-work/og.png" />
 <meta name="twitter:image:alt" content="How Atoms Work. The periodic table, for intro chemistry." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "How Atoms Work",
+  "alternateName": "Interactive periodic table and atom builder",
+  "url": "https://seethesystems.com/how-atoms-work/",
+  "description": "A free interactive chemistry lab for middle school: build any of 118 atoms, then explore chemical bonding and molecular shapes in 3D. No sign-in needed.",
+  "image": "https://seethesystems.com/how-atoms-work/og.png",
+  "inLanguage": "en",
+  "learningResourceType": ["Interactive resource", "Simulation", "Lesson"],
+  "educationalLevel": "Middle school",
+  "typicalAgeRange": "11-14",
+  "audience": [
+    { "@type": "EducationalAudience", "educationalRole": "student" },
+    { "@type": "EducationalAudience", "educationalRole": "teacher" },
+    { "@type": "EducationalAudience", "educationalRole": "parent" }
+  ],
+  "teaches": [
+    "Atomic structure: protons, neutrons and electrons",
+    "Electron configuration and electron shells",
+    "Nucleons and quarks",
+    "The Standard Model of particle physics",
+    "Ionic, covalent and polar covalent bonds",
+    "Molecular geometry and VSEPR",
+    "Acids, bases, neutralization and pH"
+  ],
+  "isAccessibleForFree": true,
+  "conditionsOfAccess": "Free to use in a web browser. No account or sign-in needed.",
+  "author": { "@type": "Person", "name": "Virgil Renfroe", "url": "https://seethesystems.com/" },
+  "isPartOf": { "@type": "WebSite", "name": "See the Systems", "url": "https://seethesystems.com/" },
+  "hasPart": [
+    { "@type": "LearningResource", "name": "How atoms bond", "url": "https://seethesystems.com/how-atoms-work/bonds/" },
+    { "@type": "LearningResource", "name": "How molecules shape", "url": "https://seethesystems.com/how-atoms-work/shape/" },
+    { "@type": "LearningResource", "name": "How acids and bases work", "url": "https://seethesystems.com/how-atoms-work/acids/" },
+    { "@type": "LearningResource", "name": "115 incredible molecules", "url": "https://seethesystems.com/how-atoms-work/molecules/" },
+    { "@type": "LearningResource", "name": "Ethanol, C2H6O", "url": "https://seethesystems.com/how-atoms-work/ethanol.html" }
+  ]
+}
+</script>
 <style>
   :root {
     --font-display: "Bricolage Grotesque", system-ui, sans-serif;
@@ -940,6 +982,17 @@
     font-size: 1.05rem;
     line-height: 1.55;
   }
+  .guide h3 {
+    margin: 26px 0 10px;
+    font-family: var(--font-display);
+    font-weight: 520;
+    letter-spacing: -0.03em;
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  }
+  .guide .about-list { margin: 0 0 14px; padding-left: 1.1em; max-width: 68ch; }
+  .guide .about-list li { margin: 0 0 10px; font-size: 1.05rem; line-height: 1.55; }
+  .guide .about-list b { color: var(--pearl); }
+  .guide .about-list a, .guide p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(200, 255, 61, 0.55); }
   .guide .uses {
     list-style: none;
     margin: 0 0 8px;
@@ -1225,6 +1278,22 @@
     <noscript>
       <p>Scripts draw the periodic table and the atom, and they fill the note under the model after you tap an element. The definition at the top, and the six jobs above, are on the page without a script.</p>
     </noscript>
+  </section>
+  <section class="guide" id="about-this-lab" aria-labelledby="about-h">
+    <p class="kicker">About this lab</p>
+    <h2 id="about-h">An interactive periodic table you can step inside</h2>
+    <p>How Atoms Work is a free interactive chemistry lab for curious middle school students, roughly ages 11 to 14, and for the parents and teachers who help them. It runs in a web browser on a laptop or a phone, with no account or sign-in.</p>
+    <h3>What it does</h3>
+    <ul class="about-list">
+      <li><b>Atom builder.</b> Tap any of the 118 elements, hydrogen through oganesson. The atom is built from its numbers: protons equal the atomic number, neutrons equal the rounded mass minus that number, and electrons sit on their shells. The readout shows the electron configuration, such as 1s² 2s² 2p² for carbon.</li>
+      <li><b>Into the nucleus.</b> Step from the atom to the nucleus, then into one proton (up, up, down) or neutron (up, down, down), then through a door to a Standard Model room with quarks, leptons, bosons, the Higgs and mesons.</li>
+      <li><b>Chemical bonding simulation.</b> <a href="bonds/">How atoms bond</a> shows sodium handing its electron to chlorine and the ions stacking into salt, then shared pairs in H₂, CH₄, O₂ and N₂, then the uneven sharing that makes water polar.</li>
+      <li><b>Molecular geometry and VSEPR.</b> <a href="shape/">How molecules shape</a> turns five molecules in 3D, from linear CO₂ to bent water, with lone pairs and measured bond angles.</li>
+      <li><b>Acids and bases.</b> <a href="acids/">How acids and bases work</a> shows a proton moving from an acid to water, neutralization, strong versus weak acids, and what pH counts.</li>
+      <li><b>115 molecules.</b> A <a href="molecules/index.html">gallery</a> of molecules that changed medicine, materials and daily life, each with a short card and, where it makes sense, a 3D model you can turn.</li>
+    </ul>
+    <h3>How it was made</h3>
+    <p>Every number on screen comes from a published source: IUPAC atomic weights, PubChem 3D structures, NIST bond lengths and angles, and standard tables for electronegativity and ion sizes. Small build scripts copy that data into the lab rather than typing it by hand. Check scripts then confirm that each formula matches its atoms, every atom has the right number of bonds, and the model bond lengths and angles sit close to the measured values: within 0.03 Å and 1° in the bonding lesson, and within 0.04 Å and 1.5° in the shape and acids lessons. A lesson ships only when those checks pass. Virgil Renfroe designed the lessons and directed AI coding agents to build them.</p>
   </section>
 </div>
 
