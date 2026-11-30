@@ -39,6 +39,14 @@ Query params (either HTML page):
 - `?embed=1` — chrome-less stage (defaults to C if no el/z)
 - `?still=1` — static pose (also respects `prefers-reduced-motion`)
 
+## Checks
+
+Formula and data checks must pass before a release. They import the same geometry the pages draw, and each check names its source and tolerance. A failing check fails the Docker build, so Railway will not deploy.
+
+```bash
+npm run check
+```
+
 ## Local
 
 ```bash
