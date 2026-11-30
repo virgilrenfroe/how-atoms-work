@@ -4,7 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GEOMETRY } from './geometry.js';
 
 // ---------- constants (chemistry values are cited in NOTES.md) ----------
-const VOID = 0x1d0c23;
+const VOID = 0x070b2e;
 const COLORS = { H: 0xffffff, C: 0x55555c, O: 0xff0d0d };
 const ATOM_DRAW = { H: 0.26, C: 0.34, O: 0.33 };
 const MOL_SCALE = 1.55;
@@ -104,7 +104,7 @@ function makeStage(el) {
   } else {
     renderer.domElement.style.touchAction = 'pan-y';
   }
-  const st = { el, renderer, scene, camera, controls, labels: [], visible: false, fit: { w: 6, h: 5 }, update: null, size: [1, 1] };
+  const st = { el, renderer, scene, camera, controls, labels: [], visible: false, fit: { w: 6, h: 5 }, fitMargin: 1.2, look: new THREE.Vector3(), update: null, size: [1, 1] };
   st.label = (text, cls = '') => {
     const d = document.createElement('span');
     d.className = 'lbl ' + cls;
@@ -119,17 +119,20 @@ function makeStage(el) {
     st.size = [w, h];
     camera.aspect = w / h;
     renderer.setSize(w, h, isMobile);
-    st.refit();
+    if (st.onResizeFit) st.onResizeFit();
+    else st.refit();
   };
   st.refit = () => {
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const dist = Math.max(st.fit.h / t, st.fit.w / (t * camera.aspect)) * 1.2;
-    const dir = camera.position.clone().sub(controls ? controls.target : new THREE.Vector3());
+    const dist = Math.max(st.fit.h / t, st.fit.w / (t * camera.aspect)) * st.fitMargin;
+    const target = st.look;
+    const dir = camera.position.clone().sub(controls ? controls.target.clone() : target.clone());
     if (dir.lengthSq() < 1e-6) dir.set(0, 0.1, 1);
-    camera.position.copy(dir.normalize().multiplyScalar(dist));
+    camera.position.copy(target).add(dir.normalize().multiplyScalar(dist));
     camera.near = dist / 20; camera.far = dist * 6;
     camera.updateProjectionMatrix();
-    if (controls) controls.update();
+    if (controls) { controls.target.copy(target); controls.update(); }
+    else camera.lookAt(target);
   };
   const v = new THREE.Vector3();
   st.render = () => {
@@ -273,15 +276,45 @@ function buildMorphScene(st, config) {
     prodBonds.push(b);
   }
 
-  // Side labels
-  const leftAnchor = new THREE.Object3D();
-  leftAnchor.position.set(-3.2, 2.6, 0);
-  root.add(leftAnchor);
-  const rightAnchor = new THREE.Object3D();
-  rightAnchor.position.set(3.2, 2.6, 0);
-  root.add(rightAnchor);
-  const lblL = st.label(config.leftTitle, 'big'); lblL.obj = leftAnchor;
-  const lblR = st.label(config.rightTitle, 'big'); lblR.obj = rightAnchor;
+  // Step title lives in a HUD at the top of the stage, not over the molecules.
+  const hud = document.createElement('div');
+  hud.className = 'stage-hud';
+  hud.setAttribute('aria-hidden', 'true');
+  st.el.appendChild(hud);
+  const narrow = () => window.matchMedia('(max-width: 860px)').matches;
+  function pointsForStep(s) {
+    if (s === 0) return pairs.map((p) => p.from);
+    if (s === 2) return pairs.map((p) => p.to);
+    return [...pairs.map((p) => p.from), ...pairs.map((p) => p.to)];
+  }
+  function fitToStep(s) {
+    const pts = pointsForStep(s);
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (const p of pts) {
+      minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+      minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
+      minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z);
+    }
+    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, cz = (minZ + maxZ) / 2;
+    let maxR = 0;
+    for (const p of pts) maxR = Math.max(maxR, Math.hypot(p.x - cx, p.z - cz));
+    const w = Math.max(maxX - minX, maxR * 2);
+    const h = maxY - minY;
+    const n = narrow();
+    // Park the cluster on the spin axis so a tight frame still has room to rotate.
+    root.position.set(-cx, -cy, -cz);
+    st.fit = {
+      w: Math.max(n ? 2.2 : 3.2, w + (n ? 0.85 : 1.5)),
+      h: Math.max(n ? 2.4 : 3.0, h + (n ? 1.55 : 1.9)),
+    };
+    st.fitMargin = n ? 1.04 : 1.12;
+    st.look.set(0, n ? -0.12 : -0.04, 0);
+    st.refit();
+  }
+  function setHud(s, u = null) {
+    const phase = u == null ? s : (u < 0.45 ? 0 : u > 0.55 ? 2 : 1);
+    hud.textContent = phase === 0 ? config.leftTitle : phase === 2 ? config.rightTitle : 'Rearranging';
+  }
 
   let step = 0;
   let morph = 0; // 0 reactants, 1 products
@@ -308,10 +341,7 @@ function buildMorphScene(st, config) {
     const prodOp = u > 0.55 ? (u - 0.55) / 0.45 : 0;
     setBondOpacity(reactBonds, reactOp);
     setBondOpacity(prodBonds, prodOp);
-    lblL.on = u < 0.55;
-    lblR.on = u > 0.45;
-    lblL.el.style.opacity = String(Math.max(0, 1 - u * 1.6));
-    lblR.el.style.opacity = String(Math.max(0, (u - 0.35) / 0.65));
+    setHud(step, u);
   }
 
   function setStep(s) {
@@ -327,16 +357,10 @@ function buildMorphScene(st, config) {
     } else {
       anim = { from: morph, to: target, t: 0, dur: s === 1 ? 1.1 : 0.85 };
     }
-    // fit box
-    const all = [...pairs.map((p) => p.from), ...pairs.map((p) => p.to)];
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const p of all) {
-      minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
-      minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
-    }
-    st.fit = { w: Math.max(5, maxX - minX + 2.5), h: Math.max(4, maxY - minY + 2.8) };
-    st.refit();
+    setHud(s);
+    fitToStep(s);
   }
+  st.onResizeFit = () => fitToStep(step);
 
   st.setStep = setStep;
   st.update = (dt) => {

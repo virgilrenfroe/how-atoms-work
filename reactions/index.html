@@ -1,27 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lab="atoms">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="How chemical reactions happen: atoms rearrange, mass is conserved, and equations balance. An intro chemistry lesson for students and teachers." />
+<meta name="description" content="How chemical reactions happen: atoms rearrange, mass is conserved, and equations balance. An accelerated high school lesson for honors and AP-ready students and teachers." />
+<link rel="canonical" href="https://seethesystems.com/how-atoms-work/reactions/" />
+<meta property="og:title" content="How Reactions Happen · How Atoms Work" />
+<meta property="og:description" content="A reaction rearranges atoms. It does not create them or destroy them. Conservation, combustion, decomposition, and balancing for accelerated high school." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://seethesystems.com/how-atoms-work/reactions/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="How Reactions Happen · How Atoms Work" />
+<meta name="twitter:description" content="A reaction rearranges atoms. It does not create them or destroy them. Conservation, combustion, decomposition, and balancing for accelerated high school." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <title>How Reactions Happen · Conservation and balancing · How Atoms Work</title>
 <style>
   :root {
     --font-display: "Bricolage Grotesque", system-ui, sans-serif;
     --font-sans: "Instrument Sans", system-ui, sans-serif;
     --font-mono: "Space Mono", ui-monospace, monospace;
-    --void: #140818;
-    --void-2: #1d0c23;
-    --pearl: #efe6f2;
-    --mute: rgba(239, 230, 242, 0.66);
-    --line: rgba(239, 230, 242, 0.18);
-    --proton: #ff6b3d;
-    --electron: #5fd6c6;
-    --ok: #5fd6c6;
-    --bad: #ff6b3d;
+    --void: #0a0f3d;
+    --void-2: #070b2e;
+    --pearl: #eef0ff;
+    --mute: rgba(238, 240, 255, 0.62);
+    --line: rgba(200, 255, 61, 0.16);
+    --proton: #ff5fa2;
+    --electron: #63e6ff;
+    --ok: #c8ff3d;
+    --bad: #ff5fa2;
+    --lime: #c8ff3d;
+    --pink: #ff5fa2;
+    --sky: #63e6ff;
     --o: #ff2a2a;
     --h: #ffffff;
     --c: #6b6b72;
@@ -34,6 +45,7 @@
     font-family: var(--font-sans); font-size: 18px; line-height: 1.55;
     -webkit-text-size-adjust: 100%;
   }
+  .sts-nav, header.mast, main, footer.sts-foot { position: relative; z-index: 1; }
   a { color: inherit; }
   sub, sup { line-height: 0; }
 
@@ -132,10 +144,17 @@
   .stage .lbl {
     position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
     font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--pearl);
-    transform: translate(-50%, -50%); text-shadow: 0 1px 6px rgba(20, 8, 24, 0.9);
+    transform: translate(-50%, -50%); text-shadow: 0 1px 6px rgba(10, 15, 61, 0.9);
   }
   .stage .lbl.big { font-family: var(--font-display); font-size: clamp(18px, 2vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
-  .stage .lbl.atom { font-size: 12px; color: var(--void); background: rgba(239, 230, 242, 0.88); padding: 1px 5px; border-radius: 4px; text-shadow: none; }
+  .stage .lbl.atom { font-size: 12px; color: var(--void); background: rgba(238, 240, 255, 0.88); padding: 1px 5px; border-radius: 4px; text-shadow: none; }
+  .stage-hud {
+    position: absolute; left: 0; right: 0; top: 16px; z-index: 2; pointer-events: none;
+    text-align: center;
+    font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime, #c8ff3d);
+    text-shadow: 0 1px 8px rgba(10, 15, 61, 0.95);
+  }
   .stage .tick { position: absolute; width: 18px; height: 18px; border: 0 solid var(--pearl); opacity: 0.6; pointer-events: none; }
   .stage .tick.a { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
   .stage .tick.b { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
@@ -155,7 +174,7 @@
     font: 700 16px/1 var(--font-mono); color: var(--pearl); background: transparent; border: 0;
     width: 40px; height: 44px; cursor: pointer;
   }
-  .coef button:hover, .coef button:focus-visible { background: rgba(239, 230, 242, 0.12); }
+  .coef button:hover, .coef button:focus-visible { background: rgba(238, 240, 255, 0.12); }
   .coef button:focus-visible { outline: 3px solid var(--proton); outline-offset: -3px; }
   .coef .val {
     min-width: 2.2ch; text-align: center; font-weight: 700; padding: 0 4px;
@@ -174,7 +193,7 @@
   }
   .types article { padding: 18px 22px 18px 0; border-right: 1px solid var(--line); }
   .types article:last-child { border-right: 0; padding-right: 0; }
-  .types .who { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--proton); display: block; margin-bottom: 8px; }
+  .types .who { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime); display: block; margin-bottom: 8px; }
   .types h3 { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.02em; margin: 0 0 10px; line-height: 1.05; }
   .types p { margin: 0; max-width: 36ch; color: var(--mute); }
 
@@ -192,7 +211,7 @@
   details:last-child { border-bottom: 1px solid var(--line); }
   summary { cursor: pointer; font-weight: 600; font-size: 19px; }
   details p { margin: 10px 0 0; color: var(--mute); max-width: 60ch; }
-  .sources { padding: 28px var(--pad) 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute); }
+  .sources { padding: 28px var(--pad) 72px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute); }
   .sources h3 { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pearl); margin: 0 0 10px; }
   .sources ul { margin: 0; padding-left: 18px; }
   .sources li { margin: 4px 0; overflow-wrap: anywhere; }
@@ -212,6 +231,8 @@
     .chapter.flip .copy { order: 0; }
     .stage-col { position: static; }
     .stage { height: clamp(360px, 62vh, 540px); }
+    .stage-hud { font-size: 12px; top: 12px; }
+    .stage .lbl.atom { display: none !important; }
     .uses { grid-template-columns: minmax(0, 1fr); }
     h1 .hot { padding-left: 0.35em; }
     .say { min-height: 0; }
@@ -225,22 +246,31 @@
   }
 }
 </script>
+<link rel="stylesheet" href="../theme.css" />
+  <link rel="stylesheet" href="../sts-system.css" />
 </head>
 <body>
+
+  <nav class="sts-nav">
+    <a class="sts-hub" href="../">Back to How Atoms Work</a>
+    <span class="sts-nav-name">How Atoms Work</span>
+  </nav>
 <header class="mast">
   <a class="home" href="../">How Atoms Work</a>
   <nav aria-label="Lessons">
     <a href="../">Periodic table</a>
+    <a href="../bonds/">How atoms bond</a>
+    <a href="../shape/">How molecules shape</a>
+    <a href="../acids/">Acids and bases</a>
     <a href="../molecules/index.html">Molecules</a>
-    <a href="../bonds/">Bonds</a>
-    <a href="../shape/">Shape</a>
+    <a href="../ethanol.html">Ethanol</a>
   </nav>
 </header>
 
 <main>
 <section class="hero">
   <div>
-    <p class="kicker">Intro chemistry · Chemical reactions</p>
+    <p class="kicker">Accelerated high school · Chemical reactions</p>
     <h1>How reactions <span class="hot">happen</span></h1>
   </div>
   <div>
@@ -449,5 +479,7 @@
 </main>
 
 <script type="module" src="./reactions.js"></script>
+
+  <footer class="sts-foot"><a href="https://seethesystems.com/labs/">See the Systems</a></footer>
 </body>
 </html>
