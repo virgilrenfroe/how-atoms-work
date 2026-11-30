@@ -1,6 +1,18 @@
+# Formula and data checks run first. A failing check fails the build,
+# so Railway will not deploy a wrong formula.
+FROM node:22-alpine AS check
+WORKDIR /src
+COPY package.json check-all.mjs ./
+COPY bonds ./bonds
+COPY shape ./shape
+COPY acids ./acids
+COPY reactions ./reactions
+COPY molecules ./molecules
+RUN node check-all.mjs
+
 FROM caddy:2-alpine
 COPY Caddyfile /etc/caddy/Caddyfile
-COPY *.html *.js /srv/
+COPY *.html *.js *.css /srv/
 COPY og.png /srv/og.png
 COPY NOTES.md README.md .nojekyll /srv/
 COPY molecules /srv/molecules
