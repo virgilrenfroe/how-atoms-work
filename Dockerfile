@@ -8,9 +8,11 @@ COPY shape ./shape
 COPY acids ./acids
 COPY reactions ./reactions
 COPY molecules ./molecules
-RUN node check-all.mjs
+RUN node check-all.mjs && echo passed > /check-ok
 
 FROM caddy:2-alpine
+# Copy the stamp so this image cannot be built unless the checks passed.
+COPY --from=check /check-ok /srv/.check-ok
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY *.html *.js *.css /srv/
 COPY og.png /srv/og.png
