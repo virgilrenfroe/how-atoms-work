@@ -1,21 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lab="atoms">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <title>Ethanol · C₂H₆O · How Atoms Work</title>
+<link rel="canonical" href="https://seethesystems.com/how-atoms-work/ethanol.html" />
+<meta name="description" content="Ethanol is C2H6O, the alcohol in beer, wine, and spirits: two carbons, six hydrogens, and one oxygen, joined by single bonds." />
+<meta property="og:title" content="Ethanol · C₂H₆O · How Atoms Work" />
+<meta property="og:description" content="Ethanol is C2H6O, the alcohol in beer, wine, and spirits: two carbons, six hydrogens, and one oxygen, joined by single bonds." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://seethesystems.com/how-atoms-work/ethanol.html" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Ethanol · C₂H₆O · How Atoms Work" />
+<meta name="twitter:description" content="Ethanol is C2H6O, the alcohol in beer, wine, and spirits: two carbons, six hydrogens, and one oxygen, joined by single bonds." />
 <style>
   :root {
     --font-display: "Bricolage Grotesque", system-ui, sans-serif;
     --font-sans: "Instrument Sans", system-ui, sans-serif;
     --font-mono: "Space Mono", ui-monospace, monospace;
-    --void: #140818;
+    --void: #0a0f3d;
     --pearl: #efe6f2;
     --mute: rgba(239, 230, 242, 0.58);
-    --accent: #ffb36b;
+    --accent: #c8ff3d;
     --px: 0;
     --py: 0;
     --safe-t: env(safe-area-inset-top, 0px);
@@ -25,11 +34,17 @@
   }
   * { box-sizing: border-box; }
   html, body {
-    margin: 0; height: 100%;
+    margin: 0; min-height: 100%;
     background: var(--void); color: var(--pearl);
     font-family: var(--font-sans);
   }
-  body { overflow: hidden; }
+  body { overflow-x: hidden; overflow-y: auto; }
+  .screen {
+    position: relative;
+    height: 100dvh;
+    min-height: 560px;
+    overflow: hidden;
+  }
   .stage { position: absolute; inset: 0; }
   #stage { position: absolute; inset: 0; }
   #stage canvas {
@@ -72,7 +87,7 @@
   .tag {
     margin: 0 0 4px;
     font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em;
-    text-transform: uppercase; color: rgba(255, 179, 107, 0.82);
+    text-transform: uppercase; color: rgba(200, 255, 61, 0.82);
   }
   h1 {
     margin: 0;
@@ -87,6 +102,68 @@
     letter-spacing: -0.04em; padding-bottom: 0.7rem; max-width: 8ch;
   }
   .back + .back { margin-left: 16px; }
+  .def {
+    margin: 14px 0 0;
+    max-width: 36ch;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    color: var(--pearl);
+  }
+  .lesson {
+    padding: 36px max(18px, var(--safe-r)) 64px max(18px, var(--safe-l));
+    border-top: 1px solid rgba(239, 230, 242, 0.14);
+    background: #0a0f3d;
+  }
+  .lesson h2 {
+    margin: 28px 0 12px;
+    font-family: var(--font-display);
+    font-weight: 520;
+    letter-spacing: -0.05em;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 0.92;
+  }
+  .lesson h2:first-of-type { margin-top: 0; }
+  .lesson .kicker {
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(200, 255, 61, 0.82);
+  }
+  .lesson p { margin: 0 0 14px; max-width: 68ch; font-size: 1.05rem; line-height: 1.55; }
+  .lesson .uses {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 36px;
+    max-width: 1100px;
+  }
+  .lesson .uses li { border-top: 1px solid rgba(239, 230, 242, 0.18); padding: 12px 0 16px; }
+  .lesson .who {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(200, 255, 61, 0.9);
+  }
+  .lesson .what {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.15rem;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+  .lesson details { border-top: 1px solid rgba(239, 230, 242, 0.18); padding: 12px 0; max-width: 72ch; }
+  .lesson details:last-of-type { border-bottom: 1px solid rgba(239, 230, 242, 0.18); }
+  .lesson summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; }
+  .lesson details p { color: rgba(239, 230, 242, 0.72); margin: 8px 0 0; }
+  .lesson .more { margin: 22px 0 0; font-family: var(--font-mono); font-size: 12px; line-height: 1.7; }
+  .lesson a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(200, 255, 61, 0.55); }
   .back {
     pointer-events: auto;
     display: inline-block;
@@ -96,7 +173,7 @@
     letter-spacing: -0.04em;
     color: var(--accent);
     text-decoration: none;
-    border-bottom: 1px solid rgba(255,179,107,0.55);
+    border-bottom: 1px solid rgba(200, 255, 61,0.55);
   }
   .hud {
     position: absolute; z-index: 4;
@@ -150,22 +227,44 @@
     h1 .display { font-size: clamp(3.2rem, 18vw, 4.6rem); }
     .floor-lab b { font-size: 22vw; }
     .hud { max-height: 34vh; overflow: auto; }
+    .lesson .uses { grid-template-columns: minmax(0, 1fr); }
+    /* phones: title and links above the model, readout below it, nothing on top of the atoms */
+    .screen { height: auto; min-height: 0; overflow: visible; overflow-x: clip; display: flex; flex-direction: column; }
+    .top { position: relative; order: 1; left: auto; top: auto; right: auto; padding: max(12px, var(--safe-t)) 18px 10px; pointer-events: auto; }
+    .top .back { display: inline-flex; align-items: center; min-height: 40px; margin: 0 14px 0 0; font-size: 1.05rem; }
+    .back + .back { margin-left: 0; }
+    .stage, #stage { position: relative; order: 2; inset: auto; height: 56svh; min-height: 300px; touch-action: none; }
+    .hud { position: relative; order: 3; left: auto; bottom: auto; width: auto; max-height: none; overflow: visible; padding: 14px 18px 18px; }
+    .floor-lab { display: none; }
+    #err { position: relative; order: 4; left: auto; bottom: auto; padding: 0 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .top, .hud, .floor-lab, .horizon { transform: none !important; }
   }
 </style>
+<link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./sts-system.css" />
 </head>
 <body>
+
+  <nav class="sts-nav">
+    <!-- hall-link: later change href to https://seethesystems.com/labs/ -->
+    <a class="sts-hub" href="index.html">Back to How Atoms Work</a>
+    <span class="sts-nav-name">How Atoms Work</span>
+  </nav>
+<div class="screen">
 <div class="stage" id="stage">
   <div class="horizon" aria-hidden="true"></div>
   <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </div>
 <header class="top">
-  <p class="tag">Intro chem · molecular structure / bonding</p>
+  <p class="tag">molecular structure / bonding</p>
   <h1><span class="display">C₂H₆O</span><em>ethanol</em></h1>
   <a class="back" href="index.html">← Atom room</a>
+  <a class="back" href="bonds/">How atoms bond</a>
+  <a class="back" href="shape/">How molecules shape</a>
   <a class="back" href="molecules/index.html">115 molecules</a>
+  <p class="def">Ethanol is the alcohol in beer, wine, and spirits: two carbon atoms, six hydrogens, and one oxygen, joined by single bonds.</p>
 </header>
 <div class="floor-lab" aria-hidden="true"><span>molecule floor</span><b>C₂H₆O</b></div>
 <div class="hud">
@@ -179,6 +278,47 @@
   </div>
 </div>
 <div id="err" role="status"></div>
+</div>
+<main class="lesson">
+  <p class="kicker">The model on this page</p>
+  <h2>What you are looking at</h2>
+  <p>The drawing is the anti conformer, staggered. There are eight single bonds: one C–C, one C–O, five C–H, and one O–H. C–C is 1.512 Å, C–O is 1.431 Å, C–H is 1.096 Å, and O–H is 0.971 Å. The angle at each carbon is tetrahedral. The angle C–O–H is 108.5°. The H–O–C–C dihedral is 180°, so the hydrogen on oxygen points opposite the far carbon.</p>
+  <p>Oxygen's two lone pairs are not drawn. The spheres are not van der Waals radii. They are sized so the sticks stay visible.</p>
+  <p class="kicker">In the real world</p>
+  <h2>Where ethanol shows up</h2>
+  <ul class="uses">
+    <li>
+      <span class="who">Brewers and distillers</span>
+      <span class="what">Yeast fermenting sugars makes ethanol. It is the alcohol in beer, wine, and spirits.</span>
+    </li>
+    <li>
+      <span class="who">Pharmacists</span>
+      <span class="what">Pharmacists meet ethanol in some antiseptics and as a solvent in liquid medicines.</span>
+    </li>
+    <li>
+      <span class="who">Chemical engineers</span>
+      <span class="what">Chemical engineers blend ethanol into gasoline, and they use it as an industrial solvent.</span>
+    </li>
+  </ul>
+  <h2 id="check-h">Check yourself</h2>
+  <details>
+    <summary>Is this methanol?</summary>
+    <p>No. Methanol is CH₄O, one carbon. Ethanol is C₂H₆O, two carbons. They are different molecules. Methanol is much more poisonous. This page is ethanol.</p>
+  </details>
+  <details>
+    <summary>What does "anti" mean here?</summary>
+    <p>It is the shape, not a warning. In the anti conformer the hydrogen on oxygen points opposite the far carbon. Staggered means the bonds on the two carbons are not lined up when you look down the C–C bond.</p>
+  </details>
+  <details>
+    <summary>Why are there no dots on the oxygen?</summary>
+    <p>Oxygen keeps two lone pairs. This model does not draw them. The caption on the model says so.</p>
+  </details>
+  <details>
+    <summary>Is ethanol an element?</summary>
+    <p>No. An element is one kind of atom. Ethanol is a molecule of carbon, hydrogen, and oxygen. Carbon, hydrogen, and oxygen are the elements, on the periodic table.</p>
+  </details>
+  <p class="more">Related lessons: <a href="index.html">Periodic table</a> · <a href="bonds/">How atoms bond</a> · <a href="shape/">How molecules shape</a> · <a href="molecules/index.html">115 molecules</a></p>
+</main>
 <script type="importmap">
 {
   "imports": {
@@ -192,7 +332,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const VOID = 0x140818;
+const VOID = 0x0a0f3d;
 const CPK = { C: 0x909090, H: 0xffffff, O: 0xff0d0d };
 const SATIN = { metalness: 0.32, roughness: 0.45, clearcoat: 0.22, clearcoatRoughness: 0.38 };
 
@@ -530,6 +670,8 @@ function resize() {
   const w = stage.clientWidth || 1;
   const h = stage.clientHeight || 1;
   camera.aspect = w / Math.max(1, h);
+  // wide screens: slide the model right so the title, links and caption on the left stay clear
+  if (w > 900) camera.setViewOffset(w, h, -Math.round(w * 0.13), 0, w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(w, h, isMobile);
@@ -607,5 +749,7 @@ document.addEventListener('visibilitychange', () => {
 
 if (renderer) start();
 </script>
+
+  <footer class="sts-foot"><a href="https://seethesystems.com/labs/">See the Systems</a></footer>
 </body>
 </html>

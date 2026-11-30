@@ -1,19 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lab="atoms">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="How molecules shape: VSEPR, electron pairs, and 3D shapes from linear to bent. An intro chemistry lesson for students and teachers." />
+<link rel="canonical" href="https://seethesystems.com/how-atoms-work/shape/" />
+<meta property="og:title" content="How Molecules Shape · How Atoms Work" />
+<meta property="og:description" content="Electron pairs around a central atom push apart. That push sets the three-dimensional shape of the molecule." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://seethesystems.com/how-atoms-work/shape/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="How Molecules Shape · How Atoms Work" />
+<meta name="twitter:description" content="Electron pairs around a central atom push apart. That push sets the three-dimensional shape of the molecule." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <title>How Molecules Shape · VSEPR · How Atoms Work</title>
 <style>
   :root {
     --font-display: "Bricolage Grotesque", system-ui, sans-serif;
     --font-sans: "Instrument Sans", system-ui, sans-serif;
     --font-mono: "Space Mono", ui-monospace, monospace;
-    --void: #140818;
+    --void: #0a0f3d;
     --void-2: #1d0c23;
     --pearl: #efe6f2;
     --mute: rgba(239, 230, 242, 0.66);
@@ -126,12 +134,12 @@
   .stage .lbl {
     position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
     font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--pearl);
-    transform: translate(-50%, -50%); text-shadow: 0 1px 6px rgba(20, 8, 24, 0.9);
+    transform: translate(-50%, -50%); text-shadow: 0 1px 6px rgba(10, 15, 61, 0.9);
   }
   .stage .lbl.big { font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 30px); font-weight: 800; letter-spacing: -0.02em; }
   .stage .lbl.angle {
     font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 48px); font-weight: 800;
-    letter-spacing: -0.03em; color: var(--proton); text-shadow: 0 2px 12px rgba(20, 8, 24, 0.95);
+    letter-spacing: -0.03em; color: var(--proton); text-shadow: 0 2px 12px rgba(10, 15, 61, 0.95);
   }
   .stage .lbl.atom { font-size: 13px; color: var(--void); background: rgba(239, 230, 242, 0.88); padding: 1px 6px; border-radius: 4px; text-shadow: none; }
   .stage .lbl.dim { color: var(--mute); font-weight: 400; font-size: 12px; }
@@ -213,12 +221,22 @@
   }
 }
 </script>
+<link rel="stylesheet" href="../theme.css" />
+  <link rel="stylesheet" href="../sts-system.css" />
 </head>
 <body>
+
+  <nav class="sts-nav">
+    <!-- hall-link: later change href to https://seethesystems.com/labs/ -->
+    <a class="sts-hub" href="../">Back to How Atoms Work</a>
+    <span class="sts-nav-name">How Atoms Work</span>
+  </nav>
 <header class="mast">
   <a class="home" href="../">How Atoms Work</a>
   <nav aria-label="Lessons">
     <a href="../">Periodic table</a>
+    <a href="../bonds/">How atoms bond</a>
+    <a href="../acids/">Acids and bases</a>
     <a href="../molecules/index.html">Molecules</a>
     <a href="../ethanol.html">Ethanol</a>
   </nav>
@@ -227,7 +245,7 @@
 <main>
 <section class="hero">
   <div>
-    <p class="kicker">Intro chemistry · Molecular geometry · VSEPR</p>
+    <p class="kicker">Molecular geometry · VSEPR</p>
     <h1>How molecules <span class="hot">shape</span></h1>
   </div>
   <div>
@@ -362,5 +380,7 @@
 </main>
 
 <script type="module" src="./shape.js"></script>
+
+  <footer class="sts-foot"><a href="https://seethesystems.com/labs/">See the Systems</a></footer>
 </body>
 </html>

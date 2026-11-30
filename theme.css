@@ -1,0 +1,62 @@
+/* How Atoms Work theme: Persona City-inspired night map. Fonts: Bricolage Grotesque, Instrument Sans, Space Mono. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap");
+:root {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Instrument Sans", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --void: #0a0f3d;
+  --pearl: #eef0ff;
+  --mute: rgba(238, 240, 255, 0.62);
+  --accent: #c8ff3d;
+  --line: rgba(200, 255, 61, 0.16);
+  --lime: #c8ff3d; --pink: #ff5fa2; --sky: #63e6ff;
+}
+body { background: var(--void); }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(rgba(99,230,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(99,230,255,.07) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 80%); }
+body:not(.atlas-hub)::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 999; pointer-events: none; background: linear-gradient(90deg, var(--lime), var(--sky), var(--pink)); }
+h1, h2 { letter-spacing: -0.03em !important; }
+
+/* ---------- hub (periodic atlas) ---------- */
+.atlas-hub .app, .atlas-hub .workspace, .atlas-hub .table-panel, .atlas-hub .top { background: transparent !important; }
+.atlas-hub .atom-panel { background: #070b2e !important; border-top: 2px solid var(--lime) !important; }
+.atlas-hub .mega { margin: 6px 0 4px; font-family: var(--font-display); font-weight: 900; font-size: clamp(3rem, 8vw, 8rem); line-height: .86; letter-spacing: -0.045em; text-transform: uppercase; color: var(--pearl); pointer-events: none; display: flex; flex-wrap: wrap; column-gap: .22em; }
+.atlas-hub .mega span:nth-child(2) { color: transparent; -webkit-text-stroke: 2px var(--lime); }
+.atlas-hub .mega span:nth-child(3) { color: var(--pink); }
+.atlas-hub .top .tag { color: var(--lime) !important; }
+.atlas-hub .teach { color: var(--mute); }
+.atlas-hub .lesson-door { color: var(--void) !important; background: var(--lime); border: 0 !important; border-radius: 999px; padding: 7px 12px; font-weight: 500; transition: background .2s, transform .2s; }
+.atlas-hub .lesson-door:nth-child(2) { background: var(--sky); }
+.atlas-hub .lesson-door:nth-child(3) { background: var(--pink); }
+.atlas-hub .lesson-door:nth-child(4) { background: var(--pearl); }
+.atlas-hub .lesson-door:hover, .atlas-hub .lesson-door:focus-visible { transform: translateY(-2px) rotate(-2deg); }
+.atlas-hub .atom-def { font-size: clamp(1.05rem, 1.4vw, 1.25rem) !important; max-width: 60ch; }
+/* the table as a city seen from above */
+.atlas-hub .table-scroll { perspective: 1400px; perspective-origin: 50% 0%; }
+.atlas-hub .ptable { transform-style: preserve-3d; transform: rotateX(var(--tx, -16deg)) rotateY(var(--ty, 0deg)); transform-origin: 50% 0%; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.atlas-hub .el { border-radius: 4px !important; border: 1px solid rgba(238,240,255,.14) !important; border-left-width: 1px !important; box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+.atlas-hub .el:hover, .atlas-hub .el:focus-visible { transform: translateZ(28px) translateY(-6px) scale(1.12) !important; box-shadow: 0 0 0 2px var(--lime), 0 14px 24px rgba(0,0,0,.5) !important; z-index: 2; }
+.atlas-hub .el .sym { font-weight: 700 !important; letter-spacing: -0.02em; }
+.atlas-hub .legend { color: var(--mute); }
+@media (prefers-reduced-motion: reduce) { .atlas-hub .ptable { transform: none !important; transition: none; } }
+@media (max-width: 760px) { .atlas-hub .ptable { transform: none; } .atlas-hub .mega { font-size: 15vw; } .atlas-hub .lesson-nav { justify-content: flex-start; } .atlas-hub .mast-row { flex-direction: column; align-items: flex-start; } }
+
+/* ================= lesson pages: lime / sky / pink night map ================= */
+body:not(.atlas-hub) .kicker { color: var(--lime) !important; }
+h1 .hot { color: var(--pink) !important; }
+.num { -webkit-text-stroke-color: var(--lime) !important; }
+.real { background: var(--lime) !important; color: var(--void) !important; position: relative; }
+.real::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: linear-gradient(90deg, var(--sky), var(--pink)); }
+.shape-card { border-radius: 18px !important; border: 1.5px solid rgba(99, 230, 255, .35) !important; background: rgba(7, 11, 46, .7) !important; }
+.shape-card .ang { color: var(--lime) !important; }
+.stage .lbl.angle { color: var(--pink) !important; }
+.steps button { border-radius: 999px !important; font-family: var(--font-mono) !important; }
+.steps button[aria-pressed="true"] { background: var(--lime) !important; border-color: var(--lime) !important; color: var(--void) !important; }
+.steps button:focus-visible { outline-color: var(--pink) !important; }
+details summary { cursor: pointer; }
+footer a, .foot a { color: var(--lime) !important; }
+/* atlas stage (hub lower half): chips and switcher */
+.atlas-hub .chip { border-radius: 999px !important; font-family: var(--font-display) !important; }
+.atlas-hub .chip.on { color: var(--lime) !important; }
+
+/* tap room for fold-out questions and the card guide */
+details > summary { padding-block: 9px; }
