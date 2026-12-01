@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Molecular sieve dryer, applied — How Atoms Work</title>
-  <meta name="description" content="115 molecules, applied: a zeolite molecular sieve sorts molecules by size and shape. Water slips through a 3 Å pore; methane, CO₂ and benzene stay out. Process engineers dry gases this way.">
+  <meta name="description" content="115 molecules, applied: one window of a zeolite 3A cage, in ångströms. A potassium ion narrows the ring to 3.0 Å, so water and ammonia slip in while CO₂ and methane bounce off. Process engineers dry gases this way.">
   <meta property="og:title" content="Molecular sieve dryer, applied — How Atoms Work">
   <meta property="og:description" content="A pore 3 Å wide lets water in and keeps bigger molecules out. Size and shape decide.">
   <meta property="og:image" content="https://seethesystems.com/how-atoms-work/og/applied-04.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Share card: a dryer tower packed with sieve beads and a magnified pore letting water molecules through.">
+  <meta property="og:image:alt" content="Share card: one window of a zeolite cage, a red potassium ion at its edge, water inside and a methane molecule bouncing off.">
   <meta property="og:url" content="https://seethesystems.com/how-atoms-work/applied/04-molecules.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="How Atoms Work">
@@ -30,12 +30,31 @@
   } }
   </script>
   <script src="../assets/webgl-restore.js"></script>
+  <style>
+    .levels { position: fixed; left: 28px; bottom: 64px; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0; width: min(380px, calc(100vw - 460px)); border: 1.5px solid var(--ink); }
+    .levels figure { margin: 0; }
+    .levels figure + figure { border-left: 1.5px solid var(--ink); }
+    .levels h2, .levels figcaption, .levels p { background: var(--vellum); }
+    .levels h2 { margin: 0; padding: 6px 8px 5px; font: 700 10px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; border-bottom: 1.5px solid var(--ink); }
+    .levels .win { height: 132px; }
+    .levels figcaption, .levels p { margin: 0; padding: 4px 8px 5px; font: 10.5px/1.35 var(--mono); }
+    .levels p { grid-column: 1 / -1; border-top: 1.5px solid var(--ink); }
+    body.capture .levels { display: none; }
+    @media (max-width: 1060px) and (min-width: 761px) { .levels { display: none; } }
+    @media (max-width: 760px) {
+      .levels { left: 10px; right: 10px; width: auto; bottom: 66px; }
+      .levels h2 { font-size: 9px; padding: 4px 6px; }
+      .levels .win { height: 84px; }
+      .levels figcaption { display: none; }
+      .levels p { font-size: 9.5px; padding: 3px 6px 4px; }
+    }
+  </style>
 </head>
 <body class="showcase plant">
   <div class="stage" id="stage">
-    <canvas id="scene" aria-label="A dryer tower packed with sieve beads, and a magnified pore in one bead. A stream of molecules flows past the pore; the small ones slip inside and the large ones bounce away."></canvas>
+    <canvas id="scene" aria-label="One eight-sided window of a zeolite 3A cage, drawn atom by atom in ångströms. A red potassium ion sits at the window's edge and narrows it to 3 ångströms. Water and ammonia molecules slip through into the cage; carbon dioxide and methane are too wide and bounce off. Two small views show the dryer column and one bead."></canvas>
   </div>
-  <img class="poster" loading="lazy" src="04-molecules-still.jpg" alt="The sieve: water molecules gathered inside the pore while methane, CO₂ and benzene flow past.">
+  <img class="poster" loading="lazy" src="04-molecules-still.jpg" alt="One window of a zeolite cage with a red potassium ion at its edge; water molecules sit inside the cage and a methane molecule bounces off the window.">
 
   <header class="hud-top">
     <nav class="crumbs" aria-label="Back to the lesson">
@@ -45,33 +64,45 @@
     <h1>Small enough gets in. <em>Shape</em> decides.</h1>
     <p class="idea"><b>This is lesson 04’s idea · 115 molecules</b>
       A molecule’s formula fixes its atoms, and its 3D shape fixes how wide it is.<span class="more">
-      A zeolite bead is full of pores about as wide as one molecule. Water is small and slips in; methane, CO₂ and benzene are too wide.</span>
-      A <span class="red">chemical process engineer</span> picks the pore size to dry a gas.</p>
+      A zeolite crystal is a lattice of cages joined by windows about as wide as one molecule. Water is 2.65 Å across and slips in; CO₂ and methane are too wide.</span>
+      A <span class="red">chemical process engineer</span> picks the window size to dry a gas.</p>
   </header>
+
+  <section class="levels" aria-label="Where the window is">
+    <figure><h2>1 · Dryer column</h2><div class="win" id="inset-col"></div><figcaption>Metres tall, packed with beads. Darker beads are loaded with water.</figcaption></figure>
+    <figure><h2>2 · One bead, 3 mm</h2><div class="win" id="inset-bead"></div><figcaption>Tiny zeolite crystals held in clay. One is outlined.</figcaption></figure>
+    <p>3 · Main view: one window in that crystal, in ångströms (1 Å = 10⁻¹⁰ m).</p>
+  </section>
 
   <aside class="card" id="card" aria-label="Readout">
     <button class="card-toggle" id="card-toggle" type="button" aria-expanded="false">
-      <span id="t-grade">3A · 3.0 Å</span>
-      <span class="calls"><span id="t-in">0</span> inside</span>
-      <span><span id="t-out">0</span> passed by</span>
+      <span>3A · 3.0 Å</span>
+      <span><span id="t-in">2</span> inside</span>
+      <span><span id="t-out">0</span> bounced</span>
       <span aria-hidden="true">▴</span>
     </button>
     <div class="card-body">
-      <div class="card-head"><span>Sieve readout</span></div>
-      <p class="label-sm">Sieve grade (pore opening)</p>
-      <div class="seg" id="grades" role="group" aria-label="Sieve grade"></div>
-      <div class="row-btns"><button type="button" id="flow" class="go">Send a fresh batch</button></div>
+      <div class="card-head"><span>Sieve 3A · one window</span></div>
+      <table class="vecs" aria-label="The window">
+        <tbody>
+          <tr><td>Ring of 8 Si/Al and 8 O, bare opening</td><td>4.1 Å</td></tr>
+          <tr><td>With K⁺ at its edge</td><td>3.0 Å</td></tr>
+          <tr><td>Now</td><td id="phase">drying the gas</td></tr>
+        </tbody>
+      </table>
+      <div class="row-btns"><button type="button" id="flow" class="go ink">Send a fresh batch</button></div>
       <table class="vecs" aria-label="Molecules">
-        <thead><tr><th>Molecule</th><th>Width</th><th>Pore</th><th>Inside</th></tr></thead>
+        <thead><tr><th>Molecule</th><th>Width</th><th>3.0 Å window</th><th>Inside</th><th>Bounced</th></tr></thead>
         <tbody id="mol-rows"></tbody>
       </table>
-      <p class="fine">Width is the kinetic diameter: the smallest opening the molecule can squeeze through as it turns. The 3D models are the ones in the 115 molecules gallery.</p>
-      <p class="fine">Grades: 3A has potassium ions narrowing the window to about 3 Å, 4A sodium (about 4 Å), 5A calcium (about 5 Å), and 13X a wider cage (about 8 Å). Plants dry natural gas, cracked gas and fuel ethanol on 3A because water gets in and the product does not.</p>
+      <p class="fine">Width is the kinetic diameter: the smallest opening a molecule can squeeze through as it turns (Breck, Zeolite Molecular Sieves). The faint shell around each molecule is drawn at that width. The molecule models are the ones in the 115 molecules gallery.</p>
+      <p class="fine">The cage is zeolite A’s real layout: 48 Si and Al atoms, alternating, joined by 72 O, with six eight-sided windows. Spacing and the K⁺ position are drawn approximately; the window’s own eight O are drawn at full size, the rest smaller so you can see in. Gas O is drawn teal so red stays with the K⁺.</p>
+      <p class="fine">Other grades: 4A has sodium in the window (about 4 Å) and 5A calcium (about 5 Å). Plants dry natural gas, cracked gas and fuel ethanol on 3A because water gets in and the product does not. When the beads are full, hot dry gas drives the water back out and the column is used again.</p>
       <a class="lesson-link" href="../demos/04-molecules.html">Back to 115 molecules →</a>
     </div>
   </aside>
 
-  <p class="hint">Watch the pore · try another grade · drag to look around</p>
+  <p class="hint">Watch the red K⁺ · drag to look around</p>
   <footer class="foot"><a href="https://seethesystems.com/how-atoms-work/">How Atoms Work</a></footer>
   <p class="status" id="status">Loading the dryer…</p>
   <script type="module" src="04-molecules.js"></script>
