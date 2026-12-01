@@ -187,6 +187,11 @@ near(PO.titrationPH(0.1, 0.025, 0.1, 0.025), 7.0, 1e-9, 'strong acid + strong ba
 near(PO.titrationPH(0.1, 0.025, 0.1, 0.0249), 3.70, 0.005, '0.1 mL before equivalence: pH 3.70');
 near(PO.titrationPH(0.1, 0.025, 0.1, 0.0251), 10.30, 0.005, '0.1 mL after equivalence: pH 10.30');
 near(PO.titrationPH(0.1, 0.025, 0.1, 0), 1.0, 1e-6, '0.100 M HCl: pH 1.00');
+// unbuffered water, 7.9 -> 7.5: the acid must also neutralize OH- (7.94e-7 -> 3.16e-7 M); Kw = 1.0e-14
+near(PO.unbufferedAcid(7.9, 7.5), 4.97e-7, 0.01e-7, 'no buffer, 7.9 → 7.5: 4.97e-7 mol/L of acid (H3O+ and OH- terms)');
+near(PO.unbufferedAcid(7.9, 7.5) * 50000, 0.0249, 0.0002, 'no buffer, 50,000 L: 0.025 mol HCl');
+near(PO.unbufferedAcid(7.9, 7.5) * 50000 / PO.MURIATIC_M * 1000, 2.48, 0.03, 'no buffer, 50,000 L: about 2.5 mL of 31.45 % muriatic');
+ok(PO.sci(1e-13) === '1.0e-13' && PO.sci(9.99e-14) === '1.0e-13' && PO.sci(3.16e-7) === '3.2e-7', 'concentrations print as 1.0e-13, never 10.0e-14');
 near(PO.equivalenceVolume(0.1, 0.025, 0.1), 0.025, 1e-15, 'equivalence volume');
 near(PO.hFromPH(7.2) / PO.hFromPH(7.8), 3.981, 0.001, '[H+] at pH 7.2 is 3.98× that at 7.8');
 near(PO.pH(1e-7), 7, 1e-12, 'pH = −log[H+]');
@@ -202,10 +207,12 @@ const banned = [/\bfps\b/i, /webgl/i, /\?safe/i, /\?still/i, /reduced[- ]motion/
 // Each piece shares its lesson's number and slug: applied/NN-slug.html <-> demos/NN-slug.html.
 const PIECES = [
   '01-atoms',
+  '02-bonds',
   '03-shape',
   '04-molecules',
   '05-ethanol',
   '06-reactions',
+  '07-acids',
 ];
 for (const stem of PIECES) {
   const nn = stem.slice(0, 2);
