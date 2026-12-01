@@ -7,238 +7,277 @@ import { N_A } from '../assets/constants-core.js';
 if (CAPTURE) document.body.classList.add('capture');
 wireCardToggle();
 
-const END_MS = 80, TRIGGER_MS = 15, CONTACT_MS = 52;
-const SLOWMO = 100;                 // 80 ms plays over 8 s
-const N_GAS = isPhone ? 1400 : 3600;
-const N_PELLET = isPhone ? 120 : 260;
-const MPH30 = 30 * 0.44704;         // m/s, exact mph conversion
-const PULSE_MS = 100;               // modeled half-sine barrier pulse
-
-const state = { ms: 0, playing: false, litres: AB.DRIVER_BAG_L, tempC: 25 };
+// The clock runs from the crash sensor's trip (0 ms). Ignition at 2 ms, bag full at 30 ms.
+const FULL_MS = AB.FILL_MS, HOLD_TO = 36, VENT_TO = 48, END_MS = 50;
+const SENSOR_AT = 15;                      // ms into the modeled crash pulse when the sensor trips
+const DV = 30 * 0.44704, PULSE = 0.1;      // 30 mph barrier, 100 ms half-sine pulse
+const N_GAS = isPhone ? 600 : 1500;
+const N_PELLET = isPhone ? 120 : 220;
+const state = { ms: 0, litres: AB.DRIVER_BAG_L, tempC: 25, phase: 0 };
 $('vol').value = state.litres.toFixed(1);
-
-// modeled crash pulse: half sine of duration T with Δv = 30 mph → peak = π Δv / (2T)
-const PEAK_G = (Math.PI * MPH30) / (2 * PULSE_MS / 1000) / 9.80665;
-const decelG = (ms) => (ms >= 0 && ms <= PULSE_MS ? PEAK_G * Math.sin((Math.PI * ms) / PULSE_MS) : 0);
-const fillAt = (ms) => AB.fillFraction(ms - TRIGGER_MS);
 
 // ---------- renderer ----------
 const canvas = $('scene'), stage = $('stage');
 let renderer, isLost;
-try { ({ renderer, isLost } = makeRenderer(canvas)); } catch (e) { fail('This test cell needs a browser that can draw 3D graphics. Here is a still of the scene.'); throw e; }
+try { ({ renderer, isLost } = makeRenderer(canvas)); } catch (e) { fail('This cockpit needs a browser that can draw 3D graphics. Here is a still of the scene.'); throw e; }
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(34, 1, 1, 1000);
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 2000);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.enablePan = false;
-controls.minDistance = 90; controls.maxDistance = 420;
-controls.minAzimuthAngle = -1.1; controls.maxAzimuthAngle = 1.1; controls.maxPolarAngle = 1.75;
+controls.minDistance = 160; controls.maxDistance = 700;
+controls.minAzimuthAngle = -1.0; controls.maxAzimuthAngle = 1.0; controls.maxPolarAngle = 1.65;
 function frameCamera(w, h) {
   const portrait = h > w;
-  camera.fov = portrait ? 50 : 34;
-  camera.position.set(portrait ? 30 : 78, portrait ? 30 : 40, portrait ? 300 : 270);
-  controls.target.set(portrait ? 22 : 44, portrait ? 4 : 8, 0);
+  camera.fov = portrait ? 46 : 30;
+  if (portrait) { controls.target.set(-14, 22, 0); camera.position.set(56, 76, 430); }
+  else { controls.target.set(-42, 26, 0); camera.position.set(28, 84, 430); }
   camera.updateProjectionMatrix(); controls.update();
 }
-scene.add(new THREE.HemisphereLight(0xffffff, 0xc9c6bd, 1.7));
-const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(60, 120, 160); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xc9c6bd, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(80, 160, 200); scene.add(sun);
 
-// ---------- crash-lab backdrop: grid board used for high-speed film ----------
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
+const box = (w, h, d, m, x, y, z, rz = 0, parent = scene) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.rotation.z = rz; parent.add(b); return b; };
+const Y = new THREE.Vector3(0, 1, 0);
+function limb(a, b, r, m, parent) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A);
+  const c = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.1, d.length() - 2 * r), 6, 14), m);
+  c.position.copy(A).addScaledVector(d, 0.5); c.quaternion.setFromUnitVectors(Y, d.normalize()); parent.add(c); return c;
+}
+
+// ---------- crash-wall backdrop: a faint 10 cm grid, kept quiet ----------
 const gridCanvas = document.createElement('canvas'); gridCanvas.width = 1024; gridCanvas.height = 512;
 {
   const g = gridCanvas.getContext('2d');
-  g.fillStyle = '#fbfbf8'; g.fillRect(0, 0, 1024, 512);
-  for (let x = 0; x <= 1024; x += 32) { g.fillStyle = x % 160 === 0 ? '#2a2a2a' : '#c9c9c2'; g.fillRect(x, 0, x % 160 === 0 ? 3 : 1.5, 512); }
-  for (let y = 0; y <= 512; y += 32) { g.fillStyle = y % 160 === 0 ? '#2a2a2a' : '#c9c9c2'; g.fillRect(0, y, 1024, y % 160 === 0 ? 3 : 1.5); }
-  g.fillStyle = '#1a1a1a'; g.font = '700 22px Space Mono, monospace';
-  for (let x = 0; x <= 1024; x += 160) g.fillText(String(x / 32 * 10), x + 6, 28);
+  g.fillStyle = '#f7f7f3'; g.fillRect(0, 0, 1024, 512);
+  for (let x = 0; x <= 1024; x += 24) { g.fillStyle = x % 120 === 0 ? '#c4c4bc' : '#e4e4dd'; g.fillRect(x, 0, x % 120 === 0 ? 2 : 1, 512); }
+  for (let y = 0; y <= 512; y += 24) { g.fillStyle = y % 120 === 0 ? '#c4c4bc' : '#e4e4dd'; g.fillRect(0, y, 1024, y % 120 === 0 ? 2 : 1); }
 }
-const gridTex = new THREE.CanvasTexture(gridCanvas); gridTex.colorSpace = THREE.SRGBColorSpace; gridTex.anisotropy = 4;
-const board = new THREE.Mesh(new THREE.PlaneGeometry(320, 160), new THREE.MeshStandardMaterial({ map: gridTex, roughness: 0.9 }));
-board.position.set(10, 30, -70); scene.add(board);
-const floorM = new THREE.Mesh(new THREE.PlaneGeometry(400, 220), new THREE.MeshStandardMaterial({ color: 0xdedbd2, roughness: 0.95 }));
-floorM.rotation.x = -Math.PI / 2; floorM.position.y = -48; scene.add(floorM);
+const gridTex = new THREE.CanvasTexture(gridCanvas); gridTex.colorSpace = THREE.SRGBColorSpace;
+const board = new THREE.Mesh(new THREE.PlaneGeometry(430, 215), new THREE.MeshBasicMaterial({ map: gridTex }));
+board.position.set(-10, 40, -170); scene.add(board);
 
-// ---------- quadrant target texture (crash-test photo markers) ----------
-function targetTex() {
-  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
-  g.fillStyle = '#ffd400'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#111';
-  g.fillRect(0, 0, 64, 64); g.fillRect(64, 64, 64, 64);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-const tgtMat = new THREE.MeshBasicMaterial({ map: targetTex() });
-const addTarget = (parent, x, y, z, s = 7, ry = 0) => { const m = new THREE.Mesh(new THREE.CircleGeometry(s / 2, 32), tgtMat); m.position.set(x, y, z); m.rotation.y = ry; parent.add(m); return m; };
+// ---------- cabin corner: floor, dash, windscreen, far door, pillars, seat ----------
+const trim = mat(0x6d727a), darkTrim = mat(0x2c2f34, { roughness: 0.5 }), seatMat = mat(0x3b4048, { roughness: 0.85 });
+box(260, 4, 140, mat(0x8d9096, { roughness: 0.9 }), -10, -44, 0);
+box(54, 30, 130, darkTrim, 78, 3, 0);                                 // dash
+box(18, 9, 34, darkTrim, 58, 21, 0, 0.1);                            // binnacle hood
+box(6, 3, 26, mat(0xe8ecef, { emissive: 0x30363c }), 52, 16.6, 0, 0.6); // instrument glass
+const ws = new THREE.Mesh(new THREE.BoxGeometry(80, 0.6, 130), new THREE.MeshPhysicalMaterial({ color: 0xcfe3ea, roughness: 0.05, transparent: true, opacity: 0.2, depthWrite: false }));
+ws.position.set(70, 46, 0); ws.rotation.z = Math.atan2(56, -58); scene.add(ws);   // windscreen from the dash top up to the roof
+box(80, 5, 5, darkTrim, 70, 46, -64, Math.atan2(56, -58));            // far A-pillar
+box(140, 4, 5, darkTrim, -30, 76, -64, 0.03);                        // far roof rail
+box(6, 116, 6, darkTrim, -96, 18, -64);                              // far B-pillar
+box(180, 62, 4, trim, -8, -10, -66);                                 // far door card
+box(46, 5, 9, mat(0x575c64), -18, 4, -60);                           // armrest
+box(18, 3, 10, mat(0x9aa0a6, { metalness: 0.4 }), 52, -38, 6, 0.6);   // pedal
+// seat, tilted back
+box(46, 9, 50, seatMat, -46, -24, 0, 0.08);
+box(11, 74, 50, seatMat, -82, 14, 0, 0.2);
+box(10, 15, 26, seatMat, -92, 58, 0, 0.2);
 
-// ---------- vehicle parts: column, wheel, module ----------
-const car = new THREE.Group(); scene.add(car);
-const dark = new THREE.MeshStandardMaterial({ color: 0x2a2d31, roughness: 0.55 });
-const metal = new THREE.MeshStandardMaterial({ color: 0xb8bcc2, roughness: 0.35, metalness: 0.6 });
-const column = new THREE.Mesh(new THREE.CylinderGeometry(4, 5, 70, 20), dark);
-column.rotation.z = Math.PI / 2 + 0.45; column.position.set(-38, -2, 0); car.add(column);
-const wheelG = new THREE.Group(); wheelG.position.set(-6, 14, 0); wheelG.rotation.z = -0.45 + Math.PI / 2; car.add(wheelG);
-const rim = new THREE.Mesh(new THREE.TorusGeometry(19, 2.2, 16, 64), dark); rim.rotation.y = Math.PI / 2; wheelG.add(rim);
-const hub = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 5, 32), dark); hub.rotation.z = Math.PI / 2; wheelG.add(hub);
-for (const a of [0, 2.4, 3.9]) { const sp = new THREE.Mesh(new THREE.BoxGeometry(2.5, 18, 3), dark); sp.position.set(0, Math.cos(a) * 11, Math.sin(a) * 11); sp.rotation.x = -a; wheelG.add(sp); }
-// inflator canister, cut away so the pellets show
-const can = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.2, 3.4, 32, 1, true, 0, Math.PI * 1.4), metal);
-can.rotation.z = Math.PI / 2; can.position.x = 3.6; wheelG.add(can);
-// NaN3 pellets, instanced
-const pellets = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.42, 0.42, 0.35, 10), new THREE.MeshStandardMaterial({ color: 0xece8de, roughness: 0.7 }), N_PELLET);
+// ---------- steering column, wheel and module ----------
+// the wheel group's +x axis points from the hub toward the driver
+const W = new THREE.Vector3(18, 22, 0), toDriver = new THREE.Vector3(-0.906, 0.423, 0);
+const wheelG = new THREE.Group(); wheelG.position.copy(W); wheelG.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), toDriver); scene.add(wheelG);
+const metal = mat(0xb8bcc2, { roughness: 0.35, metalness: 0.6 });
+const column = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 4.6, 52, 20), darkTrim); column.rotation.z = Math.PI / 2; column.position.x = -26; wheelG.add(column);
+const rim = new THREE.Mesh(new THREE.TorusGeometry(19, 1.9, 16, 72), darkTrim); rim.rotation.y = Math.PI / 2; rim.position.x = 1; wheelG.add(rim);
+for (const a of [Math.PI / 2, Math.PI * 7 / 6, -Math.PI / 6]) { const sp = new THREE.Mesh(new THREE.BoxGeometry(2, 3, 13), darkTrim); sp.position.set(0.5, Math.sin(a) * 12, Math.cos(a) * 12); sp.rotation.x = -a + Math.PI / 2; wheelG.add(sp); }
+const hubBody = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 8, 5, 32), darkTrim); hubBody.rotation.z = Math.PI / 2; hubBody.position.x = 0; wheelG.add(hubBody);
+const can = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 3.6, 32, 1, true, 0, Math.PI * 1.4), metal); can.rotation.z = Math.PI / 2; can.position.x = -1; wheelG.add(can);
+// hub cover: two flaps that split on the tear seam and swing open
+const flapMat = mat(0x34383e, { roughness: 0.55 });
+const flaps = [1, -1].map((sgn) => {
+  const pivot = new THREE.Group(); pivot.position.set(3, sgn * 7.5, 0); wheelG.add(pivot);
+  const f = new THREE.Mesh(new THREE.BoxGeometry(1.2, 7.5, 14), flapMat); f.position.y = -sgn * 3.75; pivot.add(f);
+  return { pivot, sgn };
+});
+// NaN3 pellets in the inflator, instanced
+const pellets = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.42, 0.42, 0.35, 10), mat(0xece8de, { roughness: 0.7 }), N_PELLET);
 let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 const pelletM = [];
 const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s3 = new THREE.Vector3(1, 1, 1);
 for (let i = 0; i < N_PELLET; i += 1) {
-  const r = 4.6 * Math.sqrt(rnd()), th = rnd() * Math.PI * 2;
-  v.set(2.4 + rnd() * 2.4, r * Math.cos(th), r * Math.sin(th));
+  const r = 4.4 * Math.sqrt(rnd()), th = rnd() * Math.PI * 2;
+  v.set(-2.6 + rnd() * 3.2, r * Math.cos(th), r * Math.sin(th));
   q.setFromEuler(new THREE.Euler(rnd() * 3, rnd() * 3, rnd() * 3));
   pelletM.push(new THREE.Matrix4().compose(v.clone(), q.clone(), s3));
 }
 pellets.frustumCulled = false; wheelG.add(pellets);
+const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 
-// ---------- bag: fabric skin + instanced N2 ----------
-const bagMat = new THREE.MeshStandardMaterial({ color: 0xf3f1ea, roughness: 0.85, transparent: true, opacity: 0.38, side: THREE.DoubleSide, depthWrite: false });
+// ---------- bag: fabric skin + instanced N2 (the one red thing) ----------
+const bagMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: 0.85, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false });
 const bag = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), bagMat); wheelG.add(bag);
-const seams = new THREE.Mesh(new THREE.SphereGeometry(1.002, 24, 12), new THREE.MeshBasicMaterial({ color: 0x9a978c, wireframe: true, transparent: true, opacity: 0.35 }));
+const seams = new THREE.Mesh(new THREE.SphereGeometry(1.003, 24, 12), new THREE.MeshBasicMaterial({ color: 0xa29f94, wireframe: true, transparent: true, opacity: 0.3 }));
 bag.add(seams);
 const n2Geo = (() => {
-  const a = new THREE.IcosahedronGeometry(0.55, 1); a.translate(0.5, 0, 0);
-  const b = new THREE.IcosahedronGeometry(0.55, 1); b.translate(-0.5, 0, 0);
-  const pos = new Float32Array([...a.toNonIndexed().attributes.position.array, ...b.toNonIndexed().attributes.position.array]);
+  const a = new THREE.IcosahedronGeometry(0.62, 1).toNonIndexed(); a.translate(0.55, 0, 0);
+  const b = new THREE.IcosahedronGeometry(0.62, 1).toNonIndexed(); b.translate(-0.55, 0, 0);
+  const pos = new Float32Array([...a.attributes.position.array, ...b.attributes.position.array]);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
 })();
-const gas = new THREE.InstancedMesh(n2Geo, new THREE.MeshStandardMaterial({ color: 0x2f5bd3, roughness: 0.4 }), N_GAS);
+const gas = new THREE.InstancedMesh(n2Geo, mat(0xd01212, { roughness: 0.35 }), N_GAS);
 gas.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gas.frustumCulled = false; wheelG.add(gas);
 const gasHome = [], gasSpin = [];
 for (let i = 0; i < N_GAS; i += 1) {
-  // uniform point inside a unit sphere
   let x, y, z; do { x = rnd() * 2 - 1; y = rnd() * 2 - 1; z = rnd() * 2 - 1; } while (x * x + y * y + z * z > 1);
   gasHome.push(new THREE.Vector3(x, y, z)); gasSpin.push(new THREE.Vector3(rnd() * 6.28, rnd() * 6.28, rnd() * 9 + 3));
 }
-// the bag is an oblate ellipsoid: depth 0.55 × radius. Its volume sets its radius.
-const bagRadius = (litres) => Math.cbrt((litres * 1000) / ((4 / 3) * Math.PI * 0.55));
 
-// ---------- dummy ----------
+// ---------- seated, belted crash-test dummy ----------
 const dummy = new THREE.Group(); scene.add(dummy);
-const skin = new THREE.MeshStandardMaterial({ color: 0xe9a23b, roughness: 0.6 });
-const suit = new THREE.MeshStandardMaterial({ color: 0x3d4652, roughness: 0.8 });
-const head = new THREE.Mesh(new THREE.SphereGeometry(10, 40, 28), skin); head.scale.set(1, 1.15, 0.95); head.position.set(0, 52, 0); dummy.add(head);
-const neck = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 4, 10, 16), skin); neck.position.set(2, 39, 0); dummy.add(neck);
-const torso = new THREE.Mesh(new THREE.BoxGeometry(22, 44, 34), suit); torso.position.set(6, 12, 0); torso.geometry.translate(0, 0, 0); dummy.add(torso);
-const arm = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.6, 38, 12), suit); arm.position.set(-14, 16, 16); arm.rotation.z = 1.2; dummy.add(arm);
-addTarget(head, 0, 1, 9.6, 6);
-addTarget(torso, 0, 8, 17.2, 8);
-const dummyX0 = 64;
-dummy.position.set(dummyX0, -14, 0);
+const skin = mat(0xe8b04a, { roughness: 0.55 }), jacket = mat(0x2f3540, { roughness: 0.8 }), joint = mat(0x1c1f24);
+limb([-50, -12, 0], [-62, 34, 0], 13, jacket, dummy);                 // torso, leaning back with the seat
+const pelvis = new THREE.Mesh(new THREE.SphereGeometry(14, 24, 16), jacket); pelvis.scale.set(1.1, 0.7, 1.15); pelvis.position.set(-50, -12, 0); dummy.add(pelvis);
+for (const z of [-11, 11]) {
+  limb([-46, -12, z], [-2, -8, z], 7, skin, dummy);                    // thigh
+  limb([-2, -8, z], [10, -38, z], 5.5, skin, dummy);                   // shin
+  limb([8, -40, z], [22, -40, z], 4, joint, dummy);                    // foot
+  limb([-62, 32, z * 1.55], [-30, 12, z * 1.75], 4.6, jacket, dummy);  // upper arm
+  limb([-30, 12, z * 1.75], [14, 26, z * 1.55], 4, skin, dummy);       // forearm to the rim
+}
+const headG = new THREE.Group(); headG.position.set(-63, 44, 0); dummy.add(headG);
+limb([0, 0, 0], [-1, 8, 0], 4, skin, headG);
+const head = new THREE.Mesh(new THREE.SphereGeometry(10, 40, 28), skin); head.scale.set(1.05, 1.18, 0.95); head.position.set(0, 18, 0); headG.add(head);
+// photo targets, the crash-lab quadrant markers
+const tgtC = document.createElement('canvas'); tgtC.width = tgtC.height = 128;
+{ const g = tgtC.getContext('2d'); g.fillStyle = '#ffd400'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#111'; g.fillRect(0, 0, 64, 64); g.fillRect(64, 64, 64, 64); }
+const tgtTex = new THREE.CanvasTexture(tgtC); tgtTex.colorSpace = THREE.SRGBColorSpace;
+const tgtMat = new THREE.MeshBasicMaterial({ map: tgtTex });
+for (const [parent, x, y, z, s] of [[headG, 0, 19, 9.4, 6], [dummy, -2, -8, 18.6, 6], [dummy, -54, 10, 13.6, 7]]) { const t = new THREE.Mesh(new THREE.CircleGeometry(s / 2, 32), tgtMat); t.position.set(x, y, z); parent.add(t); }
+// three-point belt: shoulder strap from the far pillar across the chest to the near-side buckle, plus the lap strap
+const webbing = mat(0x4a4d52, { roughness: 0.9 });
+const belts = [
+  [[-94, 50, -40], [-66, 40, -16], [-52, 24, -4], [-44, 6, 8], [-46, -8, 17]],
+  [[-48, -10, -19], [-38, -6, -6], [-38, -6, 6], [-46, -8, 17]],
+].map((pts) => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))));
+for (const c of belts) dummy.add(new THREE.Mesh(new THREE.TubeGeometry(c, 48, 1.3, 8), webbing));
+// stitch marks along the webbing, instanced
+const N_STITCH = 60;
+const stitches = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.5, 0.5), mat(0xc9ccd0), N_STITCH);
+for (let i = 0; i < N_STITCH; i += 1) { const c = belts[i % 2], p = c.getPointAt((Math.floor(i / 2) + 0.5) / (N_STITCH / 2)); m4.compose(p, q.identity(), s3); stitches.setMatrixAt(i, m4); }
+dummy.add(stitches);
+const buckle = box(5, 3, 3, metal, -46, -8, 18, 0, dummy);
 
-// ---------- timeline plot ----------
+// ---------- timeline plot: 0-50 ms ----------
 const plot = $('plot'), pg = plot.getContext('2d');
+const travelCm = (ms) => 100 * AB.freeTravel((ms + SENSOR_AT) / 1000, DV, PULSE);
+function bagAt(ms) {
+  if (ms <= HOLD_TO) return AB.bagFill(ms);
+  return Math.max(0.35, 1 - 0.65 * Math.min(1, (ms - HOLD_TO) / (VENT_TO - HOLD_TO)));   // venting, sketched
+}
 function drawPlot() {
-  const W = plot.width, H = plot.height, L = 64, R = W - 70, T = 18, B = H - 42;
-  pg.clearRect(0, 0, W, H); pg.fillStyle = '#ffffff'; pg.fillRect(0, 0, W, H);
+  const W2 = plot.width, H = plot.height, L = 64, R = W2 - 70, T = 18, B = H - 42;
+  pg.clearRect(0, 0, W2, H); pg.fillStyle = '#ffffff'; pg.fillRect(0, 0, W2, H);
   const X = (ms) => L + (ms / END_MS) * (R - L);
   pg.strokeStyle = '#e2e2dc'; pg.lineWidth = 1;
-  for (let ms = 0; ms <= END_MS; ms += 10) { pg.beginPath(); pg.moveTo(X(ms), T); pg.lineTo(X(ms), B); pg.stroke(); }
+  for (let ms = 0; ms <= END_MS; ms += 5) { pg.beginPath(); pg.moveTo(X(ms), T); pg.lineTo(X(ms), B); pg.stroke(); }
   pg.fillStyle = '#4a524a'; pg.font = '20px Space Mono, monospace'; pg.textAlign = 'center';
-  for (let ms = 0; ms <= END_MS; ms += 20) pg.fillText(`${ms}`, X(ms), H - 14);
+  for (let ms = 0; ms <= END_MS; ms += 10) pg.fillText(`${ms}`, X(ms), H - 14);
   pg.textAlign = 'left';
-  // trigger → full window
-  pg.fillStyle = 'rgba(208,18,18,0.08)'; pg.fillRect(X(TRIGGER_MS), T, X(TRIGGER_MS + AB.FILL_MS) - X(TRIGGER_MS), B - T);
-  pg.fillStyle = '#d01212'; pg.font = '700 20px Space Mono, monospace';
-  pg.fillText('30 ms fill', X(TRIGGER_MS) + 6, T + 22);
-  // deceleration (g)
-  const gMax = 25;
-  pg.strokeStyle = '#1a1f1a'; pg.lineWidth = 3; pg.beginPath();
-  for (let ms = 0; ms <= END_MS; ms += 0.5) { const y = B - (decelG(ms) / gMax) * (B - T); ms ? pg.lineTo(X(ms), y) : pg.moveTo(X(ms), y); }
+  const vMax = 160, cmMax = 40;
+  // occupant travel, dashed grey (right scale, cm)
+  pg.strokeStyle = 'rgba(26,31,26,.45)'; pg.setLineDash([7, 6]); pg.lineWidth = 3; pg.beginPath();
+  for (let ms = 0; ms <= END_MS; ms += 0.5) { const y = B - (travelCm(ms) / cmMax) * (B - T); ms ? pg.lineTo(X(ms), y) : pg.moveTo(X(ms), y); }
+  pg.stroke(); pg.setLineDash([]);
+  // bag volume, ink
+  pg.strokeStyle = '#1a1f1a'; pg.lineWidth = 4; pg.beginPath();
+  for (let ms = 0; ms <= END_MS; ms += 0.25) { const y = B - (bagAt(ms) * state.litres / vMax) * (B - T); ms ? pg.lineTo(X(ms), y) : pg.moveTo(X(ms), y); }
   pg.stroke();
-  // bag volume (L)
-  const vMax = 160;
-  pg.strokeStyle = '#d01212'; pg.lineWidth = 4; pg.beginPath();
-  for (let ms = 0; ms <= END_MS; ms += 0.5) { const y = B - (fillAt(ms) * state.litres / vMax) * (B - T); ms ? pg.lineTo(X(ms), y) : pg.moveTo(X(ms), y); }
-  pg.stroke();
-  pg.font = '700 19px Space Mono, monospace';
-  pg.fillStyle = '#1a1f1a'; pg.fillText(`sensor g (peak ${fmt(PEAK_G, 1)})`, X(52), B - (decelG(52) / gMax) * (B - T) - 12);
-  pg.fillStyle = '#d01212'; pg.fillText(`bag ${fmt(state.litres, 1)} L`, X(TRIGGER_MS + AB.FILL_MS) + 8, B - (state.litres / vMax) * (B - T) + 26);
-  // trigger + contact markers
-  pg.strokeStyle = '#1a1f1a'; pg.setLineDash([6, 6]); pg.lineWidth = 2;
-  for (const [ms, label] of [[TRIGGER_MS, 'trigger'], [CONTACT_MS, 'occupant']]) {
+  pg.font = '700 19px Space Mono, monospace'; pg.fillStyle = '#1a1f1a';
+  pg.fillText(`bag ${fmt(state.litres, 1)} L`, X(FULL_MS) + 8, B - (state.litres / vMax) * (B - T) - 10);
+  pg.fillStyle = 'rgba(26,31,26,.6)'; pg.fillText(`occupant ${fmt(travelCm(FULL_MS), 1)} cm at 30 ms`, X(18), B - (travelCm(46) / cmMax) * (B - T) - 12);
+  // events
+  pg.strokeStyle = '#1a1f1a'; pg.setLineDash([5, 6]); pg.lineWidth = 2;
+  for (const [ms, label] of [[0, 'sensor trip'], [AB.IGNITE_MS, 'ignition'], [FULL_MS, 'bag full']]) {
     pg.beginPath(); pg.moveTo(X(ms), T); pg.lineTo(X(ms), B); pg.stroke();
-    pg.fillStyle = '#1a1f1a'; pg.font = '18px Space Mono, monospace'; pg.fillText(label, X(ms) + 5, B - 8);
+    pg.fillStyle = '#1a1f1a'; pg.font = '18px Space Mono, monospace';
+    pg.fillText(label, X(ms) + 6, ms === AB.IGNITE_MS ? T + 40 : T + 18);
   }
   pg.setLineDash([]);
-  // playhead
-  pg.strokeStyle = '#d01212'; pg.lineWidth = 3; pg.beginPath(); pg.moveTo(X(state.ms), T - 6); pg.lineTo(X(state.ms), B + 4); pg.stroke();
-  pg.strokeStyle = '#1a1f1a'; pg.lineWidth = 2; pg.strokeRect(L, T, R - L, B - T);
+  pg.strokeStyle = '#1a1f1a'; pg.lineWidth = 4; pg.beginPath(); pg.moveTo(X(state.ms), T - 6); pg.lineTo(X(state.ms), B + 4); pg.stroke();
+  pg.lineWidth = 2; pg.strokeRect(L, T, R - L, B - T);
   pg.fillStyle = '#4a524a'; pg.font = '18px Space Mono, monospace'; pg.fillText('ms', R + 10, H - 14);
 }
 
 // ---------- readout ----------
 function sizing() { return AB.azideFor(state.litres, state.tempC + 273.15); }
-function readout() {
-  const s = sizing();
-  $('vol-out').textContent = `${fmt(state.litres, 1)} L`;
-  $('temp-out').textContent = `${fmt(state.tempC, 0)} °C`;
-  $('r-n2').textContent = `${fmt(s.nN2, 2)} mol`;
-  $('r-naz').textContent = `${fmt(s.nAzide, 2)} mol`;
-  $('r-mm').textContent = `${fmt(AB.M_NAN3, 2)} g/mol`;
-  $('r-g').textContent = `${fmt(s.grams, 1)} g`;
-  $('r-na').textContent = `${fmt(s.gramsNa, 1)} g`;
-  const per = (s.nN2 * N_A) / N_GAS;
-  const e = Math.floor(Math.log10(per));
-  $('r-dot').textContent = `${fmt(per / 10 ** e, 1)} × 10^${e} N₂`;
-  const chk = AB.gasFrom(130, 273.15);
-  $('r-check').textContent = `${fmt(chk.nN2, 2)} mol · ${fmt(chk.litres, 1)} L`;
-  $('t-g').textContent = fmt(s.grams, 0);
+const eventAt = (ms) => (ms < AB.IGNITE_MS ? 'sensor trip' : ms < FULL_MS ? 'ignition · filling' : ms < HOLD_TO ? 'bag full' : 'venting');
+let lastPlot = -1;
+function readout(full = true) {
+  const s = sizing(), f = bagAt(state.ms);
+  $('clock-ms').textContent = `${fmt(state.ms, 1)} ms`;
+  $('clock-ev').textContent = eventAt(state.ms);
   $('t-ms').textContent = `${fmt(state.ms, 0)} ms`;
-  $('t-l').textContent = fmt(fillAt(state.ms) * state.litres, 0);
-  $('p-now').textContent = `${fmt(state.ms, 1)} ms · ${fmt(fillAt(state.ms) * state.litres, 1)} L`;
-  drawPlot();
+  $('t-l').textContent = fmt(f * state.litres, 0);
+  $('p-now').textContent = `${fmt(state.ms, 1)} ms · ${fmt(f * state.litres, 1)} L`;
+  if (full) {
+    $('vol-out').textContent = `${fmt(state.litres, 1)} L`;
+    $('temp-out').textContent = `${fmt(state.tempC, 0)} °C`;
+    $('r-n2').textContent = `${fmt(s.nN2, 2)} mol`;
+    $('r-naz').textContent = `${fmt(s.nAzide, 2)} mol`;
+    $('r-mm').textContent = `${fmt(AB.M_NAN3, 2)} g/mol`;
+    $('r-g').textContent = `${fmt(s.grams, 1)} g`;
+    $('r-na').textContent = `${fmt(s.gramsNa, 1)} g`;
+    const ax = AB.bagAxes(state.litres);
+    $('r-axes').textContent = `${fmt(2 * ax.radius, 1)} · ${fmt(2 * ax.depth, 1)} cm`;
+    $('r-travel').textContent = `${fmt(travelCm(FULL_MS), 1)} cm`;
+    const per = (s.nN2 * N_A) / N_GAS, e = Math.floor(Math.log10(per));
+    $('r-dot').textContent = `${fmt(per / 10 ** e, 1)} × 10^${e} N₂`;
+    const chk = AB.gasFrom(130, 273.15);
+    $('r-check').textContent = `${fmt(chk.nN2, 2)} mol · ${fmt(chk.litres, 1)} L`;
+    $('t-g').textContent = fmt(s.grams, 0);
+  }
+  if (full || Math.abs(state.ms - lastPlot) > 0.2) { lastPlot = state.ms; drawPlot(); }
 }
 
 // ---------- pose at a time ----------
 function pose(ms, clock = 0) {
-  const f = fillAt(ms);
-  const rFull = bagRadius(state.litres);
-  const r = Math.max(0.01, rFull * Math.cbrt(f));
+  const f = bagAt(ms), filling = ms <= HOLD_TO;
+  const ax = AB.bagAxes(state.litres), r = Math.max(0.01, ax.radius * Math.cbrt(f)), d = Math.max(0.01, ax.depth * Math.cbrt(f));
   bag.visible = f > 0.001;
-  bag.scale.set(0.55 * r, r, r);
-  bag.position.set(4 + 0.55 * r, 0, 0);
-  // pellets burn in proportion to gas made: mass is conserved
-  const burnt = Math.round(f * N_PELLET);
-  const zero = new THREE.Matrix4().makeScale(0, 0, 0);
-  for (let i = 0; i < N_PELLET; i += 1) pellets.setMatrixAt(i, i < burnt ? zero : pelletM[i]);
+  bag.scale.set(d, r, r); bag.position.set(3.5 + d, 0, 0);
+  // hub cover splits at ignition and swings open over 3 ms
+  const open = Math.min(1, Math.max(0, (ms - AB.IGNITE_MS) / 3));
+  for (const fl of flaps) fl.pivot.rotation.z = fl.sgn * open * 1.9;
+  // pellets burn as gas is made
+  const burnt = Math.round(Math.min(1, AB.bagFill(Math.min(ms, FULL_MS))) * N_PELLET);
+  for (let i = 0; i < N_PELLET; i += 1) pellets.setMatrixAt(i, i < burnt ? ZERO : pelletM[i]);
   pellets.instanceMatrix.needsUpdate = true;
-  // gas: the first f·N dots exist; each lives inside the current bag
+  // N2 floods in: each molecule is born at the inflator and streams out to its place in the bag
   const live = Math.round(f * N_GAS);
   gas.count = live;
   for (let i = 0; i < live; i += 1) {
     const h = gasHome[i], sp = gasSpin[i];
-    v.set(4 + 0.55 * r * (1 + h.x) * 0.98, r * h.y * 0.96, r * h.z * 0.96);
+    const born = i / N_GAS, k = filling ? Math.min(1, (f - born) / 0.07) : 1, e = k * (2 - k);
+    v.set(3.5 + d * (1 + h.x) * 0.96, r * h.y * 0.95, r * h.z * 0.95);
+    v.x = 2 + (v.x - 2) * e; v.y *= e; v.z *= e;
     q.setFromEuler(new THREE.Euler(sp.x + clock * sp.z, sp.y + clock * sp.z * 0.7, 0));
-    m4.compose(v, q, s3);
-    gas.setMatrixAt(i, m4);
+    m4.compose(v, q, s3); gas.setMatrixAt(i, m4);
   }
   gas.instanceMatrix.needsUpdate = true;
-  // occupant keeps moving as the car stops; the full bag catches the head
-  const u = Math.min(1, ms / CONTACT_MS);
-  const lean = 26 * u * u + (ms > CONTACT_MS ? Math.min(8, (ms - CONTACT_MS) * 0.35) : 0);
-  dummy.position.x = dummyX0 - lean;
-  dummy.rotation.z = Math.min(0.28, lean / 120);
-  head.position.x = -Math.min(6, lean * 0.16);
+  // the occupant keeps moving as the car stops; at 30 ms it has barely started
+  const t = travelCm(Math.min(ms, VENT_TO));
+  dummy.position.x = t;
+  headG.rotation.z = -Math.min(0.2, t * 0.006);
 }
 
-// ---------- controls ----------
+// ---------- controls and loop ----------
 const size = watchSize(stage, renderer, camera, frameCamera);
 const render = () => { controls.update(); renderer.render(scene, camera); };
 function setMs(ms) { state.ms = Math.max(0, Math.min(END_MS, ms)); pose(state.ms); readout(); }
 $('crash').addEventListener('click', () => {
-  if (reduceMotion) { setMs(state.ms >= END_MS - 1 ? 0 : 60); render(); return; }
-  state.ms = 0; state.playing = true; $('crash').textContent = 'Run it again';
+  if (reduceMotion) { setMs(state.ms >= FULL_MS ? 0 : FULL_MS); render(); return; }
+  state.phase = 0;
 });
 $('vol').addEventListener('input', (e) => { state.litres = Number(e.target.value); pose(state.ms); readout(); if (reduceMotion) render(); });
 $('temp').addEventListener('input', (e) => { state.tempC = Number(e.target.value); readout(); if (reduceMotion) render(); });
 
 const startMs = params.has('t') ? Number(params.get('t')) : null;
-setMs(startMs ?? (reduceMotion ? 60 : 0));
+setMs(startMs ?? (reduceMotion ? FULL_MS : 0));
 if (reduceMotion || (CAPTURE && startMs !== null)) {
   controls.enableDamping = false;
   controls.addEventListener('change', () => renderer.render(scene, camera));
@@ -246,15 +285,15 @@ if (reduceMotion || (CAPTURE && startMs !== null)) {
   window.addEventListener('atoms-webgl-resume', render);
   render(); ready();
 } else {
-  if (params.has('play')) state.playing = true;
+  // idle loop at 250×: 0 → 48 ms of crash time (12 s), a short pause, then again
+  const LOOP_S = (VENT_TO * AB.SLOWMO) / 1000, PAUSE_S = 0.8;
   runLoop({
     isLost, size,
     frame: (t, dt) => {
-      if (state.playing) {
-        state.ms += (dt * 1000) / SLOWMO;
-        if (state.ms >= END_MS) { state.ms = END_MS; state.playing = false; }
-        readout();
-      }
+      state.phase += dt;
+      if (state.phase > LOOP_S + PAUSE_S) state.phase = 0;
+      state.ms = Math.min(VENT_TO, (state.phase * 1000) / AB.SLOWMO);
+      readout(false);
       pose(state.ms, t);
       controls.update(); renderer.render(scene, camera);
     },

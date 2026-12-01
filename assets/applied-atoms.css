@@ -4,6 +4,9 @@
 .card button.go { background: var(--red); color: #fff; border-color: var(--ink); }
 .card button.go:hover { background: #a80d0d; color: #fff; }
 .card button.go[aria-pressed="true"] { background: var(--ink); color: #fff; }
+/* pages whose one red is reserved for something in the scene use an ink action button */
+.card button.go.ink { background: var(--ink); color: #fff; }
+.card button.go.ink:hover { background: #3a423a; color: #fff; }
 .vecs td.red, .vecs .red { color: var(--red); font-weight: 700; }
 .vecs td:first-child { white-space: normal; }
 .plot { display: block; width: 100%; height: auto; border: 1px solid var(--ink); background: #fff; margin: 6px 0 4px; }
@@ -28,3 +31,4 @@ body.capture .panel-plot { display: block; }
   .hud-top h1 { font-size: 26px; }
   .idea .more { display: none; }
 }
+
