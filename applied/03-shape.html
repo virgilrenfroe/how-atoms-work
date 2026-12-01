@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microwave oven, applied — How Atoms Work</title>
+  <meta name="description" content="How molecules shape, applied: inside a microwave oven, bent polar water molecules twist with a 2.45 GHz field and heat the food. Straight CO₂ does not twist.">
+  <meta property="og:title" content="Microwave oven, applied — How Atoms Work">
+  <meta property="og:description" content="Water is bent, so it has a positive side and a negative side. The oven's field twists it 4.9 billion times a second. Straight CO₂ stays still.">
+  <meta property="og:image" content="https://seethesystems.com/how-atoms-work/og/applied-03.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Share card: a microwave oven cavity with its field map and a dish of water heating in hot spots.">
+  <meta property="og:url" content="https://seethesystems.com/how-atoms-work/applied/03-shape.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="How Atoms Work">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://seethesystems.com/how-atoms-work/og/applied-03.png">
+  <meta name="theme-color" content="#eef1f4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/applied-showcase.css">
+  <link rel="stylesheet" href="../assets/applied-atoms.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "../assets/vendor/three/build/three.module.js",
+      "three/addons/": "../assets/vendor/three/examples/jsm/"
+  } }
+  </script>
+  <script src="../assets/webgl-restore.js"></script>
+</head>
+<body class="showcase rf">
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-label="A microwave oven cavity seen from the front. The floor shows the field map with five hot spots in a row. A dish of water turns on the glass plate, and each drawn water molecule twists with the field."></canvas>
+  </div>
+  <img class="poster" loading="lazy" src="03-shape-still.jpg" alt="The oven cavity: a field map with five hot spots, and a dish of water warming in rings as it turns.">
+
+  <header class="hud-top">
+    <nav class="crumbs" aria-label="Back to the lesson">
+      <a href="../demos/03-shape.html">← How molecules shape</a>
+      <span>How Atoms Work · Applied</span>
+    </nav>
+    <h1>Bent water <em>twists</em>. Straight CO₂ doesn’t.</h1>
+    <p class="idea"><b>This is lesson 03’s idea · How molecules shape</b>
+      Water is bent at 104.5°, so its two O–H pulls do not cancel.<span class="more"> One side is δ−, the other δ+.</span>
+      The oven’s field<span class="more"> flips 4.9 billion times a second and</span> twists every water molecule back and forth:
+      <span class="red">dipole rotation</span>. The jostling it causes is heat.<span class="more">
+      CO₂ is straight at 180°, its pulls cancel, and the field has nothing to grab.</span></p>
+  </header>
+
+  <aside class="card" id="card" aria-label="Readout">
+    <button class="card-toggle" id="card-toggle" type="button" aria-expanded="false">
+      <span id="t-mol">H₂O</span>
+      <span class="calls">+<span id="t-dt">0.0</span> °C</span>
+      <span><span id="t-time">0</span> s</span>
+      <span aria-hidden="true">▴</span>
+    </button>
+    <div class="card-body">
+      <div class="card-head"><span>Cavity readout · 2.45 <span class="unit">GHz</span></span></div>
+      <p class="label-sm">Molecule in the dish</p>
+      <div class="seg" role="group" aria-label="Molecule">
+        <button type="button" id="m-water" aria-pressed="true">H₂O · bent</button>
+        <button type="button" id="m-co2" aria-pressed="false">CO₂ · linear</button>
+      </div>
+      <div class="row-btns">
+        <button type="button" id="run" class="go" aria-pressed="false">Start the magnetron</button>
+        <button type="button" id="reset">Cool the dish</button>
+      </div>
+      <table class="vecs" aria-label="Oven numbers">
+        <tbody>
+          <tr><td>Frequency f</td><td>2.45 GHz</td></tr>
+          <tr><td>Wavelength λ = c / f</td><td id="r-lambda">—</td></tr>
+          <tr><td>Half wavelength λ / 2</td><td id="r-half">—</td></tr>
+          <tr><td>Hot spots apart, this cavity</td><td id="r-spots">—</td></tr>
+          <tr><td>Field flips per second</td><td id="r-flips">—</td></tr>
+          <tr><td>Bond angle</td><td id="r-angle">—</td></tr>
+          <tr><td>Net dipole μ = 2 μ<sub>bond</sub> cos(θ/2)</td><td id="r-mu" class="red">—</td></tr>
+          <tr><td>Time on</td><td id="r-time">0 s</td></tr>
+          <tr><td>Dish average ΔT = P t / (m c)</td><td id="r-dt" class="red">+0.0 °C</td></tr>
+        </tbody>
+      </table>
+      <p class="fine" id="r-note">Dish: 250 g of water absorbing 800 W, c = 4.184 J/(g·°C). The field is shown slowed about a billion times.</p>
+      <p class="fine">2.45 GHz is not a resonance of water. The field simply keeps turning polar molecules, and they bump their neighbors. The turntable carries the food through the hot spots, which is why the warm areas form rings.</p>
+      <p class="fine">The holes in the door are about 2 mm across. That is far smaller than the 12 cm wavelength, so the waves stay inside while light gets out.</p>
+      <a class="lesson-link" href="../demos/03-shape.html">Back to How molecules shape →</a>
+    </div>
+  </aside>
+
+  <p class="hint">Drag to look around · stop or restart the magnetron · switch the dish to CO₂</p>
+  <footer class="foot"><a href="https://seethesystems.com/how-atoms-work/">How Atoms Work</a></footer>
+  <p class="status" id="status">Loading the oven…</p>
+  <script type="module" src="03-shape.js"></script>
+</body>
+</html>

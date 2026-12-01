@@ -1,0 +1,11 @@
+/* Variables the copied applied-callout.css expects, scoped to the card so the
+   lesson's dark night-map theme is untouched. */
+.applied-callout {
+  --ground: #e7efe4;
+  --vellum: rgba(248, 246, 239, 0.97);
+  --ink: #1a1f1a;
+  --signal: #d01212;
+  --mono: "Space Mono", ui-monospace, monospace;
+  max-width: 40rem;
+}
+.applied-callout-desc { font-family: "Instrument Sans", sans-serif; }

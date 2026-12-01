@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airbag inflator, applied — How Atoms Work</title>
+  <meta name="description" content="How reactions happen, applied: 2 NaN₃ → 2 Na + 3 N₂. Stoichiometry and the ideal gas law set how many grams of sodium azide fill a driver airbag in about 30 milliseconds.">
+  <meta property="og:title" content="Airbag inflator, applied — How Atoms Work">
+  <meta property="og:description" content="Count the atoms, then count the grams: 2 NaN₃ → 2 Na + 3 N₂ fills a driver airbag in about 30 milliseconds.">
+  <meta property="og:image" content="https://seethesystems.com/how-atoms-work/og/applied-06.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Share card: a car's driver corner with the airbag full of red nitrogen molecules in front of a belted crash-test dummy.">
+  <meta property="og:url" content="https://seethesystems.com/how-atoms-work/applied/06-reactions.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="How Atoms Work">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://seethesystems.com/how-atoms-work/og/applied-06.png">
+  <meta name="theme-color" content="#f1f1ee">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/applied-showcase.css">
+  <link rel="stylesheet" href="../assets/applied-atoms.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "../assets/vendor/three/build/three.module.js",
+      "three/addons/": "../assets/vendor/three/examples/jsm/"
+  } }
+  </script>
+  <script src="../assets/webgl-restore.js"></script>
+  <style>/* the slow-motion clock, in the open gap above the scene */
+.clock { position: fixed; top: 22px; left: 50%; transform: translateX(-30%); width: 176px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 8px 12px; background: var(--vellum); border: 1.5px solid var(--ink); font-family: var(--mono); pointer-events: none; z-index: 2; }
+.clock-ms { font: 700 30px/1 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; display: inline-block; width: 7ch; text-align: right; white-space: nowrap; }
+.clock-ev { white-space: nowrap; }
+.clock-ev { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.clock-slow { font: 11px/1.2 var(--mono); color: #4a524a; }
+body.capture .clock { display: none; }
+@media (max-width: 760px), ((pointer: coarse) and (max-height: 600px)) {
+  .clock { top: auto; left: auto; right: 10px; bottom: 196px; transform: none; padding: 5px 8px; width: 138px; }
+  .clock-ms { font-size: 20px; }
+  .clock-ev, .clock-slow { font-size: 9.5px; }
+}
+  </style>
+</head>
+<body class="showcase crash">
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-label="The driver's corner of a car, seen from beside and slightly behind the driver: dash, steering wheel on its column ending in the dash, and a seated crash-test dummy wearing a three-point belt. In slow motion, the hub cover splits and the airbag swells out of the wheel hub into a round fabric cushion filled with red nitrogen molecules streaming from the inflator; it is full at 30 milliseconds, while the dummy has barely begun to move."></canvas>
+  </div>
+  <img class="poster" loading="lazy" src="06-reactions-still.jpg" alt="A car's driver corner: the airbag, a round fabric cushion full of red nitrogen molecules, in front of a belted crash-test dummy.">
+
+  <header class="hud-top">
+    <nav class="crumbs" aria-label="Back to the lesson">
+      <a href="../demos/06-reactions.html">← How reactions happen</a>
+      <span>How Atoms Work · Applied</span>
+    </nav>
+    <h1>Count the atoms. Fill the bag in <em>30 ms</em>.</h1>
+    <p class="idea"><b>This is lesson 06’s idea · How reactions happen</b>
+      A reaction rearranges atoms; it does not make or lose them.<span class="more"> 2 NaN₃ → 2 Na + 3 N₂ has 2 sodium and 6 nitrogen on each side.</span>
+      Every 2 mol of sodium azide gives 3 mol of nitrogen gas, and the ideal gas law turns those moles into the litres that fill the bag.
+      An <span class="red">automotive safety engineer</span> sizes the charge with exactly this math.</p>
+  </header>
+
+  <div class="clock" aria-live="off">
+    <span class="clock-ms" id="clock-ms">0.0 ms</span>
+    <span class="clock-ev" id="clock-ev">sensor trip</span>
+    <span class="clock-slow">slowed ~250×</span>
+  </div>
+
+  <section class="panel-plot" aria-label="Crash clock">
+    <h2><span>Clock · slowed ~250×</span><span id="p-now">0 <span class="unit">ms</span></span></h2>
+    <canvas id="plot" width="1040" height="300" aria-label="Bag volume and occupant travel against milliseconds after the crash sensor trips, with the sensor trip at 0, ignition at 2 and the bag full at 30 ms."></canvas>
+  </section>
+
+  <aside class="card" id="card" aria-label="Readout">
+    <button class="card-toggle" id="card-toggle" type="button" aria-expanded="false">
+      <span id="t-ms">0 ms</span>
+      <span><span id="t-g">—</span> g NaN₃</span>
+      <span><span id="t-l">0</span> L</span>
+      <span aria-hidden="true">▴</span>
+    </button>
+    <div class="card-body">
+      <div class="card-head"><span>Inflator sizing</span></div>
+      <p class="eq">2 NaN₃ → 2 Na + 3 N₂<br><span id="tally">Na 2 = 2 · N 6 = 6</span></p>
+      <div class="row-btns">
+        <button type="button" id="crash" class="go ink">Replay the crash</button>
+      </div>
+      <label class="ctrl">Bag volume <input id="vol" type="range" min="30" max="150" step="0.1" value="70.8"><output id="vol-out">70.8 L</output></label>
+      <label class="ctrl">Gas temp. <input id="temp" type="range" min="0" max="300" step="1" value="25"><output id="temp-out">25 °C</output></label>
+      <table class="vecs" aria-label="Stoichiometry">
+        <tbody>
+          <tr><td>N₂ needed, n = PV / RT</td><td id="r-n2">—</td></tr>
+          <tr><td>NaN₃ needed, × 2/3</td><td id="r-naz">—</td></tr>
+          <tr><td>Molar mass NaN₃</td><td id="r-mm">—</td></tr>
+          <tr><td>Sodium azide charge</td><td id="r-g">—</td></tr>
+          <tr><td>Sodium metal left over</td><td id="r-na">—</td></tr>
+          <tr><td>Bag width · depth (rounded cushion)</td><td id="r-axes">—</td></tr>
+          <tr><td>Occupant travel at 30 ms</td><td id="r-travel">—</td></tr>
+          <tr><td>Each red dot of N₂</td><td id="r-dot">—</td></tr>
+          <tr><td>Check: 130 g at 0 °C, 1 atm</td><td id="r-check">—</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Pressure 1.00 atm, R = 8.314 J/(mol·K). Real inflator gas is hot, so a hotter fill needs fewer grams; try the slider. The default bag is a 2.5 ft³ driver bag.</p>
+      <p class="fine">Azide inflators also held KNO₃ and SiO₂. The KNO₃ turns the hot sodium metal into oxides, 10 Na + 2 KNO₃ → K₂O + 5 Na₂O + N₂, and SiO₂ binds those oxides into a harmless glass. Most airbags built since about 2000 use other, less toxic propellants; the counting works the same way.</p>
+      <p class="fine">The clock starts when the crash sensor trips, 15 ms into a modeled 30 mph barrier pulse; occupant travel is that pulse’s free motion, before the belt takes up its slack. The fill curve between ignition and full is a smooth model, the bag shape is simplified, and venting is sketched. The end volume comes from the stoichiometry.</p>
+      <a class="lesson-link" href="../demos/06-reactions.html">Back to How reactions happen →</a>
+    </div>
+  </aside>
+
+  <p class="hint">Drag to look around · change the bag size and gas temperature</p>
+  <footer class="foot"><a href="https://seethesystems.com/how-atoms-work/">How Atoms Work</a></footer>
+  <p class="status" id="status">Loading the cockpit…</p>
+  <script type="module" src="06-reactions.js"></script>
+</body>
+</html>
