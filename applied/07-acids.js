@@ -141,7 +141,7 @@ function drawPlot(vb) {
   for (let v = 0; v <= 50; v += 0.05) { const p = ions(v).ph; if (v === 0) g.moveTo(X(v), Y(p)); else g.lineTo(X(v), Y(p)); }
   g.stroke();
   const p = ions(vb).ph;
-  $('plot-ph').textContent = `pH ${fmt(p, 2)} at ${fmt(vb, 1)} mL`;
+  $('plot-ph').innerHTML = `<span class="unit">pH</span> ${fmt(p, 2)} at ${fmt(vb, 1)} <span class="unit">mL</span>`;   // pH and mL keep their case under the uppercase header
   g.fillStyle = '#1a1f1a'; g.beginPath(); g.arc(X(vb), Y(p), 8, 0, 6.283); g.fill();
   g.setLineDash([6, 6]); g.strokeStyle = 'rgba(20,40,50,.45)'; g.lineWidth = 2;
   g.beginPath(); g.moveTo(X(25), T); g.lineTo(X(25), H - B); g.stroke(); g.setLineDash([]);
