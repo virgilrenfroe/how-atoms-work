@@ -267,7 +267,7 @@ function readout(full = true) {
   $('clock-ev').textContent = eventAt(state.ms);
   $('t-ms').textContent = `${fmt(state.ms, 0)} ms`;
   $('t-l').textContent = fmt(f * state.litres, 0);
-  $('p-now').textContent = `${fmt(state.ms, 1)} ms · ${fmt(f * state.litres, 1)} L`;
+  $('p-now').innerHTML = `${fmt(state.ms, 1)} <span class="unit">ms</span> · ${fmt(f * state.litres, 1)} L`;   // ms keeps its case under the uppercase header
   if (full) {
     $('vol-out').textContent = `${fmt(state.litres, 1)} L`;
     $('temp-out').textContent = `${fmt(state.tempC, 0)} °C`;
