@@ -25,6 +25,9 @@ function frameCamera(w, h) {
   camera.fov = portrait ? 56 : 36;
   camera.position.set(portrait ? -14 : -2, portrait ? 14 : 12, portrait ? 122 : 92);
   controls.target.set(portrait ? -12 : 2, portrait ? -6 : -4, 0);
+  // landscape: the tower sits lower and smaller so it clears the idea box in the top left
+  tower.position.set(-36, portrait ? -8 : -15, -10); tower.scale.setScalar(portrait ? 0.85 : 0.6);
+  lens.position.set(-21, portrait ? -6 : -8.5, -6); lens.rotation.z = Math.PI / 2 + (portrait ? 0 : 0.22);
   camera.updateProjectionMatrix(); controls.update();
 }
 scene.add(new THREE.HemisphereLight(0xffffff, 0xc8d2da, 1.6));
