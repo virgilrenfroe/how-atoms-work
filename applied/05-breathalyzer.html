@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breathalyzer fuel cell, applied — How Atoms Work</title>
+  <meta name="description" content="Ethanol, applied: in a fuel-cell breath tester, platinum oxidizes ethanol to acetaldehyde and then acetic acid. Every molecule releases electrons, so the current is proportional to the alcohol in the breath.">
+  <meta property="og:title" content="Breathalyzer fuel cell, applied — How Atoms Work">
+  <meta property="og:description" content="Blow into the cell. Each ethanol molecule gives up electrons on platinum, so the current counts the alcohol.">
+  <meta property="og:image" content="https://seethesystems.com/how-atoms-work/og/applied-05.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Share card: a breath plume streaming into a fuel-cell sensor, with electrons running through the wire.">
+  <meta property="og:url" content="https://seethesystems.com/how-atoms-work/applied/05-breathalyzer.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="How Atoms Work">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://seethesystems.com/how-atoms-work/og/applied-05.png">
+  <meta name="theme-color" content="#f3f5f2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/applied-showcase.css">
+  <link rel="stylesheet" href="../assets/applied-atoms.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "../assets/vendor/three/build/three.module.js",
+      "three/addons/": "../assets/vendor/three/examples/jsm/"
+  } }
+  </script>
+  <script src="../assets/webgl-restore.js"></script>
+</head>
+<body class="showcase bench">
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-label="A breath plume streams through a mouthpiece into a fuel-cell sensor. Ethanol molecules react on the platinum layer, and electrons run around the wire."></canvas>
+  </div>
+  <img class="poster" loading="lazy" src="05-breathalyzer-still.jpg" alt="The breath tester: a plume entering the fuel cell, ethanol molecules reacting on platinum, electrons flowing in the wire.">
+
+  <header class="hud-top">
+    <nav class="crumbs" aria-label="Back to the lesson">
+      <a href="../demos/ethanol.html">← Ethanol · C₂H₆O</a>
+      <span>How Atoms Work · Applied</span>
+    </nav>
+    <h1>Every ethanol gives up <em>electrons</em>.</h1>
+    <p class="idea"><b>This is the ethanol lesson’s idea</b>
+      Ethanol is C₂H₆O with an O–H on one end. On platinum it loses hydrogen and electrons: first to acetaldehyde, then to acetic acid.<span class="more">
+      Each molecule sends the same number of electrons around the wire, so twice the alcohol makes twice the current.</span>
+      A <span class="red">sensor engineer</span> calibrates that ratio into a reading.</p>
+  </header>
+
+  <section class="panel-plot" aria-label="Sensor current and calibration">
+    <h2><span>Cell current · calibration</span><span class="red" id="p-read">0.000</span></h2>
+    <canvas id="plot" width="1040" height="300" aria-label="Current against time, and charge against alcohol concentration"></canvas>
+  </section>
+
+  <aside class="card" id="card" aria-label="Readout">
+    <button class="card-toggle" id="card-toggle" type="button" aria-expanded="false">
+      <span>BAC <span id="t-bac">0.080</span></span>
+      <span class="calls"><span id="t-q">0.00</span> mC</span>
+      <span id="t-state">ready</span>
+      <span aria-hidden="true">▴</span>
+    </button>
+    <div class="card-body">
+      <div class="card-head"><span>Fuel-cell sensor</span><span class="fps" id="fps">— fps</span></div>
+      <p class="eq">C₂H₅OH → CH₃CHO + 2 H⁺ + 2 e⁻<br>CH₃CHO + H₂O → CH₃COOH + 2 H⁺ + 2 e⁻<br>O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O</p>
+      <label class="ctrl">Blood alcohol <input id="bac" type="range" min="0" max="0.2" step="0.005" value="0.08"><output id="bac-out">0.080</output></label>
+      <div class="row-btns"><button type="button" id="blow" class="go">Blow into the tube</button></div>
+      <table class="vecs" aria-label="Sensor numbers">
+        <tbody>
+          <tr><td>Breath alcohol, 2100 : 1</td><td id="r-brac">—</td></tr>
+          <tr><td>Ethanol in 1.0 mL sample</td><td id="r-mol">—</td></tr>
+          <tr><td>Electrons, 4 per molecule</td><td id="r-e">—</td></tr>
+          <tr><td>Charge Q = n · 4 · F</td><td id="r-q">—</td></tr>
+          <tr><td>Charge ÷ alcohol (the calibration)</td><td id="r-k" class="red">—</td></tr>
+          <tr><td>Meter reads</td><td id="r-read" class="red">—</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">BAC is grams of alcohol per 100 mL of blood. US testers assume 2100 mL of deep-lung breath holds as much alcohol as 1 mL of blood, so 0.080 g per 210 L of breath reads as 0.080.</p>
+      <p class="fine">The charge assumes every molecule goes all the way to acetic acid. A real cell converts only part of the sample, so it is calibrated with a known 0.080 gas standard. Because the charge stays proportional, one calibration point fixes the whole line. The current curve’s shape is a model; its area is the charge.</p>
+      <a class="lesson-link" href="../demos/ethanol.html">Back to Ethanol →</a>
+    </div>
+  </aside>
+
+  <p class="hint">Set the blood alcohol · blow into the tube · drag to look around</p>
+  <footer class="foot"><a href="https://seethesystems.com/how-atoms-work/">How Atoms Work</a></footer>
+  <p class="status" id="status">Loading the sensor…</p>
+  <script type="module" src="05-breathalyzer.js"></script>
+</body>
+</html>

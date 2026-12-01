@@ -28,3 +28,10 @@ body.capture .panel-plot { display: block; }
   .hud-top h1 { font-size: 26px; }
   .idea .more { display: none; }
 }
+
+/* Sensor bench: pale lab bench, instrument greys */
+body.bench { background: radial-gradient(120% 90% at 50% 8%, #ffffff 0%, #f3f5f2 50%, #e3e8e2 100%); }
+/* Process plant: clean white with blue-grey steel */
+body.plant { background: radial-gradient(120% 90% at 50% 8%, #ffffff 0%, #eef2f5 50%, #dce4ea 100%); }
+/* Water treatment: pale aqua */
+body.aqua { background: radial-gradient(120% 90% at 50% 8%, #ffffff 0%, #ecf6f7 50%, #d6eaec 100%); }
