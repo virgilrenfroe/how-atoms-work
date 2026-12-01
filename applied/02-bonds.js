@@ -8,7 +8,7 @@ wireCardToggle();
 
 const N = isPhone ? 9 : 12;                 // ions along an edge
 const D = SA.nearest();                     // 2.82 Å
-const N_BRINE = isPhone ? 140 : 360;
+const N_BRINE = isPhone ? 46 : 110;      // a few dissolved ions of each, so the cube reads first
 const GROW_S = 12;
 const state = { t: -1 };
 
@@ -53,9 +53,13 @@ let seed = 4; const rnd = () => { seed = (seed * 16807) % 2147483647; return (se
 const brine = [];
 for (let i = 0; i < N_BRINE * 2; i += 1) {
   // dissolved ions drawn sparsely in the lower brine so the crystal stays in view
-  const r = 48 * Math.sqrt(rnd()), th = rnd() * Math.PI * 2;
-  brine.push({ el: i % 2 ? 'Cl' : 'Na', p: new THREE.Vector3(r * Math.cos(th), -22 - rnd() * 14, r * Math.sin(th)), w: rnd() * 6.28 });
+  const r = 24 + 24 * Math.sqrt(rnd()), th = rnd() * Math.PI * 2;
+  brine.push({ el: i % 2 ? 'Cl' : 'Na', p: new THREE.Vector3(r * Math.cos(th), -24 - rnd() * 12, r * Math.sin(th)), w: rnd() * 6.28 });
 }
+// the one red accent: the outline of the finished cube, which the ions fill as it grows
+const edge = (N - 1) * D + 2 * SA.R_CL;
+const outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(edge, edge, edge)), new THREE.LineBasicMaterial({ color: 0xd01212 }));
+scene.add(outline);
 // beaker glass and the evaporating surface
 const glass = new THREE.Mesh(new THREE.CylinderGeometry(52, 52, 74, 64, 1, true), new THREE.MeshPhysicalMaterial({ color: 0xeaf4f8, roughness: 0.05, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false }));
 scene.add(glass);
