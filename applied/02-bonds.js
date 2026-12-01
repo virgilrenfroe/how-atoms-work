@@ -58,8 +58,18 @@ for (let i = 0; i < N_BRINE * 2; i += 1) {
 }
 // the one red accent: the outline of the finished cube, which the ions fill as it grows
 const edge = (N - 1) * D + 2 * SA.R_CL;
-const outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(edge, edge, edge)), new THREE.LineBasicMaterial({ color: 0xd01212 }));
-scene.add(outline);
+// drawn as 12 slim red rods so it still reads in a small thumbnail (thicker in stills and share images)
+const outline = new THREE.Group(); scene.add(outline);
+{
+  const rod = CAPTURE ? 0.6 : 0.34, h = edge / 2;
+  const rodMat = new THREE.MeshBasicMaterial({ color: 0xd01212 });
+  const rodGeo = new THREE.CylinderGeometry(rod, rod, edge + rod * 2, 10);
+  for (const a of [-h, h]) for (const b of [-h, h]) {
+    const y = new THREE.Mesh(rodGeo, rodMat); y.position.set(a, 0, b); outline.add(y);
+    const x = new THREE.Mesh(rodGeo, rodMat); x.rotation.z = Math.PI / 2; x.position.set(0, a, b); outline.add(x);
+    const z = new THREE.Mesh(rodGeo, rodMat); z.rotation.x = Math.PI / 2; z.position.set(a, b, 0); outline.add(z);
+  }
+}
 // beaker glass and the evaporating surface
 const glass = new THREE.Mesh(new THREE.CylinderGeometry(52, 52, 74, 64, 1, true), new THREE.MeshPhysicalMaterial({ color: 0xeaf4f8, roughness: 0.05, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false }));
 scene.add(glass);
