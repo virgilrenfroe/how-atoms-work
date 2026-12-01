@@ -35,6 +35,7 @@ function gapRect(w, h, portrait) {
 }
 const FIT_DESK = [[-40, -19, -14], [66, 19, 14]], FIT_PHONE = [[-95, -19, -14], [66, 19, 14]];
 let portraitNow = false;
+const CLEAR = 26;   // px between the case and the idea card at desktop sizes (24 asked, 2 spare)
 function frameCamera(w, h) {
   const portrait = h > w; portraitNow = portrait;
   camera.fov = portrait ? 40 : 30;
@@ -52,11 +53,33 @@ function frameCamera(w, h) {
     const b = box(); d *= Math.max((b.x1 - b.x0) / (rect.right - rect.left), (b.y1 - b.y0) / (rect.bottom - rect.top));
   }
   camera.position.copy(aim).addScaledVector(dir, d); camera.lookAt(aim); camera.updateProjectionMatrix();
-  const b = box();
-  camera.setViewOffset(w, h, (b.x0 + b.x1) / 2 - (rect.left + rect.right) / 2, (b.y0 + b.y1) / 2 - (rect.top + rect.bottom) / 2, w, h);
+  let b = box(), ox = (rect.left + rect.right) / 2 - (b.x0 + b.x1) / 2, oy = (rect.top + rect.bottom) / 2 - (b.y0 + b.y1) / 2, clear = null;
+  if (!portrait) {
+    // desktop: slide the case down and right until its outline clears the idea card by CLEAR px, shrinking a little only if it must
+    const ideaEl = document.querySelector('.idea'), ib = ideaEl && ideaEl.getBoundingClientRect(), plot = document.querySelector('.panel-plot');
+    const floor = plot && getComputedStyle(plot).display !== 'none' ? plot.getBoundingClientRect().top - 10 : h - 10;
+    const outline = [], sil = silhouette(0);   // the outline, densified so long straight edges are measured along their length
+    for (const z of [-14, 14]) sil.forEach((q, j) => { const n = sil[(j + 1) % sil.length], steps = Math.max(1, Math.ceil(q.distanceTo(n))); for (let u = 0; u < steps; u += 1) outline.push(new THREE.Vector3(q.x + (n.x - q.x) * u / steps, q.y + (n.y - q.y) * u / steps, z)); });
+    for (const [x, y] of [[-49, -25.5], [-11, -25.5], [-49, -21.5]]) outline.push(new THREE.Vector3(x, y, 0));   // the vent label
+    outline.push(EXH0.clone().addScaledVector(EXH, 13));
+    const wpts = outline.map((v) => v.applyMatrix4(dev.matrixWorld));
+    const proj = () => { camera.updateMatrixWorld(); return wpts.map((p) => { const v = p.clone().project(camera); return [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h]; }); };
+    const gap = (P, dx, dy) => { let m = 1e9; for (const [x, y] of P) { const X = x + dx, Y = y + dy; if (X < 0) continue; const ex = Math.max(ib.left - X, 0, X - ib.right), ey = Math.max(ib.top - Y, 0, Y - ib.bottom); m = Math.min(m, Math.hypot(ex, ey)); } return m; };
+    if (ib && ib.width > 0) for (let k = 0; k < 14; k += 1) {
+      const P = proj(); let best = null;
+      const xr = Math.max(...P.map((q) => q[0])), yb = Math.max(...P.map((q) => q[1]));
+      for (let dy = 0; oy + dy + yb <= floor; dy += 2) for (let dx = 0; ox + dx + xr <= rect.right; dx += 2) {
+        if (best && dx * dx + dy * dy >= best[2]) break;
+        if (gap(P, ox + dx, oy + dy) >= CLEAR) { best = [dx, dy, dx * dx + dy * dy]; break; }
+      }
+      if (best) { ox += best[0]; oy += best[1]; clear = gap(P, ox, oy); break; }
+      d *= 1.03; camera.position.copy(aim).addScaledVector(dir, d); camera.lookAt(aim); camera.updateProjectionMatrix();
+      b = box(); ox = (rect.left + rect.right) / 2 - (b.x0 + b.x1) / 2; oy = (rect.top + rect.bottom) / 2 - (b.y0 + b.y1) / 2;
+    }
+  }
+  camera.setViewOffset(w, h, -ox, -oy, w, h);
   controls.target.copy(aim); camera.updateProjectionMatrix(); controls.update();
-  const ox = (rect.left + rect.right) / 2 - (b.x0 + b.x1) / 2, oy = (rect.top + rect.bottom) / 2 - (b.y0 + b.y1) / 2;
-  window.__fit = { rect, box: { left: b.x0 + ox, right: b.x1 + ox, top: b.y0 + oy, bottom: b.y1 + oy } };   // read by the visual QA
+  window.__fit = { rect, clear, box: { left: b.x0 + ox, right: b.x1 + ox, top: b.y0 + oy, bottom: b.y1 + oy } };   // read by the visual QA
 }
 scene.add(new THREE.HemisphereLight(0xffffff, 0xcfd6cc, 1.6));
 const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(40, 90, 120); scene.add(key);
@@ -135,7 +158,12 @@ const EXH = new THREE.Vector3(0, -0.45, -0.89).normalize(), EXH0 = new THREE.Vec
   const lines = isPhone ? ['excess breath', 'vents out the back'] : ['excess breath vents out the back'];
   const ventL = (() => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = isPhone ? 380 : 700; c.height = 52 * lines.length + 12; g.font = '700 34px "Space Mono", monospace'; g.fillStyle = '#1a1f1a'; g.textBaseline = 'middle'; lines.forEach((l, k) => g.fillText(l, 6, 32 + k * 52));
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); const hgt = isPhone ? 9.5 : 3.5; sp.scale.set(hgt * c.width / c.height, hgt, 1); sp.renderOrder = 9; return sp; })();
-  ventL.position.set(isPhone ? -38 : -30, isPhone ? -38 : -23.5, 0); if (!params.has('nolabel')) dev.add(ventL); }  // share stills drop the label (the og card sits there)
+  ventL.position.set(isPhone ? -38 : -30, isPhone ? -38 : -23.5, 0); if (!params.has('nolabel')) dev.add(ventL);
+  if (isPhone && !params.has('nolabel')) {   // phone: a short leader from the label to the exhaust tube's mouth
+    const ink = new THREE.MeshBasicMaterial({ color: 0x1a1f1a, depthTest: false }), end = EXH0.clone().addScaledVector(EXH, 13);
+    const lead = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(-38, -21.8, 0), end), 1, 0.3, 6), ink); lead.renderOrder = 9; dev.add(lead);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), ink); dot.position.copy(end); dot.renderOrder = 9; dev.add(dot);
+  } }  // share stills drop the label (the og card sits there)
 // fuel-cell chamber with the platinum discs, shown big
 tubeX(-12, -1, 9.5, glass);
 const disc = (x, w, color, rough = 0.6, metal = 0) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, w, 48), new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal })); m.rotation.z = Math.PI / 2; m.position.set(x, 0, 0); dev.add(m); return m; };
@@ -352,7 +380,7 @@ function readout(t) {
   $('t-bac').textContent = state.bac.toFixed(3);
   $('t-q').textContent = fmt(frac * Q * 1000, 2);
   $('t-state').textContent = t < 0 ? 'ready' : live ? 'sampling' : 'done';
-  $('p-read').textContent = t < 0 ? 'ready' : `${reading.toFixed(3)} · ${fmt(frac * Q * 1000, 2)} mC`;
+  $('p-read').innerHTML = t < 0 ? 'ready' : `${reading.toFixed(3)} · ${fmt(frac * Q * 1000, 2)} <span class="unit">mC</span>`;   // the unit keeps its case under the uppercase header
   drawLcd(t < 0 ? 0 : reading, live);
   drawPlot(t);
   void done;
