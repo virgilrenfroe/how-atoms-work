@@ -31,9 +31,9 @@ function frameCamera(w, h) {
   lens.position.set(-21, portrait ? -6 : -8.5, -6); lens.rotation.z = Math.PI / 2 + (portrait ? 0 : 0.22);
   if (SHARE) {
     // share-image framing: the whole tower up beside the pore, leaving the lower left for the title card
-    tower.position.set(-34, 3, -10); tower.scale.setScalar(0.62);
-    lens.position.set(-20, 1, -6); lens.rotation.z = Math.PI / 2;
-    camera.position.set(-6, 4, 96); controls.target.set(-4, -9, 0);
+    tower.position.set(-33, 3.5, -10); tower.scale.setScalar(0.6);
+    lens.position.set(-19, 2, -6); lens.rotation.z = Math.PI / 2 - 0.12;
+    camera.position.set(-2, 6, 76); controls.target.set(0, -5, 0);
   }
   camera.updateProjectionMatrix(); controls.update();
 }
