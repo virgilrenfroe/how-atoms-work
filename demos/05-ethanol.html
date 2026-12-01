@@ -102,6 +102,8 @@
     letter-spacing: -0.04em; padding-bottom: 0.7rem; max-width: 8ch;
   }
   .back + .back { margin-left: 16px; }
+  .lesson-list { display: flex; flex-wrap: wrap; column-gap: 16px; pointer-events: auto; }
+  .lesson-list .back + .back { margin-left: 0; }
   .def {
     margin: 14px 0 0;
     max-width: 36ch;
@@ -261,9 +263,15 @@
   <p class="tag">molecular structure / bonding</p>
   <h1><span class="display">C₂H₆O</span><em>ethanol</em></h1>
   <a class="back" href="../index.html">← Atom room</a>
-  <a class="back" href="02-bonds.html">How atoms bond</a>
-  <a class="back" href="03-shape.html">How molecules shape</a>
-  <a class="back" href="04-molecules.html">115 molecules</a>
+  <nav class="lesson-list" aria-label="Lessons">
+    <a class="back" href="01-atoms.html">Atom builder</a>
+    <a class="back" href="02-bonds.html">How atoms bond</a>
+    <a class="back" href="03-shape.html">How molecules shape</a>
+    <a class="back" href="04-molecules.html">115 molecules</a>
+    <a class="back" href="05-ethanol.html" aria-current="page">Ethanol · C₂H₆O</a>
+    <a class="back" href="06-reactions.html">How reactions happen</a>
+    <a class="back" href="07-acids.html">Acids and bases</a>
+  </nav>
   <p class="def">Ethanol is the alcohol in beer, wine, and spirits: two carbon atoms, six hydrogens, and one oxygen, joined by single bonds.</p>
 </header>
 <div class="floor-lab" aria-hidden="true"><span>molecule floor</span><b>C₂H₆O</b></div>
