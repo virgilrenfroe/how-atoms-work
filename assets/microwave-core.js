@@ -32,3 +32,9 @@ export const modeSpacingX = (c = CAVITY) => c.a / c.m;   // m between hot spots 
 
 // Temperature rise if water absorbs power P (W) for t seconds: ΔT = P·t / (m·c).
 export const tempRise = (powerW, seconds, grams, cp = CP_WATER) => (powerW * seconds) / (grams * cp);
+// What the readout shows: the time rounded to whole seconds, and ΔT computed from that shown time,
+// so the two numbers on screen always satisfy ΔT = P·t/(m·c).
+export const shownReading = (powerW, seconds, grams, cp = CP_WATER) => {
+  const t = Math.round(seconds);
+  return { t, dT: Math.round(tempRise(powerW, t, grams, cp) * 100) / 100 };
+};

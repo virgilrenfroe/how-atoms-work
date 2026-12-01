@@ -269,11 +269,12 @@ function readout() {
   const mu = water ? MW.WATER_DIPOLE : Math.abs(MW.netDipole(MW.WATER_BOND_DIPOLE, 180));
   $('r-angle').textContent = water ? '104.5° · bent' : '180° · linear';
   $('r-mu').textContent = water ? `${fmt(mu, 3)} D` : '0 D · pulls cancel';
-  $('r-time').textContent = `${fmt(state.t, 0)} s`;
-  const rise = meanRise();
-  $('r-dt').textContent = `+${fmt(rise, 1)} °C`;
+  const shown = state.mol === 'water' ? MW.shownReading(POWER, state.t, GRAMS) : { t: Math.round(state.t), dT: 0 };
+  const rise = shown.dT;
+  $('r-time').textContent = `${fmt(shown.t, 0)} s`;
+  $('r-dt').textContent = `+${fmt(rise, 2)} °C`;
   $('t-mol').textContent = water ? 'H₂O · bent' : 'CO₂ · linear';
-  $('t-dt').textContent = fmt(rise, 1); $('t-time').textContent = fmt(state.t, 0);
+  $('t-dt').textContent = fmt(rise, 2); $('t-time').textContent = fmt(shown.t, 0);
   $('r-note').textContent = water
     ? `Dish: ${GRAMS} g of water absorbing ${POWER} W, c = 4.184 J/(g·°C). The field is shown slowed about a billion times; the clock runs ${CLOCK}× fast.`
     : 'A dish of straight, nonpolar molecules: the field has no δ− and δ+ sides to turn, so nothing twists and nothing heats.';
@@ -340,6 +341,6 @@ if (reduceMotion) {
   window.__ready = true;
 } else {
   if (!(startAt > 0) && !params.has('on') && !params.has('off')) { idle = true; setOn(true); }
-  runLoop({ frame: (t, dt) => frame(t, dt), isLost, size, onSecond: (fps) => { $('fps').textContent = `${Math.round(fps)} fps`; } });
+  runLoop({ frame: (t, dt) => frame(t, dt), isLost, size });
 }
 window.__ready = true;

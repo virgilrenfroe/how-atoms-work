@@ -42,6 +42,10 @@ near(MW.WATER_BOND_DIPOLE, 1.515, 0.002, 'implied O–H bond dipole, D');
 near(MW.netDipole(1.515, 180), 0, 1e-9, 'linear CO2-type molecule: bond dipoles cancel');
 near(MW.tempRise(800, 30, 250), 22.94, 0.01, 'ΔT = Pt/(mc): 800 W, 30 s, 250 g water');
 near(MW.tempRise(4184, 1, 1000), 1, 1e-12, 'ΔT: 4184 J into 1 kg water is 1 °C');
+// the readout's ΔT must match its own shown time (800 W, 250 g, c = 4.184 J/(g·°C))
+{ const r = MW.shownReading(800, 1.3, 250); ok(r.t === 1 && r.dT === 0.76, `readout at 1 s shows +0.76 °C (got ${r.t} s, ${r.dT})`); }
+{ const r = MW.shownReading(800, 2.75, 250); ok(r.t === 3 && r.dT === 2.29, `readout at 3 s shows +2.29 °C (got ${r.t} s, ${r.dT})`); }
+for (const t of [0.4, 7.6, 19.5, 59.2]) { const r = MW.shownReading(800, t, 250); near(r.dT, (800 * r.t) / (250 * 4.184), 0.005, `readout ΔT matches P·t/(m·c) at shown ${r.t} s`); }
 
 // ---- 02 airbag (reactions lesson) ----
 ok(AB.balanced(AB.MAIN), '2 NaN3 → 2 Na + 3 N2 balances');
@@ -130,7 +134,7 @@ near(PO.acidToReach(7.9, 7.5, 100) * 50000 / PO.MURIATIC_M, 0.421, 0.002, 'pool 
 near(PO.MURIATIC_M, 10.0, 0.01, '31.45 % muriatic acid ≈ 10.0 mol/L');
 
 // ---- learner copy: no developer or status text, cards link both ways ----
-const banned = [/webgl/i, /\?safe/i, /\?still/i, /reduced[- ]motion/i, /coming (later|soon)/i, /\bTODO\b/, /\bGPU\b/i, /\bDPR\b/, /swiftshader/i, /device cap/i, /virgil/i, /placeholder/i, /lorem/i];
+const banned = [/\bfps\b/i, /webgl/i, /\?safe/i, /\?still/i, /reduced[- ]motion/i, /coming (later|soon)/i, /\bTODO\b/, /\bGPU\b/i, /\bDPR\b/, /swiftshader/i, /device cap/i, /virgil/i, /placeholder/i, /lorem/i];
 // Each piece shares its lesson's number and slug: applied/NN-slug.html <-> demos/NN-slug.html.
 const PIECES = [
   '03-shape',
