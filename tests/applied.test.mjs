@@ -120,6 +120,16 @@ ok(SV.passes('carbon-dioxide', '4A') && !SV.passes('benzene', '4A'), '4A: CO2 en
 ok(!SV.passes('benzene', '5A') && SV.passes('benzene', '13X'), 'benzene needs 13X');
 near(SV.KINETIC.water.d, 2.65, 0, 'water kinetic diameter 2.65 Å (Breck)');
 {
+  const cage = SV.ltaCage();
+  ok(cage.T.length === 48, 'LTA alpha cage: 48 T atoms (truncated cuboctahedron)');
+  ok(cage.edges.length === 72, 'LTA alpha cage: 72 T–O–T bridges');
+  near(2 * (cage.apothem - SV.O_RADIUS), 4.1, 1e-9, 'eight-ring free opening 4.1 Å (IZA Atlas, LTA)');
+  near(cage.edgeT, 2.82, 0.01, 'drawn T–T spacing 2.82 Å (real T–T ≈ 3.1 Å; topology exact, spacing approximate)');
+  near(SV.openingWithK(SV.kOffsetFor(3.0)), 3.0, 1e-12, 'K+ in the window narrows it to 3.0 Å (grade 3A)');
+  for (const [id, inn] of [['water', true], ['ammonia', true], ['carbon-dioxide', false], ['methane', false]])
+    ok((SV.KINETIC[id].d < SV.GRADE_3A) === inn, `3A window: ${id} ${inn ? 'enters' : 'bounces off'} (${SV.KINETIC[id].d} Å vs 3.0 Å)`);
+}
+{
   const geo = readFileSync(join(here, '../demos/04-molecules/geometries.js'), 'utf8') + readFileSync(join(here, '../demos/04-molecules/geometries-promoted.js'), 'utf8');
   for (const id of Object.keys(SV.KINETIC)) ok(geo.includes(`"${id}": {`), `sieve molecule ${id} is a lesson model`);
 }
