@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breathalyzer fuel cell, applied — How Atoms Work</title>
+  <meta name="description" content="Ethanol, applied: in a fuel-cell breath tester, platinum oxidizes ethanol to acetaldehyde and then acetic acid. Every molecule releases electrons, so the current is proportional to the alcohol in the breath.">
+  <meta property="og:title" content="Breathalyzer fuel cell, applied — How Atoms Work">
+  <meta property="og:description" content="Blow into the cell. Each ethanol molecule gives up electrons on platinum, so the current counts the alcohol.">
+  <meta property="og:image" content="https://seethesystems.com/how-atoms-work/og/applied-05.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Share card: a breath plume streaming into a fuel-cell sensor, with electrons running through the wire.">
+  <meta property="og:url" content="https://seethesystems.com/how-atoms-work/applied/05-ethanol.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="How Atoms Work">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://seethesystems.com/how-atoms-work/og/applied-05.png">
+  <meta name="theme-color" content="#f3f5f2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/applied-showcase.css">
+  <link rel="stylesheet" href="../assets/applied-atoms.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "../assets/vendor/three/build/three.module.js",
+      "three/addons/": "../assets/vendor/three/examples/jsm/"
+  } }
+  </script>
+  <script src="../assets/webgl-restore.js"></script>
+</head>
+<body class="showcase bench">
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-label="A handheld fuel-cell breath tester with a molded case and finger grip, its front shell cut away with a hatched section edge; the display and a button stay on the face of the grip. Inside: mouthpiece, breath tube, an exhaust that vents excess breath out the back, a sample piston that draws 1 mL through the fuel cell, and two platinum discs around an electrolyte wafer. Ethanol molecules react on the platinum and a stream of red electrons runs along the wire to the meter, rushing while the current peaks and trickling as it fades."></canvas>
+  </div>
+  <img class="poster" loading="lazy" src="05-ethanol-still.jpg" alt="A cutaway handheld breath tester with a molded grip: breath in the mouthpiece, the platinum fuel cell, and a stream of red electrons running along the wire to the display on its face.">
+
+  <header class="hud-top">
+    <nav class="crumbs" aria-label="Back to the lesson">
+      <a href="../demos/05-ethanol.html">← Ethanol · C₂H₆O</a>
+      <span>How Atoms Work · Applied</span>
+    </nav>
+    <h1>Every ethanol gives up <em>electrons</em>.</h1>
+    <p class="idea"><b>This is lesson 05’s idea · Ethanol</b>
+      Ethanol is C₂H₆O with an O–H on one end. On platinum it loses hydrogen and electrons<span class="more">: first to acetaldehyde, then to acetic acid</span>.
+      Each molecule sends the same number of electrons around the wire, so twice the alcohol makes twice the current.
+      A <span class="red">sensor engineer</span> calibrates that ratio into a reading.</p>
+  </header>
+
+  <section class="panel-plot" aria-label="Sensor current and calibration">
+    <h2><span>Cell current · calibration</span><span id="p-read">0.000</span></h2>
+    <canvas id="plot" width="1040" height="300" aria-label="Current against time, and charge against alcohol concentration"></canvas>
+  </section>
+
+  <aside class="card" id="card" aria-label="Readout">
+    <button class="card-toggle" id="card-toggle" type="button" aria-expanded="false">
+      <span>BAC <span id="t-bac">0.080</span></span>
+      <span><span id="t-q">0.00</span> mC</span>
+      <span id="t-state">ready</span>
+      <span aria-hidden="true">▴</span>
+    </button>
+    <div class="card-body">
+      <div class="card-head"><span>Fuel-cell sensor</span></div>
+      <p class="eq">C₂H₅OH → CH₃CHO + 2 H⁺ + 2 e⁻<br>CH₃CHO + H₂O → CH₃COOH + 2 H⁺ + 2 e⁻<br>O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O</p>
+      <label class="ctrl">Blood alcohol <input id="bac" type="range" min="0" max="0.2" step="0.005" value="0.08"><output id="bac-out">0.080</output></label>
+      <div class="row-btns"><button type="button" id="blow" class="go ink">Blow into the tube</button></div>
+      <table class="vecs" aria-label="Sensor numbers">
+        <tbody>
+          <tr><td>Breath alcohol, 2100 : 1</td><td id="r-brac">—</td></tr>
+          <tr><td>Sample piston</td><td id="r-piston">—</td></tr>
+          <tr><td>Ethanol in 1.0 mL sample</td><td id="r-mol">—</td></tr>
+          <tr><td>Electrons, 4 per molecule</td><td id="r-e">—</td></tr>
+          <tr><td>Charge Q = n · 4 · F</td><td id="r-q">—</td></tr>
+          <tr><td>Charge ÷ alcohol (the calibration)</td><td id="r-k">—</td></tr>
+          <tr><td>Meter reads</td><td id="r-read">—</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">BAC is grams of alcohol per 100 mL of blood. US testers take 2100 mL of deep-lung breath to hold the alcohol in 1 mL of blood, so 0.080 g per 210 L of breath reads 0.080.</p>
+      <p class="fine">The charge assumes every molecule goes all the way to acetic acid. A real cell converts only part, so it is calibrated with a 0.080 gas standard; the charge stays proportional, so one point fixes the line. The current curve is a model whose area is the charge.</p>
+      <p class="fine">A generic handheld, no brand; hatching marks the cut. Molecules are far fewer than real and drawn large. The number and pace of electron dots follow the current; the speed is drawn, not real drift. Atoms: C grey, H white, O blue; red is only for electrons.</p>
+      <a class="lesson-link" href="../demos/05-ethanol.html">Back to Ethanol →</a>
+    </div>
+  </aside>
+
+  <p class="hint">Set the blood alcohol · blow into the tube · drag to look around</p>
+  <footer class="foot"><a href="https://seethesystems.com/how-atoms-work/">How Atoms Work</a></footer>
+  <p class="status" id="status">Loading the sensor…</p>
+  <script type="module" src="05-ethanol.js"></script>
+</body>
+</html>

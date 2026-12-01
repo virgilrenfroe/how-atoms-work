@@ -120,8 +120,28 @@ ok(SV.passes('carbon-dioxide', '4A') && !SV.passes('benzene', '4A'), '4A: CO2 en
 ok(!SV.passes('benzene', '5A') && SV.passes('benzene', '13X'), 'benzene needs 13X');
 near(SV.KINETIC.water.d, 2.65, 0, 'water kinetic diameter 2.65 Å (Breck)');
 {
+  const cage = SV.ltaCage();
+  ok(cage.T.length === 48, 'LTA alpha cage: 48 T atoms (truncated cuboctahedron)');
+  ok(cage.edges.length === 72, 'LTA alpha cage: 72 T–O–T bridges');
+  near(2 * (cage.apothem - SV.O_RADIUS), 4.1, 1e-9, 'eight-ring free opening 4.1 Å (IZA Atlas, LTA)');
+  near(cage.edgeT, 2.82, 0.01, 'drawn T–T spacing 2.82 Å (real T–T ≈ 3.1 Å; topology exact, spacing approximate)');
+  near(SV.openingWithK(SV.kOffsetFor(3.0)), 3.0, 1e-12, 'K+ in the window narrows it to 3.0 Å (grade 3A)');
+  // the K+ is seated in the window's own plane, at its edge, not in front of it
+  const ring = cage.T.filter((p) => Math.abs(p[2] - cage.window) < 1e-9);
+  ok(ring.length === 8, 'the front window is an eight-ring: 8 T atoms in the plane z = window');
+  const planeZ = ring.reduce((a, p) => a + p[2], 0) / ring.length, k = SV.kSite(cage, SV.GRADE_3A);
+  near(k[2], planeZ, 1e-6, 'K+ centre lies in the eight-ring plane (within 1e-6 Å)');
+  near(Math.hypot(k[0], k[1]), SV.kOffsetFor(SV.GRADE_3A), 1e-12, 'K+ centre sits kOffsetFor(3.0) Å from the ring centre');
+  ok(Math.hypot(k[0], k[1]) + SV.K_RADIUS > SV.RING8_FREE / 2, 'K+ reaches into the 4.1 Å opening, so it narrows it');
+  ok(Math.hypot(k[0], k[1]) < cage.apothem, 'K+ centre is inside the ring, at its edge');
+  for (const [id, inn] of [['water', true], ['ammonia', true], ['carbon-dioxide', false], ['methane', false]])
+    ok((SV.KINETIC[id].d < SV.GRADE_3A) === inn, `3A window: ${id} ${inn ? 'enters' : 'bounces off'} (${SV.KINETIC[id].d} Å vs 3.0 Å)`);
+}
+{
   const geo = readFileSync(join(here, '../demos/04-molecules/geometries.js'), 'utf8') + readFileSync(join(here, '../demos/04-molecules/geometries-promoted.js'), 'utf8');
   for (const id of Object.keys(SV.KINETIC)) ok(geo.includes(`"${id}": {`), `sieve molecule ${id} is a lesson model`);
+  const page = readFileSync(join(here, '../applied/04-molecules.js'), 'utf8');
+  ok(/kIon\.position\.set\(\.\.\.SV\.kSite\(CAGE, opening\)\)/.test(page), 'the sieve page places the K+ with kSite (in the ring plane)');
 }
 
 // ---- 05 breathalyzer (ethanol) ----
@@ -138,6 +158,20 @@ near(BR.charge(0.08, 1, 2) * 1000, 1.596, 0.001, 'charge at 2 e− (to acetaldeh
 near(BR.charge(0.08, 1, 4) * 1000, 3.191, 0.001, 'charge at 4 e− (to acetic acid), mC');
 near(BR.charge(0.16, 1, 4) / BR.charge(0.08, 1, 4), 2, 1e-12, 'charge is proportional to ethanol');
 { const slope = BR.calibrate(0.08, BR.charge(0.08, 1, 4)); near(BR.charge(0.05, 1, 4) / slope, 0.05, 1e-12, 'calibrated reading is linear through zero'); }
+near(BR.ethanolMoles(0.08, BR.SAMPLE_ML) * 4 * K.N_A, 1.99e16, 0.01e16, '1.0 mL at 0.080: 1.99 × 10^16 electrons on the wire');
+near(BR.pistonStroke(BR.SAMPLE_ML), 19.89, 0.01, 'sample piston: 8 mm bore needs a 19.9 mm stroke for 1.0 mL');
+{
+  // electron stream follows the current: full at the standard's peak, a trickle in the tail, distance = charge passed
+  const Qs = BR.charge(0.08, 1.0, 4), es = (t, q = Qs) => BR.electronStream(t, q, Qs, 1.4, 7);
+  near(es(1.4).density, 1, 1e-12, 'electron stream: densest at the current peak (s = τ)');
+  ok(es(0.3).density < es(1.4).density && es(9).density < 0.05, `electron stream: rising ${es(0.3).density.toFixed(2)}, tail at 9 s ${es(9).density.toFixed(3)}`);
+  const v = (t) => (es(t + 0.01).travel - es(t).travel) / 0.01;
+  ok(v(1.4) > 10 * v(8), `electron stream: rushes at the peak (${v(1.4).toFixed(2)}) and trickles in the tail (${v(8).toFixed(3)} wire lengths/s)`);
+  near(es(60).travel, 7, 1e-6, 'electron stream: total travel ∝ total charge');
+  near(es(60, 2 * Qs).travel, 14, 1e-6, 'electron stream: twice the alcohol, twice the electrons moved');
+  ok(es(0).density === 0 && es(2, 0).density === 0, 'electron stream: none before the current starts or with no alcohol');
+}
+near(Math.PI * 0.4 ** 2 * BR.pistonStroke(1) / 10, 1, 1e-12, 'bore area × stroke = 1.0 cm³');
 
 // ---- 06 salt crystal (bonding) ----
 near(SA.M_NACL, 58.44, 0.001, 'M(NaCl)');
@@ -167,7 +201,10 @@ near(PO.MURIATIC_M, 10.0, 0.01, '31.45 % muriatic acid ≈ 10.0 mol/L');
 const banned = [/\bfps\b/i, /webgl/i, /\?safe/i, /\?still/i, /reduced[- ]motion/i, /coming (later|soon)/i, /\bTODO\b/, /\bGPU\b/i, /\bDPR\b/, /swiftshader/i, /device cap/i, /virgil/i, /placeholder/i, /lorem/i];
 // Each piece shares its lesson's number and slug: applied/NN-slug.html <-> demos/NN-slug.html.
 const PIECES = [
+  '01-atoms',
   '03-shape',
+  '04-molecules',
+  '05-ethanol',
   '06-reactions',
 ];
 for (const stem of PIECES) {

@@ -33,3 +33,26 @@ body.capture .panel-plot { display: block; }
   .idea .more { display: none; }
 }
 
+/* Sensor bench: pale lab bench, instrument greys */
+body.bench { background: radial-gradient(120% 90% at 50% 8%, #ffffff 0%, #f3f5f2 50%, #e3e8e2 100%); }
+/* Process plant: clean white with blue-grey steel */
+body.plant { background: radial-gradient(120% 90% at 50% 8%, #ffffff 0%, #eef2f5 50%, #dce4ea 100%); }
+/* Water treatment: pale aqua */
+body.aqua { background: radial-gradient(120% 90% at 50% 8%, #ffffff 0%, #ecf6f7 50%, #d6eaec 100%); }
+
+/* detector zoom: a window onto the scene canvas, rendered by a second camera */
+.zoom { position: fixed; left: calc(28px + min(520px, calc(100vw - 420px)) + 16px); bottom: 64px; width: 300px; z-index: 2;
+  border: 1.5px solid var(--ink); background: transparent; pointer-events: none; }
+.zoom h2 { margin: 0; padding: 6px 8px 5px; background: var(--vellum); font: 700 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; display: flex; justify-content: space-between; border-bottom: 1.5px solid var(--ink); }
+.zoom-win { height: 150px; }
+.zoom-cap { margin: 0; padding: 5px 8px 6px; background: var(--vellum); font: 11px/1.35 var(--mono); border-top: 1.5px solid var(--ink); }
+.zoom-cap sup { font-size: .7em; }
+body.capture .zoom { display: none; }
+@media (max-width: 1060px) and (min-width: 761px) { .zoom { display: none; } }
+@media (max-width: 760px), ((pointer: coarse) and (max-height: 600px)) {
+  .zoom { left: auto; right: 10px; width: 176px; bottom: 196px; }
+  .zoom h2 { font-size: 9px; padding: 4px 6px; }
+  .zoom h2 span + span { display: none; }
+  .zoom-win { height: 104px; }
+  .zoom-cap { font-size: 9.5px; padding: 3px 6px 4px; }
+}
