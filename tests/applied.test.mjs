@@ -126,12 +126,22 @@ near(SV.KINETIC.water.d, 2.65, 0, 'water kinetic diameter 2.65 Å (Breck)');
   near(2 * (cage.apothem - SV.O_RADIUS), 4.1, 1e-9, 'eight-ring free opening 4.1 Å (IZA Atlas, LTA)');
   near(cage.edgeT, 2.82, 0.01, 'drawn T–T spacing 2.82 Å (real T–T ≈ 3.1 Å; topology exact, spacing approximate)');
   near(SV.openingWithK(SV.kOffsetFor(3.0)), 3.0, 1e-12, 'K+ in the window narrows it to 3.0 Å (grade 3A)');
+  // the K+ is seated in the window's own plane, at its edge, not in front of it
+  const ring = cage.T.filter((p) => Math.abs(p[2] - cage.window) < 1e-9);
+  ok(ring.length === 8, 'the front window is an eight-ring: 8 T atoms in the plane z = window');
+  const planeZ = ring.reduce((a, p) => a + p[2], 0) / ring.length, k = SV.kSite(cage, SV.GRADE_3A);
+  near(k[2], planeZ, 1e-6, 'K+ centre lies in the eight-ring plane (within 1e-6 Å)');
+  near(Math.hypot(k[0], k[1]), SV.kOffsetFor(SV.GRADE_3A), 1e-12, 'K+ centre sits kOffsetFor(3.0) Å from the ring centre');
+  ok(Math.hypot(k[0], k[1]) + SV.K_RADIUS > SV.RING8_FREE / 2, 'K+ reaches into the 4.1 Å opening, so it narrows it');
+  ok(Math.hypot(k[0], k[1]) < cage.apothem, 'K+ centre is inside the ring, at its edge');
   for (const [id, inn] of [['water', true], ['ammonia', true], ['carbon-dioxide', false], ['methane', false]])
     ok((SV.KINETIC[id].d < SV.GRADE_3A) === inn, `3A window: ${id} ${inn ? 'enters' : 'bounces off'} (${SV.KINETIC[id].d} Å vs 3.0 Å)`);
 }
 {
   const geo = readFileSync(join(here, '../demos/04-molecules/geometries.js'), 'utf8') + readFileSync(join(here, '../demos/04-molecules/geometries-promoted.js'), 'utf8');
   for (const id of Object.keys(SV.KINETIC)) ok(geo.includes(`"${id}": {`), `sieve molecule ${id} is a lesson model`);
+  const page = readFileSync(join(here, '../applied/04-molecules.js'), 'utf8');
+  ok(/kIon\.position\.set\(\.\.\.SV\.kSite\(CAGE, opening\)\)/.test(page), 'the sieve page places the K+ with kSite (in the ring plane)');
 }
 
 // ---- 05 breathalyzer (ethanol) ----

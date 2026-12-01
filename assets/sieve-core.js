@@ -39,3 +39,6 @@ export function ltaCage() {
 export const openingWithK = (offset) => (RING8_FREE / 2) + (offset - K_RADIUS);
 // K+ offset that narrows the window to the 3A opening.
 export const kOffsetFor = (opening) => opening - RING8_FREE / 2 + K_RADIUS;
+// Where the K+ sits: in the plane of the window's eight T atoms, `kOffsetFor(opening)` Å up from the ring's centre,
+// so it narrows the opening by itself rather than hanging in front of it.
+export const kSite = (cage, opening) => [0, kOffsetFor(opening), cage.window];

@@ -41,31 +41,44 @@ const side = new Array(V.length).fill(-1); side[0] = 0;
 const adj = V.map(() => []); CAGE.edges.forEach(([i, j]) => { adj[i].push(j); adj[j].push(i); });
 for (const queue = [0]; queue.length;) { const i = queue.shift(); for (const j of adj[i]) if (side[j] < 0) { side[j] = 1 - side[i]; queue.push(j); } }
 const SI = new THREE.Color(0xd2b25a), AL = new THREE.Color(0x8d9aa8), OX = new THREE.Color(0xe6e9ec);
-const tMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), new THREE.MeshStandardMaterial({ roughness: 0.45 }), V.length);
-const oMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), new THREE.MeshStandardMaterial({ roughness: 0.5 }), CAGE.edges.length);
-const sticks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.16, 1, 8), new THREE.MeshStandardMaterial({ color: 0xb9c1c8, roughness: 0.5 }), CAGE.edges.length * 2);
-cage.add(tMesh, oMesh, sticks);
+// The front eight-ring (8 Si/Al, 8 O) is drawn at full colour; the rest of the cage steps back as pale ink.
+const inRing = (p) => Math.abs(p.z - W) < 1e-6;
+const ringT = V.map((p, i) => i).filter((i) => inRing(V[i])), restT = V.map((p, i) => i).filter((i) => !inRing(V[i]));
+const ringE = CAGE.edges.filter(([i, j]) => inRing(V[i]) && inRing(V[j])), restE = CAGE.edges.filter(([i, j]) => !(inRing(V[i]) && inRing(V[j])));
+// pale ink: one 35% layer (a depth-only pass first, so overlapping atoms do not stack darker)
+const PALE = new THREE.MeshStandardMaterial({ color: 0x525d68, roughness: 0.8, transparent: true, opacity: 0.35, depthWrite: false, depthFunc: THREE.LessEqualDepth });
+const PALE_DEPTH = new THREE.MeshBasicMaterial({ colorWrite: false });
+const ball = new THREE.IcosahedronGeometry(1, 2), stick = new THREE.CylinderGeometry(0.16, 0.16, 1, 8);
+const tMesh = new THREE.InstancedMesh(ball, new THREE.MeshStandardMaterial({ roughness: 0.45 }), ringT.length);
+const oMesh = new THREE.InstancedMesh(ball, new THREE.MeshStandardMaterial({ roughness: 0.5 }), ringE.length);
+const sticks = new THREE.InstancedMesh(stick, new THREE.MeshStandardMaterial({ color: 0xb9c1c8, roughness: 0.5 }), ringE.length * 2);
+const paleT = new THREE.InstancedMesh(ball, PALE, restT.length), paleO = new THREE.InstancedMesh(ball, PALE, restE.length), paleS = new THREE.InstancedMesh(stick, PALE, restE.length * 2);
+paleT.renderOrder = paleO.renderOrder = paleS.renderOrder = -1;   // the pale cage draws first, so the window always sits on top of it
+const paleDepth = [paleT, paleO, paleS].map((pm) => { const d = new THREE.InstancedMesh(pm.geometry, PALE_DEPTH, pm.count); d.instanceMatrix = pm.instanceMatrix; d.renderOrder = -2; return d; });
+cage.add(...paleDepth, paleT, paleO, paleS, tMesh, oMesh, sticks);
 {
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-  V.forEach((p, i) => { m.compose(p, q, s.setScalar(0.5)); tMesh.setMatrixAt(i, m); tMesh.setColorAt(i, side[i] ? AL : SI); });
-  let n = 0;
-  CAGE.edges.forEach(([i, j], e) => {
-    const mid = V[i].clone().add(V[j]).multiplyScalar(0.5);
-    const ring = Math.abs(V[i].z - W) < 1e-6 && Math.abs(V[j].z - W) < 1e-6;
-    // bridging O bows outward (T–O–T about 145°); the window's own eight O keep the true 1.35 Å radius
-    if (!ring) mid.addScaledVector(mid.clone().normalize(), 0.42);
-    m.compose(mid, q, s.setScalar(ring ? SV.O_RADIUS : 0.62)); oMesh.setMatrixAt(e, m); oMesh.setColorAt(e, OX);
-    for (const k of [i, j]) {
-      const d = mid.clone().sub(V[k]), len = d.length();
-      q.setFromUnitVectors(up, d.clone().normalize());
-      m.compose(V[k].clone().addScaledVector(d, 0.5), q, s.set(1, len, 1)); sticks.setMatrixAt(n++, m);
-    }
-  });
-  q.identity();
+  ringT.forEach((i, n) => { m.compose(V[i], q, s.setScalar(0.5)); tMesh.setMatrixAt(n, m); tMesh.setColorAt(n, side[i] ? AL : SI); });
+  restT.forEach((i, n) => { m.compose(V[i], q, s.setScalar(0.5)); paleT.setMatrixAt(n, m); });
+  for (const [list, oM, sM, ring] of [[ringE, oMesh, sticks, true], [restE, paleO, paleS, false]]) {
+    let n = 0;
+    list.forEach(([i, j], e) => {
+      const mid = V[i].clone().add(V[j]).multiplyScalar(0.5);
+      // bridging O bows outward (T–O–T about 145°); the window's own eight O keep the true 1.35 Å radius
+      if (!ring) mid.addScaledVector(mid.clone().normalize(), 0.42);
+      m.compose(mid, q, s.setScalar(ring ? SV.O_RADIUS : 0.62)); oM.setMatrixAt(e, m); if (ring) oM.setColorAt(e, OX);
+      for (const k of [i, j]) {
+        const d = mid.clone().sub(V[k]), len = d.length();
+        q.setFromUnitVectors(up, d.clone().normalize());
+        m.compose(V[k].clone().addScaledVector(d, 0.5), q, s.set(1, len, 1)); sM.setMatrixAt(n++, m);
+      }
+      q.identity();
+    });
+  }
 }
-// K+ in the window: the one thing to watch. It sits on the ring's upper edge, a little out of plane.
+// K+ in the window: the one thing to watch. It sits in the ring's own plane at its upper edge, narrowing the opening.
 const kIon = new THREE.Mesh(new THREE.IcosahedronGeometry(SV.K_RADIUS, 3), new THREE.MeshStandardMaterial({ color: 0xd01212, roughness: 0.3 }));
-kIon.position.set(0, kY, W + 1.2); cage.add(kIon);
+kIon.position.set(...SV.kSite(CAGE, opening)); cage.add(kIon);
 // labels and the Å scale bar, in ink
 function label(text, h = 1.1, bold = true) {
   const c = document.createElement('canvas'), x = c.getContext('2d'), px = 64;
