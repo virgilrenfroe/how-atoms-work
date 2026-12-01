@@ -150,6 +150,17 @@ near(BR.charge(0.16, 1, 4) / BR.charge(0.08, 1, 4), 2, 1e-12, 'charge is proport
 { const slope = BR.calibrate(0.08, BR.charge(0.08, 1, 4)); near(BR.charge(0.05, 1, 4) / slope, 0.05, 1e-12, 'calibrated reading is linear through zero'); }
 near(BR.ethanolMoles(0.08, BR.SAMPLE_ML) * 4 * K.N_A, 1.99e16, 0.01e16, '1.0 mL at 0.080: 1.99 × 10^16 electrons on the wire');
 near(BR.pistonStroke(BR.SAMPLE_ML), 19.89, 0.01, 'sample piston: 8 mm bore needs a 19.9 mm stroke for 1.0 mL');
+{
+  // electron stream follows the current: full at the standard's peak, a trickle in the tail, distance = charge passed
+  const Qs = BR.charge(0.08, 1.0, 4), es = (t, q = Qs) => BR.electronStream(t, q, Qs, 1.4, 7);
+  near(es(1.4).density, 1, 1e-12, 'electron stream: densest at the current peak (s = τ)');
+  ok(es(0.3).density < es(1.4).density && es(9).density < 0.05, `electron stream: rising ${es(0.3).density.toFixed(2)}, tail at 9 s ${es(9).density.toFixed(3)}`);
+  const v = (t) => (es(t + 0.01).travel - es(t).travel) / 0.01;
+  ok(v(1.4) > 10 * v(8), `electron stream: rushes at the peak (${v(1.4).toFixed(2)}) and trickles in the tail (${v(8).toFixed(3)} wire lengths/s)`);
+  near(es(60).travel, 7, 1e-6, 'electron stream: total travel ∝ total charge');
+  near(es(60, 2 * Qs).travel, 14, 1e-6, 'electron stream: twice the alcohol, twice the electrons moved');
+  ok(es(0).density === 0 && es(2, 0).density === 0, 'electron stream: none before the current starts or with no alcohol');
+}
 near(Math.PI * 0.4 ** 2 * BR.pistonStroke(1) / 10, 1, 1e-12, 'bore area × stroke = 1.0 cm³');
 
 // ---- 06 salt crystal (bonding) ----
