@@ -229,7 +229,12 @@ function readout(t) {
 // ---------- loop ----------
 const size = watchSize(stage, renderer, camera, frameCamera);
 const render = () => { controls.update(); renderer.render(scene, camera); };
-function startBlow() { resetParticles(); state.t = 0; $('blow').textContent = 'Blow again'; }
+function startBlow() { resetParticles(); state.t = 0; if (!idle) $('blow').textContent = 'Blow again'; }
+// Before anyone touches a control, a sample breath runs and repeats, so the first frame
+// already shows ethanol reaching the platinum and the current rising.
+let idle = false;
+const IDLE_GAP_S = 2.5;
+['blow', 'bac'].forEach((id) => $(id).addEventListener(id === 'bac' ? 'input' : 'click', () => { idle = false; }, { capture: true }));
 $('blow').addEventListener('click', () => {
   if (reduceMotion) { resetParticles(); state.t = 2.6; pose(state.t); readout(RUN_S + 1); render(); return; }
   startBlow();
@@ -255,12 +260,13 @@ if (reduceMotion || (CAPTURE && tAt !== null)) {
   render(); ready();
 } else {
   readout(-1);
-  if (params.has('blow')) startBlow();
+  if (params.has('blow') || !params.has('ready')) { idle = !params.has('blow'); startBlow(); }
   let acc = 0;
   runLoop({
     isLost, size,
     frame: (t, dt) => {
       if (state.t >= 0) { state.t += dt; acc += dt; if (acc > 0.1) { acc = 0; readout(state.t); } }
+      if (idle && state.t > 1.0 + RUN_S + IDLE_GAP_S) startBlow();
       pose(state.t >= 0 ? state.t : -1);
       controls.update(); renderer.render(scene, camera);
     },

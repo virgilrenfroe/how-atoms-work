@@ -156,6 +156,7 @@ function readout() {
 // ---------- element buttons ----------
 const seg = $('elements');
 seg.innerHTML = EL_ORDER.map((el) => `<button type="button" data-el="${el}" aria-pressed="false">${el}</button>`).join('');
+seg.addEventListener('click', () => { if (idle) { idle = false; state.firing = false; } }, { capture: true });
 seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; setElement(b.dataset.el); if (reduceMotion) { fillInstant(); render(); } });
 
 // ---------- loop ----------
@@ -181,10 +182,18 @@ function poseFlight(frozen = false) {
   }
   ions.count = n; ions.instanceMatrix.needsUpdate = true; if (ions.instanceColor) ions.instanceColor.needsUpdate = true;
 }
+// Before anyone presses a button a slow pilot beam runs: ions curve through the magnet and
+// the two piles build at 3 to 1, then the run clears and starts again.
+let idle = false, idleWait = 0;
+const IDLE_RUN_S = 30, IDLE_GAP_S = 3;
 function step(dt) {
   const speed = 90;            // cm per second on screen
+  if (idle && state.fired >= TOTAL && !flight.length) {
+    idleWait += dt;
+    if (idleWait > IDLE_GAP_S) { idleWait = 0; setElement(state.el); state.firing = true; }
+  }
   if (state.firing && state.fired < TOTAL) {
-    state.acc += dt * (TOTAL / 9);   // the full run takes about 9 s
+    state.acc += dt * (TOTAL / (idle ? IDLE_RUN_S : 9));   // a full run takes about 9 s
     while (state.acc >= 1 && state.fired < TOTAL && flight.length < IN_FLIGHT) {
       flight.push({ k: isotopeFor(state.fired), s: Math.random() * 4 }); state.fired += 1; state.acc -= 1;
     }
@@ -194,10 +203,11 @@ function step(dt) {
     const f = flight[i]; f.s += speed * dt;
     if (f.s >= pathLen(f.k)) { state.landed[f.k] += 1; flight.splice(i, 1); landed = true; }
   }
-  if (state.fired >= TOTAL && !flight.length) { state.firing = false; $('fire').textContent = 'Fire again'; }
+  if (state.fired >= TOTAL && !flight.length && state.firing) { state.firing = false; if (!idle) $('fire').textContent = 'Fire again'; }
   if (landed) { drawPiles(); readout(); }
   poseFlight();
 }
+$('fire').addEventListener('click', () => { idle = false; }, { capture: true });
 $('fire').addEventListener('click', () => {
   if (reduceMotion) { fillInstant(); render(); return; }
   setElement(state.el); state.firing = true; $('fire').textContent = 'Firing…';
@@ -213,6 +223,7 @@ if (reduceMotion || (CAPTURE && params.has('full'))) {
   render(); ready();
 } else {
   if (params.has('fire')) { state.firing = true; }
+  else if (!params.has('ready')) { idle = true; state.firing = true; }
   runLoop({ isLost, size, frame: (t, dt) => { step(dt); controls.update(); renderer.render(scene, camera); }, onSecond: (fps) => { $('fps').textContent = `${Math.round(fps)} fps`; } });
 }
 window.__ready = true;
