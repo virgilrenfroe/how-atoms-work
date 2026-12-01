@@ -139,15 +139,15 @@ const pillowGeo = new THREE.SphereGeometry(1, 64, 48);
     const rimness = 1 - Math.abs(x), th = Math.atan2(z, y), crease = Math.sin(th * 11) * 0.035 * rimness * rimness;
     x *= 1 + crease; y *= 1 - crease * 0.3; z *= 1 - crease * 0.3;
     P.setXYZ(i, x, y, z);
-    const shade = 1 - 0.2 * rimness ** 3 - 6 * Math.max(0, -crease);
+    const shade = 1 - 0.3 * rimness ** 3 - 6 * Math.max(0, -crease);
     col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = shade;
   }
   pillowGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   pillowGeo.computeVertexNormals();
 }
-const fabric = { color: 0xf3efe6, vertexColors: true, roughness: 0.92, sheen: 0.7, sheenRoughness: 0.75, sheenColor: new THREE.Color(0xffffff), transparent: true, depthWrite: false };
-const bagBack = new THREE.Mesh(pillowGeo, new THREE.MeshPhysicalMaterial({ ...fabric, opacity: 0.3, side: THREE.BackSide }));
-const bag = new THREE.Mesh(pillowGeo, new THREE.MeshPhysicalMaterial({ ...fabric, opacity: 0.72, side: THREE.FrontSide }));
+const fabric = { color: 0xeee6d6, vertexColors: true, roughness: 0.92, sheen: 0.7, sheenRoughness: 0.75, sheenColor: new THREE.Color(0xffffff), transparent: true, depthWrite: false };
+const bagBack = new THREE.Mesh(pillowGeo, new THREE.MeshPhysicalMaterial({ ...fabric, opacity: 0.42, side: THREE.BackSide }));
+const bag = new THREE.Mesh(pillowGeo, new THREE.MeshPhysicalMaterial({ ...fabric, opacity: 0.9, side: THREE.FrontSide }));
 bagBack.renderOrder = 3; bag.renderOrder = 4; bagG.add(bagBack, bag);
 const seamMat = new THREE.MeshBasicMaterial({ color: 0xa8a090, transparent: true, opacity: 0.55, depthWrite: false });
 const seam = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 6, 96), seamMat); seam.rotation.y = Math.PI / 2; seam.renderOrder = 5; bagG.add(seam);
@@ -160,8 +160,20 @@ const n2Geo = (() => {
   const pos = new Float32Array([...a.attributes.position.array, ...b.attributes.position.array]);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
 })();
-const gas = new THREE.InstancedMesh(n2Geo, mat(0xd01212, { roughness: 0.35 }), N_GAS);
+const gas = new THREE.InstancedMesh(n2Geo, mat(0xd01212, { roughness: 0.35, depthWrite: false }), N_GAS);
+gas.renderOrder = 2;  // after the other solids, without writing depth, so the haze spots over the fabric stay whole
 gas.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gas.frustumCulled = false; wheelG.add(gas);
+// the molecules seen through the fabric: soft red spots drawn over it (still hidden by the dummy), a haze that stays red
+const hazeTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(208,18,18,0.85)'); g.addColorStop(0.45, 'rgba(208,18,18,0.5)'); g.addColorStop(1, 'rgba(208,18,18,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const hazePos = new Float32Array(N_GAS * 3);
+const hazeGeo = new THREE.BufferGeometry(); hazeGeo.setAttribute('position', new THREE.BufferAttribute(hazePos, 3).setUsage(THREE.DynamicDrawUsage));
+const gasHaze = new THREE.Points(hazeGeo, new THREE.PointsMaterial({ map: hazeTex, size: 9, sizeAttenuation: true, transparent: true, depthWrite: false, toneMapped: false }));
+gasHaze.frustumCulled = false; gasHaze.renderOrder = 6; wheelG.add(gasHaze);
 const gasHome = [], gasSpin = [];
 for (let i = 0; i < N_GAS; i += 1) {
   let x, y, z; do { x = rnd() * 2 - 1; y = rnd() * 2 - 1; z = rnd() * 2 - 1; } while (x * x + y * y + z * z > 1);
@@ -264,8 +276,8 @@ function readout(full = true) {
     $('r-mm').textContent = `${fmt(AB.M_NAN3, 2)} g/mol`;
     $('r-g').textContent = `${fmt(s.grams, 1)} g`;
     $('r-na').textContent = `${fmt(s.gramsNa, 1)} g`;
-    const ax = AB.bagAxes(state.litres);
-    $('r-axes').textContent = `${fmt(2 * ax.radius, 1)} · ${fmt(2 * ax.depth, 1)} cm`;
+    const cu = AB.cushionSize(state.litres);
+    $('r-axes').textContent = `${fmt(cu.width, 1)} · ${fmt(cu.depth, 1)} cm`;
     $('r-travel').textContent = `${fmt(travelCm(FULL_MS), 1)} cm`;
     const per = (s.nN2 * N_A) / N_GAS, e = Math.floor(Math.log10(per));
     $('r-dot').textContent = `${fmt(per / 10 ** e, 1)} × 10^${e} N₂`;
@@ -279,9 +291,9 @@ function readout(full = true) {
 // ---------- pose at a time ----------
 function pose(ms, clock = 0) {
   const f = bagAt(ms), filling = ms <= HOLD_TO;
-  // the cushion is sized to hold the same litres as the bagAxes ellipsoid (PILLOW_FIT), growing out of the hub
-  const ax = AB.bagAxes(state.litres), g = AB.PILLOW_FIT * Math.cbrt(f);
-  const r = Math.max(0.01, ax.radius * g), d = Math.max(0.01, ax.depth * g);
+  // the cushion is drawn from cushionSize, the same numbers the size row shows, growing out of the hub
+  const cu = AB.cushionSize(state.litres), g = Math.cbrt(f);
+  const r = Math.max(0.01, cu.R * g), d = Math.max(0.01, cu.a * g);
   bagG.visible = f > 0.001;
   bagG.scale.set(d, r, r); bagG.position.set(3.5 + d, 0, 0);
   // hub cover splits at ignition and swings open over 3 ms
@@ -293,16 +305,16 @@ function pose(ms, clock = 0) {
   pellets.instanceMatrix.needsUpdate = true;
   // N2 floods in: each molecule is born at the inflator and streams out to its place in the bag
   const live = Math.round(f * N_GAS);
-  gas.count = live;
+  gas.count = live; hazeGeo.setDrawRange(0, live);
   for (let i = 0; i < live; i += 1) {
     const h = gasHome[i], sp = gasSpin[i];
     const born = i / N_GAS, k = filling ? Math.min(1, (f - born) / 0.07) : 1, e = k * (2 - k);
     v.set(3.5 + d * (1 + h.x * 0.92), r * h.y * 0.92, r * h.z * 0.92);
     v.x = 2 + (v.x - 2) * e; v.y *= e; v.z *= e;
     q.setFromEuler(new THREE.Euler(sp.x + clock * sp.z, sp.y + clock * sp.z * 0.7, 0));
-    m4.compose(v, q, s3); gas.setMatrixAt(i, m4);
+    m4.compose(v, q, s3); gas.setMatrixAt(i, m4); hazePos[i * 3] = v.x; hazePos[i * 3 + 1] = v.y; hazePos[i * 3 + 2] = v.z;
   }
-  gas.instanceMatrix.needsUpdate = true;
+  gas.instanceMatrix.needsUpdate = true; hazeGeo.attributes.position.needsUpdate = true;
   // the occupant keeps moving as the car stops; at 30 ms it has barely started
   const t = travelCm(Math.min(ms, VENT_TO));
   dummy.position.x = t;

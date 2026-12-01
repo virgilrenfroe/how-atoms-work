@@ -104,6 +104,12 @@ export function pillowMeshVolume(a, R, eps = PILLOW_EPS, wSeg = 64, hSeg = 48) {
 }
 // Shrink factor that gives the cushion the same volume as the bagAxes ellipsoid, so the drawing holds the litres.
 export const PILLOW_FIT = Math.cbrt(((4 / 3) * Math.PI) / pillowMeshVolume(1, 1));
+// The drawn cushion for a bag of `litres`: half-depth a and radius R (cm), and the full width and depth the
+// readout shows. The page scales the drawing from these same numbers, so the row and the shape always agree.
+export function cushionSize(litres) {
+  const ax = bagAxes(litres), a = ax.depth * PILLOW_FIT, R = ax.radius * PILLOW_FIT;
+  return { a, R, width: 2 * R, depth: 2 * a };
+}
 // Occupant travel relative to the car (m) under a half-sine pulse of duration T (s) and Δv (m/s),
 // t seconds after the pulse starts, with no restraint: x = A T/π (t − T/π sin(πt/T)), A = πΔv/(2T).
 export function freeTravel(t, dv, T) {

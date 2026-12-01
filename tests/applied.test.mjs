@@ -82,6 +82,17 @@ near(30 * AB.SLOWMO / 1000, 7.5, 1e-12, 'slowed ~250×: the 30 ms fill plays ove
   const pv = AB.pillowMeshVolume(ax.depth * AB.PILLOW_FIT, ax.radius * AB.PILLOW_FIT) / 1000;
   ok(Math.abs(pv / AB.DRIVER_BAG_L - 1) < 0.01, `drawn cushion (64×48) holds ${pv.toFixed(1)} L, within 1 % of 70.8 L`);
   ok(AB.PILLOW_FIT < 1 && AB.PILLOW_FIT > 0.85, `cushion fit factor ${AB.PILLOW_FIT.toFixed(3)}: squarer than the ellipsoid, so slightly smaller axes`);
+  { // the size row and the drawn shape come from one function, and that shape holds the litres
+    const cu = AB.cushionSize(AB.DRIVER_BAG_L);
+    near(cu.width, 58.2, 0.05, 'size row: rounded cushion 58.2 cm wide');
+    near(cu.depth, 32.0, 0.05, 'size row: rounded cushion 32.0 cm deep');
+    const v = AB.pillowMeshVolume(cu.depth / 2, cu.width / 2) / 1000;
+    ok(Math.abs(v / AB.DRIVER_BAG_L - 1) < 0.01, `cushion of the row's width and depth holds ${v.toFixed(1)} L`);
+    const page = readFileSync(join(here, '../applied/06-reactions.js'), 'utf8');
+    ok(/cu\.R \* g/.test(page) && /cu\.a \* g/.test(page) && /cushionSize\(state\.litres\)[\s\S]*r-axes[\s\S]*cu\.width/.test(page), 'page draws the bag and fills the size row from cushionSize');
+    ok(!/PILLOW_FIT|bagAxes/.test(page), 'page has no second path to the bag size');
+    ok(readFileSync(join(here, '../applied/06-reactions.html'), 'utf8').includes('Bag width · depth (rounded cushion)'), 'size row is labelled as the rounded cushion');
+  }
   { const [x, y, z] = AB.pillowPoint(0, 1, 0); near(x, 0, 1e-12, 'cushion rim lies in the seam plane'); near(Math.hypot(y, z), 1, 1e-12, 'cushion rim at full radius'); }
 }
 // 30 mph half-sine pulse of 100 ms; sensor trips 15 ms in, so the full bag is 45 ms into the crash
