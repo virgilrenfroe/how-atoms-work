@@ -79,6 +79,10 @@ near(30 * AB.SLOWMO / 1000, 7.5, 1e-12, 'slowed ~250×: the 30 ms fill plays ove
   near((4 / 3) * Math.PI * ax.radius * ax.radius * ax.depth / 1000, AB.DRIVER_BAG_L, 1e-9, 'ellipsoid holds the stoichiometric litres');
   const mesh = AB.ellipsoidMeshVolume(ax.depth, ax.radius, ax.radius) / 1000;
   ok(Math.abs(mesh / AB.DRIVER_BAG_L - 1) < 0.05, `drawn bag mesh (48×32) holds ${mesh.toFixed(1)} L, within 5 % of 70.8 L`);
+  const pv = AB.pillowMeshVolume(ax.depth * AB.PILLOW_FIT, ax.radius * AB.PILLOW_FIT) / 1000;
+  ok(Math.abs(pv / AB.DRIVER_BAG_L - 1) < 0.01, `drawn cushion (64×48) holds ${pv.toFixed(1)} L, within 1 % of 70.8 L`);
+  ok(AB.PILLOW_FIT < 1 && AB.PILLOW_FIT > 0.85, `cushion fit factor ${AB.PILLOW_FIT.toFixed(3)}: squarer than the ellipsoid, so slightly smaller axes`);
+  { const [x, y, z] = AB.pillowPoint(0, 1, 0); near(x, 0, 1e-12, 'cushion rim lies in the seam plane'); near(Math.hypot(y, z), 1, 1e-12, 'cushion rim at full radius'); }
 }
 // 30 mph half-sine pulse of 100 ms; sensor trips 15 ms in, so the full bag is 45 ms into the crash
 near(AB.freeTravel(0.045, 30 * 0.44704, 0.1), 0.0911, 0.0005, 'unbelted occupant has moved 9.1 cm when the bag is full');

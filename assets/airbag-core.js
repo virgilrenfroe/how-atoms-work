@@ -77,6 +77,33 @@ export function ellipsoidMeshVolume(a, b, c, wSeg = 48, hSeg = 32) {
   }
   return Math.abs(v);
 }
+// Drawn cushion: a superellipsoid of revolution about the bag's depth axis (x), so the front and back
+// panels are broad and the rim rounded, like a sewn driver bag, instead of a lens. PILLOW_EPS < 1 squares it off.
+export const PILLOW_EPS = 0.6;
+// Map a unit-sphere direction (x = depth axis) to the unit cushion's surface.
+export function pillowPoint(x, y, z, eps = PILLOW_EPS) {
+  const rho = Math.hypot(y, z), phi = Math.atan2(x, rho);
+  const sp = (v) => Math.sign(v) * Math.abs(v) ** eps;
+  const R = sp(Math.cos(phi)), X = sp(Math.sin(phi)), k = rho > 1e-12 ? R / rho : 0;
+  return [X, y * k, z * k];
+}
+// Volume (cm³) of the cushion mesh with half-depth a and radius R, as drawn: sum of signed tetrahedra.
+export function pillowMeshVolume(a, R, eps = PILLOW_EPS, wSeg = 64, hSeg = 48) {
+  const P = (i, j) => {
+    const th = (j / hSeg) * Math.PI, ph = (i / wSeg) * 2 * Math.PI;
+    const [x, y, z] = pillowPoint(Math.cos(th), Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), eps);
+    return [a * x, R * y, R * z];
+  };
+  const tet = (p, q, r) => (p[0] * (q[1] * r[2] - q[2] * r[1]) - p[1] * (q[0] * r[2] - q[2] * r[0]) + p[2] * (q[0] * r[1] - q[1] * r[0])) / 6;
+  let v = 0;
+  for (let j = 0; j < hSeg; j += 1) for (let i = 0; i < wSeg; i += 1) {
+    const p00 = P(i, j), p10 = P(i + 1, j), p01 = P(i, j + 1), p11 = P(i + 1, j + 1);
+    v += tet(p00, p01, p10) + tet(p10, p01, p11);
+  }
+  return Math.abs(v);
+}
+// Shrink factor that gives the cushion the same volume as the bagAxes ellipsoid, so the drawing holds the litres.
+export const PILLOW_FIT = Math.cbrt(((4 / 3) * Math.PI) / pillowMeshVolume(1, 1));
 // Occupant travel relative to the car (m) under a half-sine pulse of duration T (s) and Δv (m/s),
 // t seconds after the pulse starts, with no restraint: x = A T/π (t − T/π sin(πt/T)), A = πΔv/(2T).
 export function freeTravel(t, dv, T) {

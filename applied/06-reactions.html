@@ -31,14 +31,15 @@
   </script>
   <script src="../assets/webgl-restore.js"></script>
   <style>/* the slow-motion clock, in the open gap above the scene */
-.clock { position: fixed; top: 22px; left: 50%; transform: translateX(-30%); display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+.clock { position: fixed; top: 22px; left: 50%; transform: translateX(-30%); width: 176px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
   padding: 8px 12px; background: var(--vellum); border: 1.5px solid var(--ink); font-family: var(--mono); pointer-events: none; z-index: 2; }
-.clock-ms { font: 700 30px/1 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; min-width: 6.2ch; }
+.clock-ms { font: 700 30px/1 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; display: inline-block; width: 7ch; text-align: right; white-space: nowrap; }
+.clock-ev { white-space: nowrap; }
 .clock-ev { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
 .clock-slow { font: 11px/1.2 var(--mono); color: #4a524a; }
 body.capture .clock { display: none; }
 @media (max-width: 760px), ((pointer: coarse) and (max-height: 600px)) {
-  .clock { top: auto; left: auto; right: 10px; bottom: 196px; transform: none; padding: 5px 8px; }
+  .clock { top: auto; left: auto; right: 10px; bottom: 196px; transform: none; padding: 5px 8px; width: 138px; }
   .clock-ms { font-size: 20px; }
   .clock-ev, .clock-slow { font-size: 9.5px; }
 }
@@ -46,9 +47,9 @@ body.capture .clock { display: none; }
 </head>
 <body class="showcase crash">
   <div class="stage" id="stage">
-    <canvas id="scene" aria-label="The driver's corner of a car seen from the passenger side: dash, steering wheel on its column, and a seated crash-test dummy wearing a three-point belt. In slow motion, the hub cover splits and the airbag fills with red nitrogen molecules streaming from the inflator; it is full at 30 milliseconds, while the dummy has barely begun to move."></canvas>
+    <canvas id="scene" aria-label="The driver's corner of a car, seen from beside and slightly behind the driver: dash, steering wheel on its column ending in the dash, and a seated crash-test dummy wearing a three-point belt. In slow motion, the hub cover splits and the airbag swells out of the wheel hub into a round fabric cushion filled with red nitrogen molecules streaming from the inflator; it is full at 30 milliseconds, while the dummy has barely begun to move."></canvas>
   </div>
-  <img class="poster" loading="lazy" src="06-reactions-still.jpg" alt="A car's driver corner: the airbag full of red nitrogen molecules in front of a belted crash-test dummy.">
+  <img class="poster" loading="lazy" src="06-reactions-still.jpg" alt="A car's driver corner: the airbag, a round fabric cushion full of red nitrogen molecules, in front of a belted crash-test dummy.">
 
   <header class="hud-top">
     <nav class="crumbs" aria-label="Back to the lesson">

@@ -31,7 +31,21 @@ function frameCamera(w, h) {
   const portrait = h > w;
   camera.fov = portrait ? 46 : 30;
   if (portrait) { controls.target.set(-14, 22, 0); camera.position.set(56, 76, 430); }
-  else { controls.target.set(-42, 26, 0); camera.position.set(28, 84, 430); }
+  // desktop: a three-quarter view from the driver's side, so the full bag reads as a cushion, not edge-on
+  else { controls.target.set(-33, 26, 0); camera.position.set(-160.5, 102.3, 436); }
+  // centre the cockpit in the gap between the idea card and the readout (it starts at 520 px, the card at w − 374)
+  if (portrait) camera.clearViewOffset(); else camera.setViewOffset(w, h, -(((Math.min(520, w * 0.42) + w - 374) / 2) - w * 0.536), 0, w, h);
+  if (CAPTURE && params.get('view') === 'share') {
+    // share image: closer, the bag right of centre so the title card can sit lower left
+    camera.position.sub(controls.target).multiplyScalar(0.7).add(controls.target);
+    camera.setViewOffset(w, h, -w * 0.1, h * 0.04, w, h);
+  }
+  // desktop gets the near dash the column ends in and a wider backdrop; the phone frame stays as approved
+  for (const o of dashNear) o.visible = !portrait;
+  for (const o of binNear) o.visible = !portrait;
+  for (const o of binWide) o.visible = portrait;
+  board.scale.set(portrait ? 1 : 1.7, portrait ? 1 : 1.45, 1); board.position.x = portrait ? -10 : -70;
+  gridTex.repeat.set(portrait ? 1 : 1.7, portrait ? 1 : 1.45); // same 10 cm cells, just more of them
   camera.updateProjectionMatrix(); controls.update();
 }
 scene.add(new THREE.HemisphereLight(0xffffff, 0xc9c6bd, 1.6));
@@ -54,7 +68,7 @@ const gridCanvas = document.createElement('canvas'); gridCanvas.width = 1024; gr
   for (let x = 0; x <= 1024; x += 24) { g.fillStyle = x % 120 === 0 ? '#c4c4bc' : '#e4e4dd'; g.fillRect(x, 0, x % 120 === 0 ? 2 : 1, 512); }
   for (let y = 0; y <= 512; y += 24) { g.fillStyle = y % 120 === 0 ? '#c4c4bc' : '#e4e4dd'; g.fillRect(0, y, 1024, y % 120 === 0 ? 2 : 1); }
 }
-const gridTex = new THREE.CanvasTexture(gridCanvas); gridTex.colorSpace = THREE.SRGBColorSpace;
+const gridTex = new THREE.CanvasTexture(gridCanvas); gridTex.colorSpace = THREE.SRGBColorSpace; gridTex.wrapS = gridTex.wrapT = THREE.RepeatWrapping;
 const board = new THREE.Mesh(new THREE.PlaneGeometry(430, 215), new THREE.MeshBasicMaterial({ map: gridTex }));
 board.position.set(-10, 40, -170); scene.add(board);
 
@@ -62,8 +76,12 @@ board.position.set(-10, 40, -170); scene.add(board);
 const trim = mat(0x6d727a), darkTrim = mat(0x2c2f34, { roughness: 0.5 }), seatMat = mat(0x3b4048, { roughness: 0.85 });
 box(260, 4, 140, mat(0x8d9096, { roughness: 0.9 }), -10, -44, 0);
 box(54, 30, 130, darkTrim, 78, 3, 0);                                 // dash
-box(18, 9, 34, darkTrim, 58, 21, 0, 0.1);                            // binnacle hood
-box(6, 3, 26, mat(0xe8ecef, { emissive: 0x30363c }), 52, 16.6, 0, 0.6); // instrument glass
+const dashNear = [];
+dashNear.push(box(30, 40, 96, darkTrim, 46, 4, -17));                              // dash fascia, facing the driver
+dashNear.push(box(10, 30, 96, mat(0x3a3e44, { roughness: 0.55 }), 32, -8, -17, -0.25));  // lower dash / knee panel
+const binWide = [box(18, 9, 34, darkTrim, 58, 21, 0, 0.1), box(6, 3, 26, mat(0xe8ecef, { emissive: 0x30363c }), 52, 16.6, 0, 0.6)];   // phone: binnacle as before
+const binNear = [box(18, 9, 34, darkTrim, 42, 28, 0, 0.1), box(3, 7, 26, mat(0xe8ecef, { emissive: 0x30363c }), 32.5, 21, 0, 0.12)]; // desktop: on the fascia
+dashNear.push(box(9, 11, 13, mat(0x3a3e44, { roughness: 0.55 }), 31, 13, 0, -0.44));   // column shroud where it meets the dash
 const ws = new THREE.Mesh(new THREE.BoxGeometry(80, 0.6, 130), new THREE.MeshPhysicalMaterial({ color: 0xcfe3ea, roughness: 0.05, transparent: true, opacity: 0.2, depthWrite: false }));
 ws.position.set(70, 46, 0); ws.rotation.z = Math.atan2(56, -58); scene.add(ws);   // windscreen from the dash top up to the roof
 box(80, 5, 5, darkTrim, 70, 46, -64, Math.atan2(56, -58));            // far A-pillar
@@ -109,13 +127,36 @@ pellets.frustumCulled = false; wheelG.add(pellets);
 const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 
 // ---------- bag: fabric skin + instanced N2 (the one red thing) ----------
-const bagMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: 0.85, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false });
-const bag = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), bagMat); wheelG.add(bag);
-const seams = new THREE.Mesh(new THREE.SphereGeometry(1.003, 24, 12), new THREE.MeshBasicMaterial({ color: 0xa29f94, wireframe: true, transparent: true, opacity: 0.3 }));
-bag.add(seams);
+// a sewn cushion: front and back panels joined at a rim seam, a tether from the hub to the front panel
+const bagG = new THREE.Group(); wheelG.add(bagG);
+const pillowGeo = new THREE.SphereGeometry(1, 64, 48);
+{
+  const P = pillowGeo.attributes.position;
+  const col = new Float32Array(P.count * 3);
+  for (let i = 0; i < P.count; i += 1) {
+    let [x, y, z] = AB.pillowPoint(P.getX(i), P.getY(i), P.getZ(i));
+    // soft radial creases where the panels gather toward the seam, and a little shade in the gather
+    const rimness = 1 - Math.abs(x), th = Math.atan2(z, y), crease = Math.sin(th * 11) * 0.035 * rimness * rimness;
+    x *= 1 + crease; y *= 1 - crease * 0.3; z *= 1 - crease * 0.3;
+    P.setXYZ(i, x, y, z);
+    const shade = 1 - 0.2 * rimness ** 3 - 6 * Math.max(0, -crease);
+    col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = shade;
+  }
+  pillowGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  pillowGeo.computeVertexNormals();
+}
+const fabric = { color: 0xf3efe6, vertexColors: true, roughness: 0.92, sheen: 0.7, sheenRoughness: 0.75, sheenColor: new THREE.Color(0xffffff), transparent: true, depthWrite: false };
+const bagBack = new THREE.Mesh(pillowGeo, new THREE.MeshPhysicalMaterial({ ...fabric, opacity: 0.3, side: THREE.BackSide }));
+const bag = new THREE.Mesh(pillowGeo, new THREE.MeshPhysicalMaterial({ ...fabric, opacity: 0.72, side: THREE.FrontSide }));
+bagBack.renderOrder = 3; bag.renderOrder = 4; bagG.add(bagBack, bag);
+const seamMat = new THREE.MeshBasicMaterial({ color: 0xa8a090, transparent: true, opacity: 0.55, depthWrite: false });
+const seam = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 6, 96), seamMat); seam.rotation.y = Math.PI / 2; seam.renderOrder = 5; bagG.add(seam);
+const patch = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.01, 6, 48), seamMat); patch.rotation.y = Math.PI / 2; patch.position.x = 0.995; patch.renderOrder = 5; bagG.add(patch);
+const tether = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.9, 8), new THREE.MeshBasicMaterial({ color: 0xc9c1b0, transparent: true, opacity: 0.45, depthWrite: false }));
+tether.rotation.z = Math.PI / 2; tether.renderOrder = 3; bagG.add(tether);
 const n2Geo = (() => {
-  const a = new THREE.IcosahedronGeometry(0.62, 1).toNonIndexed(); a.translate(0.55, 0, 0);
-  const b = new THREE.IcosahedronGeometry(0.62, 1).toNonIndexed(); b.translate(-0.55, 0, 0);
+  const a = new THREE.IcosahedronGeometry(0.62, 1); a.translate(0.55, 0, 0);
+  const b = new THREE.IcosahedronGeometry(0.62, 1); b.translate(-0.55, 0, 0);
   const pos = new Float32Array([...a.attributes.position.array, ...b.attributes.position.array]);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
 })();
@@ -124,7 +165,8 @@ gas.instanceMatrix.setUsage(THREE.DynamicDrawUsage); gas.frustumCulled = false; 
 const gasHome = [], gasSpin = [];
 for (let i = 0; i < N_GAS; i += 1) {
   let x, y, z; do { x = rnd() * 2 - 1; y = rnd() * 2 - 1; z = rnd() * 2 - 1; } while (x * x + y * y + z * z > 1);
-  gasHome.push(new THREE.Vector3(x, y, z)); gasSpin.push(new THREE.Vector3(rnd() * 6.28, rnd() * 6.28, rnd() * 9 + 3));
+  const l = Math.hypot(x, y, z) || 1, [px, py, pz] = AB.pillowPoint(x / l, y / l, z / l);
+  gasHome.push(new THREE.Vector3(px * l, py * l, pz * l)); gasSpin.push(new THREE.Vector3(rnd() * 6.28, rnd() * 6.28, rnd() * 9 + 3));
 }
 
 // ---------- seated, belted crash-test dummy ----------
@@ -237,9 +279,11 @@ function readout(full = true) {
 // ---------- pose at a time ----------
 function pose(ms, clock = 0) {
   const f = bagAt(ms), filling = ms <= HOLD_TO;
-  const ax = AB.bagAxes(state.litres), r = Math.max(0.01, ax.radius * Math.cbrt(f)), d = Math.max(0.01, ax.depth * Math.cbrt(f));
-  bag.visible = f > 0.001;
-  bag.scale.set(d, r, r); bag.position.set(3.5 + d, 0, 0);
+  // the cushion is sized to hold the same litres as the bagAxes ellipsoid (PILLOW_FIT), growing out of the hub
+  const ax = AB.bagAxes(state.litres), g = AB.PILLOW_FIT * Math.cbrt(f);
+  const r = Math.max(0.01, ax.radius * g), d = Math.max(0.01, ax.depth * g);
+  bagG.visible = f > 0.001;
+  bagG.scale.set(d, r, r); bagG.position.set(3.5 + d, 0, 0);
   // hub cover splits at ignition and swings open over 3 ms
   const open = Math.min(1, Math.max(0, (ms - AB.IGNITE_MS) / 3));
   for (const fl of flaps) fl.pivot.rotation.z = fl.sgn * open * 1.9;
@@ -253,7 +297,7 @@ function pose(ms, clock = 0) {
   for (let i = 0; i < live; i += 1) {
     const h = gasHome[i], sp = gasSpin[i];
     const born = i / N_GAS, k = filling ? Math.min(1, (f - born) / 0.07) : 1, e = k * (2 - k);
-    v.set(3.5 + d * (1 + h.x) * 0.96, r * h.y * 0.95, r * h.z * 0.95);
+    v.set(3.5 + d * (1 + h.x * 0.92), r * h.y * 0.92, r * h.z * 0.92);
     v.x = 2 + (v.x - 2) * e; v.y *= e; v.z *= e;
     q.setFromEuler(new THREE.Euler(sp.x + clock * sp.z, sp.y + clock * sp.z * 0.7, 0));
     m4.compose(v, q, s3); gas.setMatrixAt(i, m4);
@@ -265,6 +309,17 @@ function pose(ms, clock = 0) {
   headG.rotation.z = -Math.min(0.2, t * 0.006);
 }
 
+// QA probe: the wheel rim's on-screen box, in CSS px (read by the visual QA, never drawn)
+window.__rimBox = () => {
+  const c = canvas.getBoundingClientRect(), p = new THREE.Vector3(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  rim.updateWorldMatrix(true, false);
+  for (let i = 0; i < 360; i += 2) for (const rr of [17.1, 20.9]) {
+    const a = (i * Math.PI) / 180; p.set(Math.cos(a) * rr, Math.sin(a) * rr, 0).applyMatrix4(rim.matrixWorld).project(camera);
+    const x = c.left + ((p.x + 1) / 2) * c.width, y = c.top + ((1 - p.y) / 2) * c.height;
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  return { left: x0, right: x1, top: y0, bottom: y1 };
+};
 // ---------- controls and loop ----------
 const size = watchSize(stage, renderer, camera, frameCamera);
 const render = () => { controls.update(); renderer.render(scene, camera); };
