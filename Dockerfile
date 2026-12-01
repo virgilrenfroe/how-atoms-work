@@ -5,6 +5,8 @@ WORKDIR /src
 COPY package.json ./
 COPY tests ./tests
 COPY demos ./demos
+COPY assets ./assets
+COPY applied ./applied
 RUN node tests/check-all.mjs && echo passed > /check-ok
 
 FROM caddy:2-alpine
@@ -14,6 +16,8 @@ COPY Caddyfile /etc/caddy/Caddyfile
 COPY index.html og.png NOTES.md README.md .nojekyll /srv/
 COPY assets /srv/assets
 COPY demos /srv/demos
+COPY applied /srv/applied
+COPY og /srv/og
 # Redirect stubs: every old lesson URL forwards to its new home under demos/.
 COPY ethanol.html periodic-table-atoms.html /srv/
 COPY acids /srv/acids

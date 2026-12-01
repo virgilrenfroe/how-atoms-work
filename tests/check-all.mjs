@@ -14,6 +14,7 @@ const scripts = [
   "check-acids.mjs",
   "check-reactions.mjs",
   "check-molecules.mjs",
+  "check-applied.mjs",
 ];
 
 let failed = 0;
