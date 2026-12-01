@@ -9,11 +9,11 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const scripts = [
-  "bonds/check-bonds.mjs",
-  "shape/check-shape.mjs",
-  "acids/check-acids.mjs",
-  "reactions/check-reactions.mjs",
-  "molecules/check-geometries.mjs",
+  "check-bonds.mjs",
+  "check-shape.mjs",
+  "check-acids.mjs",
+  "check-reactions.mjs",
+  "check-molecules.mjs",
 ];
 
 let failed = 0;

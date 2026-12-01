@@ -2,7 +2,7 @@
 // waves: the atom list matches the stated formula, and every atom has
 // a valid valence. A new element needs an entry in DEGREE and CLASSICAL.
 //
-//   node molecules/check-geometries.mjs
+//   node tests/check-molecules.mjs
 //
 // Bond order 1.5 is an aromatic bond and counts in the order sum.
 // An atom in an aromatic ring may sit above the classical valence:
@@ -19,8 +19,8 @@
 // dual-use or controlled substances) is a card only. It must not be
 // ball-and-stick, and it must not have coordinates in the geometry file.
 
-import { MOLECULES } from "./molecules-data.js";
-import { GEOMETRIES } from "./geometries.js";
+import { MOLECULES } from "../demos/molecules/molecules-data.js";
+import { GEOMETRIES } from "../demos/molecules/geometries.js";
 
 const DEGREE = {
   H: new Set([1]),

@@ -1,6 +1,6 @@
 // Checks the chemistry behind shape/index.html.
 //
-//   node shape/check-shape.mjs
+//   node tests/check-shape.mjs
 //
 // 1. geometry.js still matches the PubChem SDF files.
 // 2. Atom counts, connectivity, and bond orders match each formula.
@@ -12,9 +12,9 @@ import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GEOMETRY } from "./geometry.js";
+import { GEOMETRY } from "../demos/shape/geometry.js";
 
-const here = dirname(fileURLToPath(import.meta.url));
+const here = join(dirname(fileURLToPath(import.meta.url)), "../demos/shape");
 let fail = 0;
 const ok = (cond, msg) => { console.log(`${cond ? "ok  " : "FAIL"} ${msg}`); if (!cond) fail++; };
 
