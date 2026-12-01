@@ -142,7 +142,6 @@ if (reduceMotion || (CAPTURE && tAt !== null)) {
       pose(state.t, t);
       controls.update(); renderer.render(scene, camera);
     },
-    onSecond: (fps) => { $('fps').textContent = `${Math.round(fps)} fps`; },
   });
 }
 window.__ready = true;
