@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Molecular sieve dryer, applied — How Atoms Work</title>
+  <meta name="description" content="115 molecules, applied: a zeolite molecular sieve sorts molecules by size and shape. Water slips through a 3 Å pore; methane, CO₂ and benzene stay out. Process engineers dry gases this way.">
+  <meta property="og:title" content="Molecular sieve dryer, applied — How Atoms Work">
+  <meta property="og:description" content="A pore 3 Å wide lets water in and keeps bigger molecules out. Size and shape decide.">
+  <meta property="og:image" content="https://seethesystems.com/how-atoms-work/og/applied-04.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Share card: a dryer tower packed with sieve beads and a magnified pore letting water molecules through.">
+  <meta property="og:url" content="https://seethesystems.com/how-atoms-work/applied/04-molecular-sieve.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="How Atoms Work">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://seethesystems.com/how-atoms-work/og/applied-04.png">
+  <meta name="theme-color" content="#eef2f5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/applied-showcase.css">
+  <link rel="stylesheet" href="../assets/applied-atoms.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "../assets/vendor/three/build/three.module.js",
+      "three/addons/": "../assets/vendor/three/examples/jsm/"
+  } }
+  </script>
+  <script src="../assets/webgl-restore.js"></script>
+</head>
+<body class="showcase plant">
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-label="A dryer tower packed with sieve beads, and a magnified pore in one bead. A stream of molecules flows past the pore; the small ones slip inside and the large ones bounce away."></canvas>
+  </div>
+  <img class="poster" loading="lazy" src="04-molecular-sieve-still.jpg" alt="The sieve: water molecules gathered inside the pore while methane, CO₂ and benzene flow past.">
+
+  <header class="hud-top">
+    <nav class="crumbs" aria-label="Back to the lesson">
+      <a href="../demos/molecules/">← 115 molecules</a>
+      <span>How Atoms Work · Applied</span>
+    </nav>
+    <h1>Small enough gets in. <em>Shape</em> decides.</h1>
+    <p class="idea"><b>This is the molecules lesson’s idea</b>
+      A molecule’s formula fixes its atoms, and its 3D shape fixes how wide it is.<span class="more">
+      A zeolite bead is full of pores about as wide as one molecule. Water is small and slips in; methane, CO₂ and benzene are too wide.</span>
+      A <span class="red">chemical process engineer</span> picks the pore size to dry a gas.</p>
+  </header>
+
+  <aside class="card" id="card" aria-label="Readout">
+    <button class="card-toggle" id="card-toggle" type="button" aria-expanded="false">
+      <span id="t-grade">3A · 3.0 Å</span>
+      <span class="calls"><span id="t-in">0</span> inside</span>
+      <span><span id="t-out">0</span> passed by</span>
+      <span aria-hidden="true">▴</span>
+    </button>
+    <div class="card-body">
+      <div class="card-head"><span>Sieve readout</span><span class="fps" id="fps">— fps</span></div>
+      <p class="label-sm">Sieve grade (pore opening)</p>
+      <div class="seg" id="grades" role="group" aria-label="Sieve grade"></div>
+      <div class="row-btns"><button type="button" id="flow" class="go">Open the gas valve</button></div>
+      <table class="vecs" aria-label="Molecules">
+        <thead><tr><th>Molecule</th><th>Width</th><th>Pore</th><th>Inside</th></tr></thead>
+        <tbody id="mol-rows"></tbody>
+      </table>
+      <p class="fine">Width is the kinetic diameter: the smallest opening the molecule can squeeze through as it turns. The 3D models are the ones in the 115 molecules gallery.</p>
+      <p class="fine">Grades: 3A has potassium ions narrowing the window to about 3 Å, 4A sodium (about 4 Å), 5A calcium (about 5 Å), and 13X a wider cage (about 8 Å). Plants dry natural gas, cracked gas and fuel ethanol on 3A because water gets in and the product does not.</p>
+      <a class="lesson-link" href="../demos/molecules/">Back to 115 molecules →</a>
+    </div>
+  </aside>
+
+  <p class="hint">Open the gas valve · try another grade · drag to look around</p>
+  <footer class="foot"><a href="https://seethesystems.com/how-atoms-work/">How Atoms Work</a></footer>
+  <p class="status" id="status">Loading the dryer…</p>
+  <script type="module" src="04-molecular-sieve.js"></script>
+</body>
+</html>
