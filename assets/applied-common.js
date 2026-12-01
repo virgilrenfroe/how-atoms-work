@@ -9,7 +9,7 @@ export const params = new URLSearchParams(location.search);
 export const CAPTURE = params.has('capture');
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const isPhone = matchMedia('(max-width: 760px)').matches || matchMedia('(pointer: coarse)').matches;
-export const DPR_CAP = isPhone ? 1.5 : 2;
+export const DPR_CAP = 1.5;  // every screen: sharp enough, and half the pixels of 2×
 
 export function fail(msg) {
   document.body.classList.add('no-webgl');
