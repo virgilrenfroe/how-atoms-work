@@ -227,3 +227,11 @@ for (const stem of PIECES) {
   ok(l.includes(`href="../applied/${stem}.html"`) && l.includes('applied-callout'), `demos/${stem}.html: has the See it applied card`);
 }
 
+// Hub card lives in header.top, which uses pointer-events: none so the header
+// does not steal clicks from the table. The callout has to opt back in or the
+// mass spectrometer button cannot be clicked.
+const hub = readFileSync(join(here, '../index.html'), 'utf8');
+ok(hub.includes('href="applied/01-atoms.html"') && hub.includes('applied-callout-btn'), 'hub: mass spectrometer button points at applied/01-atoms.html');
+ok(existsSync(join(here, '../applied/01-atoms.html')), 'hub: applied/01-atoms.html exists');
+const calloutRule = hub.match(/\.atlas-hub header\.top \.applied-callout\s*\{[^}]+\}/);
+ok(calloutRule && /pointer-events:\s*auto/.test(calloutRule[0]), 'hub: See it applied card re-enables pointer events under header.top');
