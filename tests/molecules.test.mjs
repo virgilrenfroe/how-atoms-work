@@ -2,7 +2,7 @@
 // waves: the atom list matches the stated formula, and every atom has
 // a valid valence. A new element needs an entry in DEGREE and CLASSICAL.
 //
-//   node molecules/check-geometries.mjs
+//   node tests/check-molecules.mjs
 //
 // Bond order 1.5 is an aromatic bond and counts in the order sum.
 // An atom in an aromatic ring may sit above the classical valence:
@@ -19,8 +19,10 @@
 // dual-use or controlled substances) is a card only. It must not be
 // ball-and-stick, and it must not have coordinates in the geometry file.
 
-import { MOLECULES } from "./molecules-data.js";
-import { GEOMETRIES } from "./geometries.js";
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { MOLECULES } from "../demos/04-molecules/molecules-data.js";
+import { GEOMETRIES } from "../demos/04-molecules/geometries.js";
 
 const DEGREE = {
   H: new Set([1]),
@@ -186,11 +188,7 @@ for (const molecule of ball) {
     .join("");
   lines.push(`${mark}  ${molecule.id}  ${molecule.formula}  atoms ${geo.atoms.length} (${counts})  bonds ${geo.bonds.length}`);
   for (const problem of local) failures.push(`${molecule.id}: ${problem}`);
+  test(`${molecule.id} ${molecule.formula}: atoms match the formula and the 3D model passes its distance checks`, () => assert.deepEqual(local, []));
 }
 
-console.log(lines.join("\n"));
-console.log(`\n${ball.length} ball-and-stick models, ${failures.length} problems`);
-if (failures.length) {
-  console.log(failures.join("\n"));
-  process.exit(1);
-}
+test(`gallery bookkeeping: ${ball.length} ball-and-stick models, every model has geometry and every geometry has a card`, () => assert.deepEqual(failures, []));

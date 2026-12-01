@@ -4,6 +4,7 @@
   "type": "module",
   "description": "How Atoms Work chemistry lab. npm run check must pass before a deploy.",
   "scripts": {
-    "check": "node check-all.mjs"
+    "check": "node tests/check-all.mjs",
+    "test": "node --test tests/*.test.mjs"
   }
 }

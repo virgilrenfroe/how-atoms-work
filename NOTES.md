@@ -14,7 +14,7 @@ From the repo root:
 python3 -m http.server 8080
 ```
 
-Visit `http://localhost:8080/periodic-table-atoms.html`
+Visit `http://localhost:8080/demos/01-atoms.html`
 
 Query params:
 
@@ -24,10 +24,10 @@ Query params:
 
 ## Files
 
-- `periodic-table-atoms.html` — table, WebGL ladder, quark stage, atlas room
-- `periodic-table-data.js` — Z 1–118 (symbol, name, category, atomicMass, neutrons, period, group)
+- `demos/01-atoms.html` — table, WebGL ladder, quark stage, atlas room
+- `assets/periodic-table-data.js` — Z 1–118 (symbol, name, category, atomicMass, neutrons, period, group)
 
-Local three r170 via `./vendor/three/` import map.
+Local three r170 via `./assets/vendor/three/` import map.
 
 ## Chemistry
 
@@ -56,7 +56,7 @@ A student can open any of the 118 elements and walk the same lesson:
 3. **Quark** — the chosen proton is uud (+1), the chosen neutron is udd (0). Hydrogen has no neutron.
 4. **Atlas door**, then the **atlas room** — fermions, gauge bosons, the Higgs, and mesons (π⁺ = u d̄). Mesons are not nucleons. Nothing in that room is packed into the nucleus.
 
-Esc or Back walks atlas → quark → nucleus → atom. The page is the whole lesson: `periodic-table-atoms.html` plus `periodic-table-data.js` (Z 1–118), served from the repo root.
+Esc or Back walks atlas → quark → nucleus → atom. The page is the whole lesson: `demos/01-atoms.html` plus `assets/periodic-table-data.js` (Z 1–118), served from the repo root.
 
 ## Ladder
 
@@ -100,7 +100,7 @@ The page is a split. The periodic table is the left panel; the WebGL atom is the
 
 ## Ethanol · C₂H₆O
 
-`ethanol.html` — Intro chem · molecular structure / bonding. Ball-and-stick anti conformer, staggered.
+`demos/05-ethanol.html` — Intro chem · molecular structure / bonding. Ball-and-stick anti conformer, staggered.
 
 | Quantity | Value |
 |----------|--------|
@@ -118,21 +118,21 @@ CPK (Jmol): C `#909090` · H `#FFFFFF` · O `#FF0D0D`. Satin `MeshPhysicalMateri
 
 ## 115 molecules
 
-`molecules/index.html` lists ten groups. `molecules/molecules-data.js` holds the entries. The list column and the model column do not overlap. The lesson sits under the model, on its own band, so the structure stays clear.
+`demos/04-molecules.html` lists ten groups. `demos/04-molecules/molecules-data.js` holds the entries. The list column and the model column do not overlap. The lesson sits under the model, on its own band, so the structure stays clear.
 
 Ball-and-stick covers the small molecules from the earlier waves, plus every later entry that has an exact public 3D structure: PubChem 3D conformers, or ideal coordinates from the PDB Chemical Component Dictionary (paclitaxel as TA1, chlorophyll a as CLA). Aromatic bonds are order 1.5. Fragments are labeled as pieces: coronene for graphene, a capped aramid for Kevlar, decane for polyethylene, perfluorohexane for Teflon, a short siloxane for PDMS, chitobiose for chitin, and hexamethylene bisacetamide for the diamine piece of nylon 6,6. Adenine, guanine, cytosine, ATP, and indigo are not separate catalog entries. Ethanol is the existing page, not a second model.
 
 Entries without an exact structure open a lesson: name, formula, and what it is, where it shows up, and why it matters. Graphyne and carbyne add a predicted bonding diagram. Prithivi, metallic hydrogen, and N₈ stay labeled as predictions or names. Explosives, toxins, nerve agents, and other dual-use or controlled entries are cards only, even when a public 3D file exists. The card keeps the name, the formula, and public facts, with no preparation and no coordinates.
 
-`node molecules/check-geometries.mjs` checks that each ball-and-stick atom list matches its formula and that every atom has a valid valence, including formal charge and the hypervalent cases (sulfate sulfur, phosphate phosphorus).
+`node --test tests/molecules.test.mjs` checks that each ball-and-stick atom list matches its formula and that every atom has a valid valence, including formal charge and the hypervalent cases (sulfate sulfur, phosphate phosphorus).
 
 Water, carbon dioxide, ozone, methane, and ammonia use textbook gas-phase distances and angles. C₆₀ is a truncated icosahedron: 5–6 bonds 1.455 Å, 6–6 bonds 1.391 Å. The nanotube is a hydrogen-capped graphene roll, C–C about 1.42 Å. The other ball-and-stick entries use PubChem 3D conformers or PDB ideal coordinates. Atom counts have to match the formula.
 
 ## How Atoms Bond · `bonds/`
 
-`bonds/index.html` — Intro chem · ionic, covalent, and polar covalent bonds. Three 3D stages, each in its own column beside the lesson text (never under it), then an **In the real world** band and a Check yourself list for the classroom. Linked from the hub header (`index.html` and `periodic-table-atoms.html`) as “How atoms bond”.
+`demos/02-bonds.html` — Intro chem · ionic, covalent, and polar covalent bonds. Three 3D stages, each in its own column beside the lesson text (never under it), then an **In the real world** band and a Check yourself list for the classroom. Linked from the hub header (`index.html` and `demos/01-atoms.html`) as “How atoms bond”.
 
-`node bonds/check-bonds.mjs` checks the formulas, bond orders, valences, model distances against the measured values, the salt cell, and the page copy. `node bonds/build-geometry.mjs` rebuilds `bonds/geometry.js` from `bonds/sdf/`.
+`node --test tests/bonds.test.mjs` checks the formulas, bond orders, valences, model distances against the measured values, the salt cell, and the page copy. `node demos/02-bonds/build-geometry.mjs` rebuilds `demos/02-bonds/geometry.js` from `demos/02-bonds/sdf/`.
 
 ### Scenes
 
@@ -150,7 +150,7 @@ Water, carbon dioxide, ozone, methane, and ammonia use textbook gas-phase distan
 | H₂O | PubChem CID 962 3D conformer | O–H 0.969 Å, 104.0° | O–H 0.958 Å, 104.48° |
 | H₂ | **No PubChem 3D conformer** (PUG REST `cid/783/SDF?record_type=3d` → 404) | H–H 0.7414 Å | 0.7414 Å |
 
-SDF files fetched 2026-10-06 from `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/<CID>/SDF?record_type=3d` and stored in `bonds/sdf/`. PubChem conformers are computed (MMFF94s), so their lengths differ from experiment by up to 0.025 Å; the page text quotes the measured values and the sources line says the shapes come from PubChem. H₂ is a diatomic, so its only geometric parameter is its bond length; it is placed at ±0.3707 Å from the measured r_e. NaCl has no molecular conformer either; the cell is built from the crystal structure below.
+SDF files fetched 2026-10-06 from `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/<CID>/SDF?record_type=3d` and stored in `demos/02-bonds/sdf/`. PubChem conformers are computed (MMFF94s), so their lengths differ from experiment by up to 0.025 Å; the page text quotes the measured values and the sources line says the shapes come from PubChem. H₂ is a diatomic, so its only geometric parameter is its bond length; it is placed at ±0.3707 Å from the measured r_e. NaCl has no molecular conformer either; the cell is built from the crystal structure below.
 
 ### Values and sources
 
@@ -179,9 +179,9 @@ Same void, fonts, and satin as the rest of the site: `MeshPhysicalMaterial` meta
 
 ## How Molecules Shape · `shape/`
 
-`shape/index.html` — Intro chem · VSEPR molecular geometry. One interactive 3D stage with a shape picker, then a quick-reference grid, an **In the real world** band, and Check yourself questions. Linked from the hub header as “How molecules shape”.
+`demos/03-shape.html` — Intro chem · VSEPR molecular geometry. One interactive 3D stage with a shape picker, then a quick-reference grid, an **In the real world** band, and Check yourself questions. Linked from the hub header as “How molecules shape”.
 
-`node shape/check-shape.mjs` checks formulas, connectivity, bond orders, model distances and angles against measured values, VSEPR domain counts, and that the page copy has no developer text. `node shape/build-geometry.mjs` rebuilds `shape/geometry.js` from `shape/sdf/`.
+`node --test tests/shape.test.mjs` checks formulas, connectivity, bond orders, model distances and angles against measured values, VSEPR domain counts, and that the page copy has no developer text. `node demos/03-shape/build-geometry.mjs` rebuilds `demos/03-shape/geometry.js` from `demos/03-shape/sdf/`.
 
 ### Scenes
 
@@ -221,9 +221,9 @@ Same void, fonts, and satin as the rest of the site. CPK: H `#ffffff`, C `#55555
 
 ## How Acids and Bases Work · `acids/`
 
-`acids/index.html` — Intro chem · Brønsted–Lowry acids and bases. Five 3D stages (proton transfer, hydroxide dissolve, neutralization, strong vs weak, pH idea), an **In the real world** band, and Check yourself questions. Linked from the hub lesson list as “Acids and bases” and from the bonds and shape lesson headers.
+`demos/07-acids.html` — Intro chem · Brønsted–Lowry acids and bases. Five 3D stages (proton transfer, hydroxide dissolve, neutralization, strong vs weak, pH idea), an **In the real world** band, and Check yourself questions. Linked from the hub lesson list as “Acids and bases” and from the bonds and shape lesson headers.
 
-`node acids/check-acids.mjs` checks formulas, connectivity, bond orders, model distances/angles against measured values, and that the page copy has no developer text. `node acids/build-geometry.mjs` rebuilds `acids/geometry.js` from `acids/sdf/`.
+`node --test tests/acids.test.mjs` checks formulas, connectivity, bond orders, model distances/angles against measured values, and that the page copy has no developer text. `node demos/07-acids/build-geometry.mjs` rebuilds `demos/07-acids/geometry.js` from `demos/07-acids/sdf/`.
 
 ### Teaching goals
 
@@ -275,9 +275,9 @@ Same void, fonts, and satin as the rest of the site. CPK: H `#ffffff`, C `#55555
 
 ## How Reactions Happen · `reactions/`
 
-`reactions/index.html` — Intro chem · conservation of atoms, balanced equations, and early reaction types (combination, decomposition, combustion). Four 3D stages (conservation, combustion, decomposition, coefficient checker), an **In the real world** band, and Check yourself. Linked from the hub header (`index.html` only) as “How reactions happen”.
+`demos/06-reactions.html` — Intro chem · conservation of atoms, balanced equations, and early reaction types (combination, decomposition, combustion). Four 3D stages (conservation, combustion, decomposition, coefficient checker), an **In the real world** band, and Check yourself. Linked from the hub header (`index.html` only) as “How reactions happen”.
 
-`node reactions/check-reactions.mjs` checks formulas, bond orders, valences, model distances against measured values, that each demo equation conserves atoms, that the balance interactive’s target coefficients work, and that the page copy has no developer text. `node reactions/build-geometry.mjs` rebuilds `reactions/geometry.js` from `reactions/sdf/`.
+`node --test tests/reactions.test.mjs` checks formulas, bond orders, valences, model distances against measured values, that each demo equation conserves atoms, that the balance interactive’s target coefficients work, and that the page copy has no developer text. `node demos/06-reactions/build-geometry.mjs` rebuilds `demos/06-reactions/geometry.js` from `demos/06-reactions/sdf/`.
 
 ### Scenes
 
@@ -297,7 +297,7 @@ Same void, fonts, and satin as the rest of the site. CPK: H `#ffffff`, C `#55555
 | CO₂ | PubChem CID 280 3D conformer | C=O 1.197 Å, 180° | C=O 1.162 Å, 180° |
 | H₂O₂ | PubChem CID 784 3D conformer | O–O 1.449 Å, O–H 0.972 Å, ∠HOO 95.8° | O–O 1.475 Å, O–H 0.950 Å, ∠HOO 94.8° |
 
-SDF files fetched 2026-10-06 from `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/<CID>/SDF?record_type=3d` and stored in `reactions/sdf/`. H₂ uses the same NIST exception as the bonds lesson.
+SDF files fetched 2026-10-06 from `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/<CID>/SDF?record_type=3d` and stored in `demos/06-reactions/sdf/`. H₂ uses the same NIST exception as the bonds lesson.
 
 ### Values and sources
 

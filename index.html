@@ -55,12 +55,13 @@
   "publisher": { "@type": "Organization", "name": "See the Systems", "url": "https://seethesystems.com/labs/" },
   "isPartOf": { "@type": "WebSite", "name": "See the Systems", "url": "https://seethesystems.com/labs/" },
   "hasPart": [
-    { "@type": "LearningResource", "name": "How atoms bond", "url": "https://seethesystems.com/how-atoms-work/bonds/" },
-    { "@type": "LearningResource", "name": "How molecules shape", "url": "https://seethesystems.com/how-atoms-work/shape/" },
-    { "@type": "LearningResource", "name": "How acids and bases work", "url": "https://seethesystems.com/how-atoms-work/acids/" },
-    { "@type": "LearningResource", "name": "How reactions happen", "url": "https://seethesystems.com/how-atoms-work/reactions/" },
-    { "@type": "LearningResource", "name": "115 incredible molecules", "url": "https://seethesystems.com/how-atoms-work/molecules/" },
-    { "@type": "LearningResource", "name": "Ethanol, C2H6O", "url": "https://seethesystems.com/how-atoms-work/ethanol.html" }
+    { "@type": "LearningResource", "position": 1, "name": "Lesson 01 · Atom builder", "url": "https://seethesystems.com/how-atoms-work/demos/01-atoms.html" },
+    { "@type": "LearningResource", "position": 2, "name": "Lesson 02 · How atoms bond", "url": "https://seethesystems.com/how-atoms-work/demos/02-bonds.html" },
+    { "@type": "LearningResource", "position": 3, "name": "Lesson 03 · How molecules shape", "url": "https://seethesystems.com/how-atoms-work/demos/03-shape.html" },
+    { "@type": "LearningResource", "position": 4, "name": "Lesson 04 · 115 incredible molecules", "url": "https://seethesystems.com/how-atoms-work/demos/04-molecules.html" },
+    { "@type": "LearningResource", "position": 5, "name": "Lesson 05 · Ethanol, C2H6O", "url": "https://seethesystems.com/how-atoms-work/demos/05-ethanol.html" },
+    { "@type": "LearningResource", "position": 6, "name": "Lesson 06 · How reactions happen", "url": "https://seethesystems.com/how-atoms-work/demos/06-reactions.html" },
+    { "@type": "LearningResource", "position": 7, "name": "Lesson 07 · How acids and bases work", "url": "https://seethesystems.com/how-atoms-work/demos/07-acids.html" }
   ]
 }
 </script>
@@ -1093,8 +1094,8 @@
     padding-right: max(18px, var(--safe-r, 18px));
   }
 </style>
-<link rel="stylesheet" href="./theme.css" />
-  <link rel="stylesheet" href="./sts-system.css" />
+<link rel="stylesheet" href="./assets/theme.css" />
+  <link rel="stylesheet" href="./assets/sts-system.css" />
 </head>
 <body class="atlas-hub">
 <script>
@@ -1122,12 +1123,13 @@
     </div>
     <div class="mast-row">
       <nav class="lesson-nav">
-        <a class="lesson-door" href="molecules/index.html">115 molecules</a>
-        <a class="lesson-door" href="ethanol.html">Ethanol · C₂H₆O</a>
-        <a class="lesson-door" href="bonds/">How atoms bond</a>
-        <a class="lesson-door" href="shape/">How molecules shape</a>
-        <a class="lesson-door" href="acids/">Acids and bases</a>
-        <a class="lesson-door" href="reactions/">How reactions happen</a>
+        <a class="lesson-door" href="demos/01-atoms.html">Atom builder</a>
+        <a class="lesson-door" href="demos/02-bonds.html">How atoms bond</a>
+        <a class="lesson-door" href="demos/03-shape.html">How molecules shape</a>
+        <a class="lesson-door" href="demos/04-molecules.html">115 molecules</a>
+        <a class="lesson-door" href="demos/05-ethanol.html">Ethanol · C₂H₆O</a>
+        <a class="lesson-door" href="demos/06-reactions.html">How reactions happen</a>
+        <a class="lesson-door" href="demos/07-acids.html">Acids and bases</a>
       </nav>
     </div>
     <p class="atom-def" id="what-is-an-atom">An atom is the smallest piece of an element that still has that element's chemistry: a nucleus that holds the protons naming the element, with electrons around it. Tap any tile below, hydrogen through oganesson, to open that atom and step in toward the nucleus.</p>
@@ -1275,7 +1277,7 @@
       <summary>Chromium's electron string here does not match some textbooks. Why?</summary>
       <p>A few atoms, including chromium and copper, fill differently from the simple Aufbau order. This page keeps one fill so the written string and the shell count match each other.</p>
     </details>
-    <p class="more">Related lessons: <a href="bonds/">How atoms bond</a> · <a href="shape/">How molecules shape</a> · <a href="molecules/index.html">115 molecules</a> · <a href="ethanol.html">Ethanol, C₂H₆O</a></p>
+    <p class="more">Related lessons: <a href="demos/02-bonds.html">How atoms bond</a> · <a href="demos/03-shape.html">How molecules shape</a> · <a href="demos/04-molecules.html">115 molecules</a> · <a href="demos/05-ethanol.html">Ethanol, C₂H₆O</a></p>
     <noscript>
       <p>Scripts draw the periodic table and the atom, and they fill the note under the model after you tap an element. The definition at the top, and the six jobs above, are on the page without a script.</p>
     </noscript>
@@ -1288,11 +1290,11 @@
     <ul class="about-list">
       <li><b>Atom builder.</b> Tap any of the 118 elements, hydrogen through oganesson. The atom is built from its numbers: protons equal the atomic number, neutrons equal the rounded mass minus that number, and electrons sit on their shells. The readout shows the electron configuration, such as 1s² 2s² 2p² for carbon.</li>
       <li><b>Into the nucleus.</b> Step from the atom to the nucleus, then into one proton (up, up, down) or neutron (up, down, down), then through a door to a Standard Model room with quarks, leptons, bosons, the Higgs and mesons.</li>
-      <li><b>Chemical bonding simulation.</b> <a href="bonds/">How atoms bond</a> shows sodium handing its electron to chlorine and the ions stacking into salt, then shared pairs in H₂, CH₄, O₂ and N₂, then the uneven sharing that makes water polar.</li>
-      <li><b>Molecular geometry and VSEPR.</b> <a href="shape/">How molecules shape</a> turns five molecules in 3D, from linear CO₂ to bent water, with lone pairs and measured bond angles.</li>
-      <li><b>Acids and bases.</b> <a href="acids/">How acids and bases work</a> shows a proton moving from an acid to water, neutralization, strong versus weak acids, and what pH counts.</li>
-      <li><b>Chemical reactions.</b> <a href="reactions/">How reactions happen</a> shows atoms rearranging in conservation, combustion, and decomposition, and lets you check that an equation is balanced.</li>
-      <li><b>115 molecules.</b> A <a href="molecules/index.html">gallery</a> of molecules that changed medicine, materials and daily life, each with a short card and, where it makes sense, a 3D model you can turn.</li>
+      <li><b>Chemical bonding simulation.</b> <a href="demos/02-bonds.html">How atoms bond</a> shows sodium handing its electron to chlorine and the ions stacking into salt, then shared pairs in H₂, CH₄, O₂ and N₂, then the uneven sharing that makes water polar.</li>
+      <li><b>Molecular geometry and VSEPR.</b> <a href="demos/03-shape.html">How molecules shape</a> turns five molecules in 3D, from linear CO₂ to bent water, with lone pairs and measured bond angles.</li>
+      <li><b>Acids and bases.</b> <a href="demos/07-acids.html">How acids and bases work</a> shows a proton moving from an acid to water, neutralization, strong versus weak acids, and what pH counts.</li>
+      <li><b>Chemical reactions.</b> <a href="demos/06-reactions.html">How reactions happen</a> shows atoms rearranging in conservation, combustion, and decomposition, and lets you check that an equation is balanced.</li>
+      <li><b>115 molecules.</b> A <a href="demos/04-molecules.html">gallery</a> of molecules that changed medicine, materials and daily life, each with a short card and, where it makes sense, a 3D model you can turn.</li>
     </ul>
     <h3>How it was made</h3>
     <p>Every number on screen comes from a published source: IUPAC atomic weights, PubChem 3D structures, NIST bond lengths and angles, and standard tables for electronegativity and ion sizes. Small build scripts copy that data into the lab rather than typing it by hand. Check scripts then confirm that each formula matches its atoms, every atom has the right number of bonds, and the model bond lengths and angles sit close to the measured values: within 0.03 Å and 1° in the bonding lesson, and within 0.04 Å and 1.5° in the shape and acids lessons. A lesson ships only when those checks pass. The lessons were designed and directed, and AI coding agents built them.</p>
@@ -1302,8 +1304,8 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "./vendor/three/build/three.module.js",
-    "three/addons/": "./vendor/three/examples/jsm/"
+    "three": "./assets/vendor/three/build/three.module.js",
+    "three/addons/": "./assets/vendor/three/examples/jsm/"
   }
 }
 </script>
@@ -1315,8 +1317,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { ELEMENTS, MASS_SOURCE } from './periodic-table-data.js';
-import { REAL_WORLD } from './element-real-world.js';
+import { ELEMENTS, MASS_SOURCE } from './assets/periodic-table-data.js';
+import { REAL_WORLD } from './assets/element-real-world.js';
 
 const VOID = 0x0a0f3d;
 const PROTON_COLOR = 0xff6b3d;
@@ -3211,7 +3213,7 @@ else if (renderer) {
 
 console.info('[periodic-table-atoms] mass source:', MASS_SOURCE, '· ladder: Atom → Nucleus → Quark → Atlas door');
 </script>
-<script src="./tilt.js"></script>
+<script src="./assets/tilt.js"></script>
 
   <footer class="sts-foot"><a href="https://seethesystems.com/labs/">See the Systems</a></footer>
 </body>

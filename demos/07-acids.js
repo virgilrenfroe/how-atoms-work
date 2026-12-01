@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { GEOMETRY } from './geometry.js';
+import { GEOMETRY } from './07-acids/geometry.js';
 
 const VOID = 0x1d0c23;
 const COLORS = {

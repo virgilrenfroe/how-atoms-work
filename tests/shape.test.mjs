@@ -1,6 +1,6 @@
 // Checks the chemistry behind shape/index.html.
 //
-//   node shape/check-shape.mjs
+//   node tests/check-shape.mjs
 //
 // 1. geometry.js still matches the PubChem SDF files.
 // 2. Atom counts, connectivity, and bond orders match each formula.
@@ -8,17 +8,18 @@
 //    quoted on the page (NIST CCCBDB). Tolerance 0.04 Å and 1.5°.
 // 4. VSEPR electron-domain counts match the taught shapes.
 // 5. The page copy carries no developer or status text.
+import { test } from "node:test";
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GEOMETRY } from "./geometry.js";
+import { GEOMETRY } from "../demos/03-shape/geometry.js";
 
-const here = dirname(fileURLToPath(import.meta.url));
-let fail = 0;
-const ok = (cond, msg) => { console.log(`${cond ? "ok  " : "FAIL"} ${msg}`); if (!cond) fail++; };
+const here = join(dirname(fileURLToPath(import.meta.url)), "../demos/03-shape");
+const ok = (cond, msg) => test(msg, () => assert.ok(cond, msg));
 
-execFileSync(process.execPath, [join(here, "build-geometry.mjs"), "--check"], { stdio: "inherit" });
+test("geometry.js is rebuilt exactly from the SDF files", () => { execFileSync(process.execPath, [join(here, "build-geometry.mjs"), "--check"], { stdio: "pipe" }); });
 
 const EXPECT = {
   CO2: { formula: { C: 1, O: 2 }, bonds: [["C", "O", 2], ["C", "O", 2]], shape: "linear", domains: 2, lone: 0 },
@@ -71,7 +72,7 @@ for (const [id, exp] of Object.entries(EXPECT)) {
   ok(Math.abs(mean - MEASURED[id].angle) <= 1.5, `${id}: mean angle model ${mean.toFixed(2)}° vs measured ${MEASURED[id].angle}°`);
 }
 
-const html = readFileSync(join(here, "index.html"), "utf8").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
+const html = readFileSync(join(here, "..", "03-shape.html"), "utf8").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
 const banned = [/webgl/i, /\?safe/i, /\?still/i, /reduced[- ]motion/i, /coming (later|soon)/i, /\bTODO\b/, /\bGPU\b/i, /\bDPR\b/, /swiftshader/i, /device cap/i];
 for (const re of banned) ok(!re.test(html), `page copy has no ${re}`);
 
@@ -83,5 +84,3 @@ ok(/In the real world/i.test(html), "page has In the real world");
 ok(/Check yourself/i.test(html), "page has Check yourself");
 ok(/water treatment|HVAC|firefighter|farmer|pharmacist|medicinal/i.test(html), "real-world section names jobs");
 
-if (fail) { console.error(`${fail} check(s) failed`); process.exit(1); }
-console.log("all shape checks passed");
