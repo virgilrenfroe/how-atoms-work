@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pool pH controller, applied — How Atoms Work</title>
-  <meta name="description" content="Acids and bases, applied: a pool's pH controller is a titration that never stops. Watch hydronium ions vanish as base goes in, and see why pH jumps at the equivalence point.">
+  <meta name="description" content="Acids and bases, applied: a pool's pH controller is a titration that never stops. Watch the probe cell as acid goes in: hydronium ions appear, hydroxide ions vanish, and the titration inset shows why pH jumps at the equivalence point.">
   <meta property="og:title" content="Pool pH controller, applied — How Atoms Work">
-  <meta property="og:description" content="pH counts hydronium ions on a log scale. A titration makes the count crash, and a pool controller keeps it at 7.5.">
+  <meta property="og:description" content="pH counts hydronium ions on a log scale. A pool controller doses acid to hold it at 7.5.">
   <meta property="og:image" content="https://seethesystems.com/how-atoms-work/og/applied-07.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Share card: a beaker of red hydronium and blue hydroxide ions under a burette, with a titration curve.">
+  <meta property="og:image:alt" content="Share card: a pool pH controller with a clear probe cell of red hydronium and blue hydroxide ions, and an acid feed.">
   <meta property="og:url" content="https://seethesystems.com/how-atoms-work/applied/07-acids.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="How Atoms Work">
@@ -33,9 +33,9 @@
 </head>
 <body class="showcase aqua">
   <div class="stage" id="stage">
-    <canvas id="scene" aria-label="A beaker of acid under a burette. Red dots are hydronium ions and blue dots are hydroxide ions; as base drips in, the red dots vanish, then blue ones appear."></canvas>
+    <canvas id="scene" aria-label="A backyard pool's equipment pad: water from the pool flows through a clear probe cell holding a pH probe, a wall controller reads the pH, and a pump feeds acid from a carboy into the return line. Inside the probe cell, a few red dots are hydronium ions and many blue dots are hydroxide ions; as acid goes in, red dots appear and blue ones vanish."></canvas>
   </div>
-  <img class="poster" loading="lazy" src="07-acids-still.jpg" alt="A titration beaker full of hydronium ions under a burette, with a titration curve.">
+  <img class="poster" loading="lazy" src="07-acids-still.jpg" alt="A pool's pH controller: a clear probe cell with red hydronium and blue hydroxide ions, the controller display, and an acid carboy feeding the return line.">
 
   <header class="hud-top">
     <nav class="crumbs" aria-label="Back to the lesson">
@@ -44,53 +44,53 @@
     </nav>
     <h1>pH is a count of <em>H₃O⁺</em>, on a log scale.</h1>
     <p class="idea"><b>This is lesson 07’s idea · Acids and bases</b>
-      An acid hands H⁺ to water, making H₃O⁺. A base takes it back. pH = −log[H₃O⁺].<span class="more">
-      Each dot here stands for the same amount of ions, so you can watch the count fall a thousandfold.</span>
+      An acid hands H⁺ to water, making H₃O⁺; pH = −log[H₃O⁺], so pH 7.5 has 2.5 times the H₃O⁺ of pH 7.9. Every H₃O⁺ added also removes an OH⁻, which is why the blue dots fall as the red rise.<span class="more">
+      Each dot in the probe cell stands for the same 2.5 × 10⁻⁹ mol/L.</span>
       A <span class="red">pool and water-treatment technician</span> runs this math all day.</p>
   </header>
 
   <aside class="card" id="card" aria-label="Readout">
     <button class="card-toggle" id="card-toggle" type="button" aria-expanded="false">
-      <span>Base <span id="t-vb">0.0</span> mL</span>
-      <span class="calls">pH <span id="t-ph">1.00</span></span>
+      <span>Pool pH <span id="t-pp">7.90</span></span>
+      <span id="t-feed">acid feed on</span>
       <span aria-hidden="true">▴</span>
     </button>
     <div class="card-body">
-      <div class="card-head"><span>Titration · pool controller</span><span class="fps" id="fps">— fps</span></div>
-      <p class="eq">25.0 mL of 0.100 M HCl + 0.100 M NaOH</p>
-      <label class="ctrl"><span>NaOH added <b id="vb-val">0.0 mL</b></span>
-        <input id="vb" type="range" min="0" max="50" step="0.1" value="0"></label>
-      <div class="row-btns"><button type="button" id="play" class="go">Run the titration</button></div>
-      <table class="vecs" aria-label="Titration numbers">
+      <div class="card-head"><span>Pool controller · 50,000 L</span></div>
+      <label class="ctrl"><span>Pool pH now <b id="pp-val">7.90</b></span>
+        <input id="pp" type="range" min="7.5" max="8.4" step="0.01" value="7.9"></label>
+      <table class="vecs" aria-label="Pool numbers">
         <tbody>
-          <tr><td>pH</td><td id="r-ph" class="red">—</td></tr>
-          <tr><td>[H₃O⁺] · [OH⁻] mol/L</td><td id="r-ions">—</td></tr>
-          <tr><td>Dots: H₃O⁺ · OH⁻</td><td id="r-dots">—</td></tr>
-          <tr><td>Equivalence point</td><td>25.0 mL, pH 7.00</td></tr>
-        </tbody>
-      </table>
-      <p class="label-sm">Pool controller · 50,000 L, alkalinity 100 ppm</p>
-      <label class="ctrl"><span>Pool pH now <b id="pp-val">7.9</b></span>
-        <input id="pp" type="range" min="7.5" max="8.4" step="0.1" value="7.9"></label>
-      <table class="vecs" aria-label="Pool dose">
-        <tbody>
+          <tr><td>[H₃O⁺] · [OH⁻] mol/L</td><td id="r-pions">—</td></tr>
+          <tr><td>Probe cell dots: H₃O⁺ · OH⁻</td><td id="r-dots">—</td></tr>
           <tr><td>Target</td><td>pH 7.5 (code range 7.2–7.8)</td></tr>
-          <tr><td>Acid to add, 31.45% muriatic</td><td id="r-dose" class="red">—</td></tr>
+          <tr><td>Acid to add, alkalinity 100 ppm</td><td id="r-dose">—</td></tr>
           <tr><td>Same drop with no buffer</td><td id="r-nobuf">—</td></tr>
         </tbody>
       </table>
-      <p class="fine">Every number comes from Kw = 1.0 × 10⁻¹⁴ and charge balance; the pool adds carbonate (pKa 6.35 and 10.33) as a buffer, which is why it needs far more acid than pure water would.</p>
+      <p class="fine">Acid is 31.45 % muriatic. With no buffer the acid must add the H₃O⁺ and also neutralize the OH⁻ that goes away; the pool’s carbonate (pKa 6.35 and 10.33) soaks up far more. The controller cycle is sped up; a real pool takes hours.</p>
+      <p class="label-sm">Inset · titration, 25.0 mL of 0.100 M HCl + 0.100 M NaOH</p>
+      <label class="ctrl"><span>NaOH added <b id="vb-val">0.0 mL</b></span>
+        <input id="vb" type="range" min="0" max="50" step="0.1" value="0"></label>
+      <div class="row-btns"><button type="button" id="play" class="go ink">Run the titration</button></div>
+      <table class="vecs" aria-label="Titration numbers">
+        <tbody>
+          <tr><td>pH</td><td id="r-ph">—</td></tr>
+          <tr><td>[H₃O⁺] · [OH⁻] mol/L</td><td id="r-ions">—</td></tr>
+          <tr><td>Equivalence point</td><td>25.0 mL, pH 7.00</td></tr>
+        </tbody>
+      </table>
       <a class="lesson-link" href="../demos/07-acids.html">Back to Acids &amp; bases →</a>
     </div>
   </aside>
   <section class="panel-plot" aria-label="Titration curve">
-    <h2><span>Titration curve · pH vs mL base</span><span class="red" id="plot-ph">pH 1.00</span></h2>
+    <h2><span>Titration curve · pH vs mL base</span><span id="plot-ph">pH 1.00</span></h2>
     <canvas id="plot" width="1040" height="300" aria-label="Titration curve: pH against millilitres of base, with the jump at 25 mL."></canvas>
   </section>
 
-  <p class="hint">Run the titration · drag the base slider · drag to look around</p>
+  <p class="hint">Drag the pool pH · run the titration · drag to look around</p>
   <footer class="foot"><a href="https://seethesystems.com/how-atoms-work/">How Atoms Work</a></footer>
-  <p class="status" id="status">Loading the beaker…</p>
+  <p class="status" id="status">Loading the pool…</p>
   <script type="module" src="07-acids.js"></script>
 </body>
 </html>
