@@ -49,12 +49,12 @@
   </header>
 
   <section class="panel-plot" aria-label="Mass spectrum">
-    <h2><span>Mass spectrum · counts vs m/z</span><span id="p-total">0 ions</span></h2>
+    <h2><span>Mass spectrum · counts vs <span class="unit">m/z</span></span><span id="p-total">0 ions</span></h2>
     <canvas id="plot" width="1040" height="300" aria-label="Ion counts against mass-to-charge ratio"></canvas>
   </section>
 
   <section class="zoom" id="zoom" aria-label="Detector, zoomed in">
-    <h2><span>Detector · zoomed in</span><span>white bar 1 cm</span></h2>
+    <h2><span>Detector · zoomed in</span><span>white bar 1 <span class="unit">cm</span></span></h2>
     <div class="zoom-win" id="zoom-win"></div>
     <p class="zoom-cap" id="zoom-cap"></p>
   </section>
@@ -74,7 +74,7 @@
         <button type="button" id="fire" class="go ink">Fire the ion beam</button>
       </div>
       <table class="vecs" aria-label="Isotopes">
-        <thead><tr><th>Isotope</th><th>p · n</th><th>Mass (u)</th><th>Natural</th><th>Counted</th></tr></thead>
+        <thead><tr><th>Isotope</th><th><span class="unit">p</span> · <span class="unit">n</span></th><th>Mass (<span class="unit">u</span>)</th><th>Natural</th><th>Counted</th></tr></thead>
         <tbody id="iso-rows"></tbody>
       </table>
       <table class="vecs" aria-label="Average mass">
