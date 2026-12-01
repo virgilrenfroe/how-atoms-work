@@ -33,9 +33,9 @@
 </head>
 <body class="showcase plant">
   <div class="stage" id="stage">
-    <canvas id="scene" aria-label="Sodium and chloride ions drift in brine and lock onto a growing cube of salt, alternating in every direction."></canvas>
+    <canvas id="scene" aria-label="A glass crystallizing dish of brine on a hot plate. At the evaporating surface, sodium and chloride ions lock onto a growing cube of salt, alternating in every direction, until it fills a red outline of the finished crystal."></canvas>
   </div>
-  <img class="poster" loading="lazy" src="02-bonds-still.jpg" alt="A salt cube of alternating sodium and chloride ions growing in brine.">
+  <img class="poster" loading="lazy" src="02-bonds-still.jpg" alt="A salt cube of alternating sodium and chloride ions growing at the surface of brine in a glass crystallizing dish, inside a red outline of the finished crystal.">
 
   <header class="hud-top">
     <nav class="crumbs" aria-label="Back to the lesson">
@@ -52,27 +52,27 @@
   <aside class="card" id="card" aria-label="Readout">
     <button class="card-toggle" id="card-toggle" type="button" aria-expanded="false">
       <span>Na⁺ <span id="t-na">0</span></span>
-      <span class="calls">1 : 1</span>
+      <span>1 : 1</span>
       <span>Cl⁻ <span id="t-cl">0</span></span>
       <span aria-hidden="true">▴</span>
     </button>
     <div class="card-body">
       <div class="card-head"><span>Crystallizer readout</span></div>
-      <div class="row-btns"><button type="button" id="grow" class="go">Evaporate the brine</button></div>
+      <div class="row-btns"><button type="button" id="grow" class="go ink">Evaporate the brine</button></div>
       <table class="vecs" aria-label="Crystal numbers">
         <tbody>
           <tr><td>Na⁺ placed · Cl⁻ placed</td><td id="r-count">—</td></tr>
-          <tr><td>Charge on the cube</td><td id="r-charge" class="red">—</td></tr>
+          <tr><td>Charge on the cube</td><td id="r-charge">—</td></tr>
           <tr><td>Neighbors of an inside ion</td><td>6 of the opposite kind</td></tr>
           <tr><td>Na⁺ to Cl⁻ distance, a / 2</td><td id="r-d">—</td></tr>
           <tr><td>Radii Na⁺ + Cl⁻</td><td id="r-rr">—</td></tr>
           <tr><td>Density 4M / (N<sub>A</sub>a³)</td><td id="r-rho">—</td></tr>
           <tr><td>Ions in a 1 mm table-salt grain</td><td id="r-grain">—</td></tr>
-          <tr><td>Energy released, Born–Haber</td><td id="r-bh" class="red">—</td></tr>
+          <tr><td>Energy released, Born–Haber</td><td id="r-bh">—</td></tr>
         </tbody>
       </table>
       <p class="fine">Born–Haber, kJ/mol: vaporize Na +107.3, remove its electron +495.8, split ½ Cl₂ +121.7, Cl takes the electron −348.6, ions pack into the crystal −787.4. Total −411.2: the packing pays for everything, as the lesson says.</p>
-      <p class="fine">Cell edge a = 5.640 Å; radii Na⁺ 1.02 Å and Cl⁻ 1.81 Å (Shannon). Ions are drawn to scale with each other.</p>
+      <p class="fine">Cell edge a = 5.640 Å; radii Na⁺ 1.02 Å and Cl⁻ 1.81 Å (Shannon). Ions are drawn to scale with each other; the crystal is magnified about ten million times against the dish. Salt hopper cubes really do grow at the evaporating surface.</p>
       <a class="lesson-link" href="../demos/02-bonds.html">Back to How atoms bond →</a>
     </div>
   </aside>
