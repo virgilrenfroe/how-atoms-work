@@ -30,6 +30,10 @@
   } }
   </script>
   <script src="../assets/webgl-restore.js"></script>
+  <style>
+    /* desktop: a narrower titration inset so the acid pump on the pad stays fully in view */
+    @media (min-width: 761px) { .panel-plot { width: min(400px, calc(100vw - 560px)); } }
+  </style>
 </head>
 <body class="showcase aqua">
   <div class="stage" id="stage">
