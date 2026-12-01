@@ -214,7 +214,6 @@ if (reduceMotion || (CAPTURE && tAt !== null)) {
       beads.rotation.y = 0;
       controls.update(); renderer.render(scene, camera);
     },
-    onSecond: (fps) => { $('fps').textContent = `${Math.round(fps)} fps`; },
   });
 }
 window.__ready = true;

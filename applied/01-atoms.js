@@ -224,6 +224,6 @@ if (reduceMotion || (CAPTURE && params.has('full'))) {
 } else {
   if (params.has('fire')) { state.firing = true; }
   else if (!params.has('ready')) { idle = true; state.firing = true; }
-  runLoop({ isLost, size, frame: (t, dt) => { step(dt); controls.update(); renderer.render(scene, camera); }, onSecond: (fps) => { $('fps').textContent = `${Math.round(fps)} fps`; } });
+  runLoop({ isLost, size, frame: (t, dt) => { step(dt); controls.update(); renderer.render(scene, camera); } });
 }
 window.__ready = true;
