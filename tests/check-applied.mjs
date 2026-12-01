@@ -122,6 +122,9 @@ near(PO.hFromPH(7.2) / PO.hFromPH(7.8), 3.981, 0.001, '[H+] at pH 7.2 is 3.98× 
 near(PO.pH(1e-7), 7, 1e-12, 'pH = −log[H+]');
 near(PO.solvePH(PO.ppmToEq(100), PO.totalCarbonate(7.5, PO.ppmToEq(100))), 7.5, 1e-6, 'carbonate solver round-trips pH 7.5');
 near(PO.acidToReach(7.8, 7.4, 100) * 1e4, 1.022, 0.005, 'acid to bring 100 ppm pool from 7.8 to 7.4, ×10⁻⁴ mol/L');
+near(PO.titrationPH(0.1, 0.025, 0.1, 0.024), 2.690, 0.001, 'pH 2.69 one millilitre before equivalence');
+near(PO.titrationPH(0.1, 0.025, 0.1, 0.026), 11.310, 0.001, 'pH 11.31 one millilitre after equivalence');
+near(PO.acidToReach(7.9, 7.5, 100) * 50000 / PO.MURIATIC_M, 0.421, 0.002, 'pool page: 50,000 L from pH 7.9 to 7.5 needs 0.42 L muriatic');
 near(PO.MURIATIC_M, 10.0, 0.01, '31.45 % muriatic acid ≈ 10.0 mol/L');
 
 // ---- learner copy: no developer or status text, cards link both ways ----
@@ -129,6 +132,12 @@ const banned = [/webgl/i, /\?safe/i, /\?still/i, /reduced[- ]motion/i, /coming (
 const PAGES = [
   ['01-microwave.html', '../demos/shape/', 'demos/shape/index.html', '../../applied/01-microwave.html'],
   ['02-airbag.html', '../demos/reactions/', 'demos/reactions/index.html', '../../applied/02-airbag.html'],
+  ['03-mass-spec.html', '../', 'index.html', 'applied/03-mass-spec.html'],
+  ['03-mass-spec.html', '../', 'demos/periodic-table-atoms.html', '../applied/03-mass-spec.html'],
+  ['04-molecular-sieve.html', '../demos/molecules/', 'demos/molecules/index.html', '../../applied/04-molecular-sieve.html'],
+  ['05-breathalyzer.html', '../demos/ethanol.html', 'demos/ethanol.html', '../applied/05-breathalyzer.html'],
+  ['06-salt-crystal.html', '../demos/bonds/', 'demos/bonds/index.html', '../../applied/06-salt-crystal.html'],
+  ['07-pool-ph.html', '../demos/acids/', 'demos/acids/index.html', '../../applied/07-pool-ph.html'],
 ];
 for (const [file, back, lesson, link] of PAGES) {
   const raw = readFileSync(join(here, '../applied', file), 'utf8');
