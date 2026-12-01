@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mass spectrometer, applied — How Atoms Work</title>
+  <meta name="description" content="The periodic table, applied: in a mass spectrometer the proton count fixes the element and the neutron count shifts the mass. Chlorine splits into Cl-35 and Cl-37 at about 3 to 1.">
+  <meta property="og:title" content="Mass spectrometer, applied — How Atoms Work">
+  <meta property="og:description" content="Protons name the element. Neutrons move the peak. Chlorine lands in two piles, 75.8 % and 24.2 %.">
+  <meta property="og:image" content="https://seethesystems.com/how-atoms-work/og/applied-01.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Share card: a magnetic-sector mass spectrometer splitting chlorine ions into two piles at about 3 to 1.">
+  <meta property="og:url" content="https://seethesystems.com/how-atoms-work/applied/01-atoms.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="How Atoms Work">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://seethesystems.com/how-atoms-work/og/applied-01.png">
+  <meta name="theme-color" content="#f4f6f8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/applied-showcase.css">
+  <link rel="stylesheet" href="../assets/applied-atoms.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "../assets/vendor/three/build/three.module.js",
+      "three/addons/": "../assets/vendor/three/examples/jsm/"
+  } }
+  </script>
+  <script src="../assets/webgl-restore.js"></script>
+</head>
+<body class="showcase rf">
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-label="A magnetic-sector mass spectrometer. Ions curve through the magnet and land on the detector in piles, one pile per isotope."></canvas>
+  </div>
+  <img class="poster" loading="lazy" src="01-atoms-still.jpg" alt="The mass spectrometer: chlorine ions land in two piles, the Cl-35 pile about three times the Cl-37 pile.">
+
+  <header class="hud-top">
+    <nav class="crumbs" aria-label="Back to the lesson">
+      <a href="../demos/01-atoms.html">← Atom builder</a>
+      <span>How Atoms Work · Applied</span>
+    </nav>
+    <h1>Protons name it. <em>Neutrons</em> move the peak.</h1>
+    <p class="idea"><b>This is lesson 01’s idea · Atom builder</b>
+      Every chlorine atom has 17 protons. Some have 18 neutrons, some have 20.<span class="more">
+      The magnet bends lighter ions more, so the two kinds land in different places.</span>
+      An <span class="red">analytical chemist</span> reads the piles: about 3 to 1 for chlorine.</p>
+  </header>
+
+  <section class="panel-plot" aria-label="Mass spectrum">
+    <h2><span>Mass spectrum · counts vs m/z</span><span class="red" id="p-total">0 ions</span></h2>
+    <canvas id="plot" width="1040" height="300" aria-label="Ion counts against mass-to-charge ratio"></canvas>
+  </section>
+
+  <aside class="card" id="card" aria-label="Readout">
+    <button class="card-toggle" id="card-toggle" type="button" aria-expanded="false">
+      <span id="t-el">Cl · Z 17</span>
+      <span class="calls" id="t-ratio">—</span>
+      <span><span id="t-n">0</span> ions</span>
+      <span aria-hidden="true">▴</span>
+    </button>
+    <div class="card-body">
+      <div class="card-head"><span>Isotope readout</span><span class="fps" id="fps">— fps</span></div>
+      <p class="label-sm">Element (the proton count)</p>
+      <div class="seg" id="elements" role="group" aria-label="Element"></div>
+      <div class="row-btns">
+        <button type="button" id="fire" class="go">Fire the ion beam</button>
+      </div>
+      <table class="vecs" aria-label="Isotopes">
+        <thead><tr><th>Isotope</th><th>p · n</th><th>Mass (u)</th><th>Natural</th><th>Counted</th></tr></thead>
+        <tbody id="iso-rows"></tbody>
+      </table>
+      <table class="vecs" aria-label="Average mass">
+        <tbody>
+          <tr><td>Weighted mean of the isotopes</td><td id="r-avg">—</td></tr>
+          <tr><td>Periodic table atomic weight</td><td id="r-std">—</td></tr>
+          <tr><td>Magnet radius, lightest ion</td><td id="r-r0">30.0 cm</td></tr>
+          <tr><td>Accelerating voltage · field</td><td id="r-vb">—</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Radius r = √(2mV / q) / B. Every ion has the same charge (+1) and the same push from the voltage, so only its mass sets how far it bends. Each ion lands at 2r from the slit.</p>
+      <p class="fine">Isotope masses and natural abundances: NIST. Counts follow the natural abundances, so the piles settle to the same ratio.</p>
+      <a class="lesson-link" href="../demos/01-atoms.html">Back to the atom builder →</a>
+    </div>
+  </aside>
+
+  <p class="hint">Fire the beam · pick another element · drag to look around</p>
+  <footer class="foot"><a href="https://seethesystems.com/how-atoms-work/">How Atoms Work</a></footer>
+  <p class="status" id="status">Loading the spectrometer…</p>
+  <script type="module" src="01-atoms.js"></script>
+</body>
+</html>

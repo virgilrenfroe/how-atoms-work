@@ -167,7 +167,10 @@ near(PO.MURIATIC_M, 10.0, 0.01, '31.45 % muriatic acid ≈ 10.0 mol/L');
 const banned = [/\bfps\b/i, /webgl/i, /\?safe/i, /\?still/i, /reduced[- ]motion/i, /coming (later|soon)/i, /\bTODO\b/, /\bGPU\b/i, /\bDPR\b/, /swiftshader/i, /device cap/i, /virgil/i, /placeholder/i, /lorem/i];
 // Each piece shares its lesson's number and slug: applied/NN-slug.html <-> demos/NN-slug.html.
 const PIECES = [
+  '01-atoms',
   '03-shape',
+  '04-molecules',
+  '05-ethanol',
   '06-reactions',
 ];
 for (const stem of PIECES) {
