@@ -10,17 +10,18 @@
 // 4. The rock-salt cell: 14 Na⁺ + 13 Cl⁻ on a 3×3×3 grid, spacing a/2 = 2.820 Å,
 //    every nearest neighbor of opposite charge.
 // 5. The page copy carries no developer or status text.
+import { test } from "node:test";
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GEOMETRY } from "../demos/bonds/geometry.js";
+import { GEOMETRY } from "../demos/02-bonds/geometry.js";
 
-const here = join(dirname(fileURLToPath(import.meta.url)), "../demos/bonds");
-let fail = 0;
-const ok = (cond, msg) => { console.log(`${cond ? "ok  " : "FAIL"} ${msg}`); if (!cond) fail++; };
+const here = join(dirname(fileURLToPath(import.meta.url)), "../demos/02-bonds");
+const ok = (cond, msg) => test(msg, () => assert.ok(cond, msg));
 
-execFileSync(process.execPath, [join(here, "build-geometry.mjs"), "--check"], { stdio: "inherit" });
+test("geometry.js is rebuilt exactly from the SDF files", () => { execFileSync(process.execPath, [join(here, "build-geometry.mjs"), "--check"], { stdio: "pipe" }); });
 
 const VALENCE = { H: 1, C: 4, N: 3, O: 2 };
 const EXPECT = {
@@ -83,9 +84,7 @@ const six = sites.filter((s) => Math.abs(Math.hypot(...s.p.map((x, k) => x - cen
 ok(six.length === 6 && six.every((s) => s.na !== center.na), "NaCl cell: the center ion has six opposite-charge neighbors");
 
 // page copy: student-facing only
-const html = readFileSync(join(here, "index.html"), "utf8").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
+const html = readFileSync(join(here, "..", "02-bonds.html"), "utf8").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
 const banned = [/webgl/i, /\?safe/i, /\?still/i, /reduced[- ]motion/i, /coming (later|soon)/i, /\bTODO\b/, /context/i, /\bGPU\b/i, /\bDPR\b/];
 for (const re of banned) ok(!re.test(html), `page copy has no ${re}`);
 
-if (fail) { console.error(`${fail} check(s) failed`); process.exit(1); }
-console.log("all bond checks passed");

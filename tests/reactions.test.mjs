@@ -8,17 +8,18 @@
 // 4. Each demo equation conserves atoms (left tally == right tally).
 // 5. The balance interactive's target coefficients balance; wrong ones do not.
 // 6. The page copy carries no developer or status text.
+import { test } from "node:test";
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GEOMETRY } from "../demos/reactions/geometry.js";
+import { GEOMETRY } from "../demos/06-reactions/geometry.js";
 
-const here = join(dirname(fileURLToPath(import.meta.url)), "../demos/reactions");
-let fail = 0;
-const ok = (cond, msg) => { console.log(`${cond ? "ok  " : "FAIL"} ${msg}`); if (!cond) fail++; };
+const here = join(dirname(fileURLToPath(import.meta.url)), "../demos/06-reactions");
+const ok = (cond, msg) => test(msg, () => assert.ok(cond, msg));
 
-execFileSync(process.execPath, [join(here, "build-geometry.mjs"), "--check"], { stdio: "inherit" });
+test("geometry.js is rebuilt exactly from the SDF files", () => { execFileSync(process.execPath, [join(here, "build-geometry.mjs"), "--check"], { stdio: "pipe" }); });
 
 const VALENCE = { H: 1, C: 4, O: 2 };
 const EXPECT = {
@@ -124,7 +125,7 @@ ok(sameTally(tally({ H2: 2, O2: 1 }), tally({ H2O: 2 })), "balance target 2,1,2 
 ok(!sameTally(tally({ H2: 1, O2: 1 }), tally({ H2O: 1 })), "unbalanced 1,1,1 does not conserve");
 ok(!sameTally(tally({ H2: 2, O2: 1 }), tally({ H2O: 1 })), "unbalanced 2,1,1 does not conserve");
 
-const html = readFileSync(join(here, "index.html"), "utf8").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
+const html = readFileSync(join(here, "..", "06-reactions.html"), "utf8").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
 const banned = [/webgl/i, /\?safe/i, /\?still/i, /reduced[- ]motion/i, /coming (later|soon)/i, /\bTODO\b/, /\bGPU\b/i, /\bDPR\b/, /swiftshader/i, /device cap/i, /virgil/i];
 for (const re of banned) ok(!re.test(html), `page copy has no ${re}`);
 
@@ -140,5 +141,4 @@ for (const job of ["HVAC", "Auto technicians", "Firefighters", "Wastewater", "Ja
   ok(html.includes(job), `real-world names ${job}`);
 }
 
-if (fail) { console.error(`\n${fail} check(s) failed`); process.exit(1); }
 console.log("\nall reactions checks passed");

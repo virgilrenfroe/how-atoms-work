@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { GEOMETRY } from './geometry.js';
+import { GEOMETRY } from './06-reactions/geometry.js';
 
 // ---------- constants (chemistry values are cited in NOTES.md) ----------
 const VOID = 0x070b2e;

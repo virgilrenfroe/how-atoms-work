@@ -7,12 +7,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <title>115 incredible molecules · How Atoms Work</title>
-<link rel="canonical" href="https://seethesystems.com/how-atoms-work/demos/molecules/" />
+<link rel="canonical" href="https://seethesystems.com/how-atoms-work/demos/04-molecules.html" />
 <meta name="description" content="A molecule is two or more atoms held together by chemical bonds. A gallery of 115 molecules for intro chemistry: what each one is, and the jobs where people meet it." />
 <meta property="og:title" content="115 incredible molecules · How Atoms Work" />
 <meta property="og:description" content="A molecule is two or more atoms held together by chemical bonds. What each one is, and the jobs where people meet it." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://seethesystems.com/how-atoms-work/demos/molecules/" />
+<meta property="og:url" content="https://seethesystems.com/how-atoms-work/demos/04-molecules.html" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="115 incredible molecules · How Atoms Work" />
 <meta name="twitter:description" content="A molecule is two or more atoms held together by chemical bonds. What each one is, and the jobs where people meet it." />
@@ -442,23 +442,23 @@
     .mol, .door { transition: none; }
   }
 </style>
-<link rel="stylesheet" href="../../assets/theme.css" />
-  <link rel="stylesheet" href="../../assets/sts-system.css" />
+<link rel="stylesheet" href="../assets/theme.css" />
+  <link rel="stylesheet" href="../assets/sts-system.css" />
 </head>
 <body>
 
   <nav class="sts-nav">
     <!-- hall-link: later change href to https://seethesystems.com/labs/ -->
-    <a class="sts-hub" href="../../">Back to How Atoms Work</a>
+    <a class="sts-hub" href="../">Back to How Atoms Work</a>
     <span class="sts-nav-name">How Atoms Work</span>
   </nav>
 <div class="app">
   <header class="top">
 <nav class="nav">
-      <a href="../../index.html">← Atom room</a>
-      <a href="../bonds/">How atoms bond</a>
-      <a href="../shape/">How molecules shape</a>
-      <a href="../ethanol.html">Ethanol · C₂H₆O</a>
+      <a href="../index.html">← Atom room</a>
+      <a href="02-bonds.html">How atoms bond</a>
+      <a href="03-shape.html">How molecules shape</a>
+      <a href="05-ethanol.html">Ethanol · C₂H₆O</a>
     </nav>
   </header>
   <div class="workspace">
@@ -482,7 +482,7 @@
           </li>
           <li>
             <span class="who">Oxygen · O₂ · respiratory therapists</span>
-            <span class="what">Oxygen gas is two oxygen atoms. Respiratory therapists give patients extra oxygen from tanks and concentrators. That molecule is on <a href="../bonds/">How atoms bond</a>. In this gallery, ozone is three oxygen atoms: an atmospheric chemist tracks it high up, where it blocks ultraviolet light, and near the ground, where it irritates lungs.</span>
+            <span class="what">Oxygen gas is two oxygen atoms. Respiratory therapists give patients extra oxygen from tanks and concentrators. That molecule is on <a href="02-bonds.html">How atoms bond</a>. In this gallery, ozone is three oxygen atoms: an atmospheric chemist tracks it high up, where it blocks ultraviolet light, and near the ground, where it irritates lungs.</span>
           </li>
           <li>
             <span class="who">Methane · CH₄ · gas engineers and farmers</span>
@@ -490,7 +490,7 @@
           </li>
           <li>
             <span class="who">Ethanol · C₂H₆O · brewers, pharmacists, and chemical engineers</span>
-            <span class="what">Ethanol is the alcohol in beer, wine, and spirits, made when yeast ferments sugars. Pharmacists meet it in some antiseptics and as a solvent in liquid medicines. Chemical engineers blend it into gasoline. The model is on its <a href="../ethanol.html">own page</a>.</span>
+            <span class="what">Ethanol is the alcohol in beer, wine, and spirits, made when yeast ferments sugars. Pharmacists meet it in some antiseptics and as a solvent in liquid medicines. Chemical engineers blend it into gasoline. The model is on its <a href="05-ethanol.html">own page</a>.</span>
           </li>
         </ul>
         <h2>The ten groups</h2>
@@ -523,7 +523,7 @@
           <summary>Where is ethanol?</summary>
           <p>Ethanol, C₂H₆O, is its own page, linked from the history group and from the header. It is not drawn a second time in this list.</p>
         </details>
-        <p class="more">Related lessons: <a href="../../index.html">Periodic table</a> · <a href="../bonds/">How atoms bond</a> · <a href="../shape/">How molecules shape</a> · <a href="../ethanol.html">Ethanol</a></p>
+        <p class="more">Related lessons: <a href="../index.html">Periodic table</a> · <a href="02-bonds.html">How atoms bond</a> · <a href="03-shape.html">How molecules shape</a> · <a href="05-ethanol.html">Ethanol</a></p>
       </section>
     </aside>
     <section class="view mode-model" id="view" aria-live="polite">
@@ -542,15 +542,15 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "../../assets/vendor/three/build/three.module.js",
-    "three/addons/": "../../assets/vendor/three/examples/jsm/"
+    "three": "../assets/vendor/three/build/three.module.js",
+    "three/addons/": "../assets/vendor/three/examples/jsm/"
   }
 }
 </script>
 <script type="module">
-import { CATEGORIES, MOLECULES } from "./molecules-data.js";
-import { GEOMETRIES } from "./geometries.js";
-import { createViewer, bondRecords, angleAt } from "./viewer.js";
+import { CATEGORIES, MOLECULES } from "./04-molecules/molecules-data.js";
+import { GEOMETRIES } from "./04-molecules/geometries.js";
+import { createViewer, bondRecords, angleAt } from "./04-molecules.js";
 
 const NAMES = {
   H: "hydrogen", C: "carbon", N: "nitrogen", O: "oxygen",
@@ -662,7 +662,7 @@ CATEGORIES.forEach((cat, i) => {
   if (cat.id === "history") {
     const door = document.createElement("a");
     door.className = "door";
-    door.href = "../ethanol.html";
+    door.href = "05-ethanol.html";
     const who = document.createElement("span");
     who.className = "who";
     who.textContent = "Ethanol";
