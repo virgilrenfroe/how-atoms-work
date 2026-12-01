@@ -66,3 +66,6 @@ footer a, .foot a { color: var(--lime) !important; }
 
 /* tap room for fold-out questions and the card guide */
 details > summary { padding-block: 9px; }
+
+/* lesson lists: the page you are on is marked, not hidden */
+nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
