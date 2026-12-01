@@ -20,6 +20,7 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(36, 1, 0.5, 800);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 25; controls.maxDistance = 200;
+const SHARE = CAPTURE && params.get('view') === 'share';
 function frameCamera(w, h) {
   const portrait = h > w;
   camera.fov = portrait ? 56 : 36;
@@ -28,6 +29,12 @@ function frameCamera(w, h) {
   // landscape: the tower sits lower and smaller so it clears the idea box in the top left
   tower.position.set(-36, portrait ? -8 : -15, -10); tower.scale.setScalar(portrait ? 0.85 : 0.6);
   lens.position.set(-21, portrait ? -6 : -8.5, -6); lens.rotation.z = Math.PI / 2 + (portrait ? 0 : 0.22);
+  if (SHARE) {
+    // share-image framing: the whole tower up beside the pore, leaving the lower left for the title card
+    tower.position.set(-34, 3, -10); tower.scale.setScalar(0.62);
+    lens.position.set(-20, 1, -6); lens.rotation.z = Math.PI / 2;
+    camera.position.set(-6, 4, 96); controls.target.set(-4, -9, 0);
+  }
   camera.updateProjectionMatrix(); controls.update();
 }
 scene.add(new THREE.HemisphereLight(0xffffff, 0xc8d2da, 1.6));
