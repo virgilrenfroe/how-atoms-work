@@ -192,6 +192,9 @@ function readout() {
   $('r-avg').textContent = `${fmt(MS.averageMass(state.el), 3)} u`;
   $('r-std').textContent = `${MS.ISOTOPES[state.el].standard} u`;
   $('r-vb').textContent = `${fmt(V / 1000, 2)} kV · ${fmt(B, 3)} T`;
+  const hk = iso.length - 1;
+  $('r-r1-label').innerHTML = `<sup>${iso[hk].A}</sup>${state.el} radius${iso.length > 2 ? ', heaviest' : ''}`;
+  $('r-r1').textContent = `${fmt(radii[hk], 1)} cm`;
   $('p-total').textContent = `${fmt(total)} ions`;
   $('t-el').textContent = `${state.el} · Z ${MS.ISOTOPES[state.el].Z}`;
   $('t-n').textContent = fmt(total);
