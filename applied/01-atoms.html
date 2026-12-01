@@ -33,7 +33,7 @@
 </head>
 <body class="showcase rf">
   <div class="stage" id="stage">
-    <canvas id="scene" aria-label="A magnetic-sector mass spectrometer. Ions curve through the magnet and land on the detector in piles, one pile per isotope."></canvas>
+    <canvas id="scene" aria-label="A magnetic-sector mass spectrometer. Ions curve through the magnet on two slightly different arcs and land on the detector in piles, one pile per isotope; a zoomed view shows the piles side by side."></canvas>
   </div>
   <img class="poster" loading="lazy" src="01-atoms-still.jpg" alt="The mass spectrometer: chlorine ions land in two piles, the Cl-35 pile about three times the Cl-37 pile.">
 
@@ -49,14 +49,20 @@
   </header>
 
   <section class="panel-plot" aria-label="Mass spectrum">
-    <h2><span>Mass spectrum · counts vs m/z</span><span class="red" id="p-total">0 ions</span></h2>
+    <h2><span>Mass spectrum · counts vs m/z</span><span id="p-total">0 ions</span></h2>
     <canvas id="plot" width="1040" height="300" aria-label="Ion counts against mass-to-charge ratio"></canvas>
+  </section>
+
+  <section class="zoom" id="zoom" aria-label="Detector, zoomed in">
+    <h2><span>Detector · zoomed in</span><span>white bar 1 cm</span></h2>
+    <div class="zoom-win" id="zoom-win"></div>
+    <p class="zoom-cap" id="zoom-cap"></p>
   </section>
 
   <aside class="card" id="card" aria-label="Readout">
     <button class="card-toggle" id="card-toggle" type="button" aria-expanded="false">
       <span id="t-el">Cl · Z 17</span>
-      <span class="calls" id="t-ratio">—</span>
+      <span id="t-ratio">—</span>
       <span><span id="t-n">0</span> ions</span>
       <span aria-hidden="true">▴</span>
     </button>
@@ -65,7 +71,7 @@
       <p class="label-sm">Element (the proton count)</p>
       <div class="seg" id="elements" role="group" aria-label="Element"></div>
       <div class="row-btns">
-        <button type="button" id="fire" class="go">Fire the ion beam</button>
+        <button type="button" id="fire" class="go ink">Fire the ion beam</button>
       </div>
       <table class="vecs" aria-label="Isotopes">
         <thead><tr><th>Isotope</th><th>p · n</th><th>Mass (u)</th><th>Natural</th><th>Counted</th></tr></thead>
