@@ -48,3 +48,39 @@ export function fillFraction(msSinceTrigger) {
   const u = Math.min(1, Math.max(0, msSinceTrigger / FILL_MS));
   return u * u * (3 - 2 * u);
 }
+
+// ---- the slow-motion cockpit replay ----
+export const IGNITE_MS = 2;          // sensor trip at 0 ms, squib fires the propellant at about 2 ms
+export const SLOWMO = 250;           // replay speed: 1 ms of crash plays over 0.25 s
+export const BAG_DEPTH = 0.55;       // the bag is an oblate ellipsoid, depth 0.55 × its radius
+// Bag fill measured from the sensor trip: empty until ignition, full at FILL_MS.
+export function bagFill(msSinceSensor) {
+  const u = Math.min(1, Math.max(0, (msSinceSensor - IGNITE_MS) / (FILL_MS - IGNITE_MS)));
+  return u * u * (3 - 2 * u);
+}
+// Semi-axes (cm) of the bag ellipsoid that holds `litres`: V = 4/3 π a·a·(depth·a).
+export function bagAxes(litres) {
+  const a = Math.cbrt((litres * 1000) / ((4 / 3) * Math.PI * BAG_DEPTH));
+  return { radius: a, depth: BAG_DEPTH * a };
+}
+// Volume (cm³) of a latitude-longitude mesh of that ellipsoid, as drawn: sum of signed tetrahedra.
+export function ellipsoidMeshVolume(a, b, c, wSeg = 48, hSeg = 32) {
+  const P = (i, j) => {
+    const th = (j / hSeg) * Math.PI, ph = (i / wSeg) * 2 * Math.PI;
+    return [a * Math.sin(th) * Math.cos(ph), b * Math.cos(th), c * Math.sin(th) * Math.sin(ph)];
+  };
+  const tet = (p, q, r) => (p[0] * (q[1] * r[2] - q[2] * r[1]) - p[1] * (q[0] * r[2] - q[2] * r[0]) + p[2] * (q[0] * r[1] - q[1] * r[0])) / 6;
+  let v = 0;
+  for (let j = 0; j < hSeg; j += 1) for (let i = 0; i < wSeg; i += 1) {
+    const p00 = P(i, j), p10 = P(i + 1, j), p01 = P(i, j + 1), p11 = P(i + 1, j + 1);
+    v += tet(p00, p01, p10) + tet(p10, p01, p11);
+  }
+  return Math.abs(v);
+}
+// Occupant travel relative to the car (m) under a half-sine pulse of duration T (s) and Δv (m/s),
+// t seconds after the pulse starts, with no restraint: x = A T/π (t − T/π sin(πt/T)), A = πΔv/(2T).
+export function freeTravel(t, dv, T) {
+  const tt = Math.min(t, T), A = (Math.PI * dv) / (2 * T);
+  const x = (A * T / Math.PI) * (tt - (T / Math.PI) * Math.sin((Math.PI * tt) / T));
+  return t <= T ? x : x + dv * (t - T);
+}

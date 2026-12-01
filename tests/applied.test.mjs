@@ -68,6 +68,21 @@ near(AB.molesGas(22.413969545, 273.15), 1, 1e-6, 'molar volume at 0 °C, 1 atm')
 near(AB.fillFraction(0), 0, 0, 'bag empty at trigger');
 near(AB.fillFraction(AB.FILL_MS), 1, 0, 'bag full 30 ms after trigger');
 ok(AB.FILL_MS === 30, 'fill time 30 ms (Scientific American 2001; NHTSA < 1/20 s)');
+// cockpit replay: clock and slow motion
+near(AB.bagFill(0), 0, 0, 'sensor trip at 0 ms: bag empty');
+near(AB.bagFill(AB.IGNITE_MS), 0, 0, 'ignition at 2 ms: bag still empty');
+near(AB.bagFill(30), 1, 0, 'bag full at 30 ms after the sensor trip');
+near(30 * AB.SLOWMO / 1000, 7.5, 1e-12, 'slowed ~250×: the 30 ms fill plays over 7.5 s');
+{
+  const ax = AB.bagAxes(AB.DRIVER_BAG_L);
+  near(ax.radius, 31.32, 0.01, '70.8 L bag at depth 0.55: radius 31.3 cm');
+  near((4 / 3) * Math.PI * ax.radius * ax.radius * ax.depth / 1000, AB.DRIVER_BAG_L, 1e-9, 'ellipsoid holds the stoichiometric litres');
+  const mesh = AB.ellipsoidMeshVolume(ax.depth, ax.radius, ax.radius) / 1000;
+  ok(Math.abs(mesh / AB.DRIVER_BAG_L - 1) < 0.05, `drawn bag mesh (48×32) holds ${mesh.toFixed(1)} L, within 5 % of 70.8 L`);
+}
+// 30 mph half-sine pulse of 100 ms; sensor trips 15 ms in, so the full bag is 45 ms into the crash
+near(AB.freeTravel(0.045, 30 * 0.44704, 0.1), 0.0911, 0.0005, 'unbelted occupant has moved 9.1 cm when the bag is full');
+near(AB.freeTravel(0.1, 30 * 0.44704, 0.1), 30 * 0.44704 * 0.1 / 2, 1e-9, 'end of a half-sine pulse: travel = Δv·T/2');
 
 
 // ---- 03 mass spectrometer (periodic table) ----
