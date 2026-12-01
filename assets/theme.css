@@ -25,9 +25,15 @@ h1, h2 { letter-spacing: -0.03em !important; }
 .atlas-hub .top .tag { color: var(--lime) !important; }
 .atlas-hub .teach { color: var(--mute); }
 .atlas-hub .lesson-door { color: var(--void) !important; background: var(--lime); border: 0 !important; border-radius: 999px; padding: 7px 12px; font-weight: 500; transition: background .2s, transform .2s; }
-.atlas-hub .lesson-door:nth-child(2) { background: var(--sky); }
-.atlas-hub .lesson-door:nth-child(3) { background: var(--pink); }
-.atlas-hub .lesson-door:nth-child(4) { background: var(--pearl); }
+/* each lesson keeps its own door color wherever its door appears (by lesson, not position) */
+.atlas-hub { --door-gold: #ffd166; --door-violet: #c4a1ff; --door-orange: #ffb36b; }
+.atlas-hub .lesson-door[href$="01-atoms.html"] { background: var(--lime); }
+.atlas-hub .lesson-door[href$="02-bonds.html"] { background: var(--sky); }
+.atlas-hub .lesson-door[href$="03-shape.html"] { background: var(--pink); }
+.atlas-hub .lesson-door[href$="04-molecules.html"] { background: var(--pearl); }
+.atlas-hub .lesson-door[href$="05-ethanol.html"] { background: var(--door-gold); }
+.atlas-hub .lesson-door[href$="06-reactions.html"] { background: var(--door-violet); }
+.atlas-hub .lesson-door[href$="07-acids.html"] { background: var(--door-orange); }
 .atlas-hub .lesson-door:hover, .atlas-hub .lesson-door:focus-visible { transform: translateY(-2px) rotate(-2deg); }
 .atlas-hub .atom-def { font-size: clamp(1.05rem, 1.4vw, 1.25rem) !important; max-width: 60ch; }
 /* the table as a city seen from above */
