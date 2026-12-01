@@ -21,3 +21,9 @@ export const ethanolMoles = (bac, sampleML) => (bracGPerL(bac) * sampleML / 1000
 export const charge = (bac, sampleML, nElectrons) => ethanolMoles(bac, sampleML) * nElectrons * FARADAY;
 // Calibrated meter: reading = charge / slope, slope set from a 0.080 dry-gas standard.
 export const calibrate = (stdBac, stdCharge) => stdCharge / stdBac;
+
+// The handheld's sample piston draws a fixed breath volume through the cell.
+export const SAMPLE_ML = 1.0;
+export const PISTON_BORE_MM = 8;
+// Stroke (mm) a piston of bore d (mm) must travel to draw mL millilitres: V = π (d/2)² · stroke.
+export const pistonStroke = (mL, boreMm = PISTON_BORE_MM) => (mL * 1000) / (Math.PI * (boreMm / 2) ** 2);

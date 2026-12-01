@@ -138,6 +138,9 @@ near(BR.charge(0.08, 1, 2) * 1000, 1.596, 0.001, 'charge at 2 e− (to acetaldeh
 near(BR.charge(0.08, 1, 4) * 1000, 3.191, 0.001, 'charge at 4 e− (to acetic acid), mC');
 near(BR.charge(0.16, 1, 4) / BR.charge(0.08, 1, 4), 2, 1e-12, 'charge is proportional to ethanol');
 { const slope = BR.calibrate(0.08, BR.charge(0.08, 1, 4)); near(BR.charge(0.05, 1, 4) / slope, 0.05, 1e-12, 'calibrated reading is linear through zero'); }
+near(BR.ethanolMoles(0.08, BR.SAMPLE_ML) * 4 * K.N_A, 1.99e16, 0.01e16, '1.0 mL at 0.080: 1.99 × 10^16 electrons on the wire');
+near(BR.pistonStroke(BR.SAMPLE_ML), 19.89, 0.01, 'sample piston: 8 mm bore needs a 19.9 mm stroke for 1.0 mL');
+near(Math.PI * 0.4 ** 2 * BR.pistonStroke(1) / 10, 1, 1e-12, 'bore area × stroke = 1.0 cm³');
 
 // ---- 06 salt crystal (bonding) ----
 near(SA.M_NACL, 58.44, 0.001, 'M(NaCl)');
