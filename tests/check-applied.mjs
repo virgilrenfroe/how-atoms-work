@@ -123,7 +123,7 @@ near(PO.pH(1e-7), 7, 1e-12, 'pH = −log[H+]');
 near(PO.solvePH(PO.ppmToEq(100), PO.totalCarbonate(7.5, PO.ppmToEq(100))), 7.5, 1e-6, 'carbonate solver round-trips pH 7.5');
 near(PO.acidToReach(7.8, 7.4, 100) * 1e4, 1.022, 0.005, 'acid to bring 100 ppm pool from 7.8 to 7.4, ×10⁻⁴ mol/L');
 near(PO.titrationPH(0.1, 0.025, 0.1, 0.024), 2.690, 0.001, 'pH 2.69 one millilitre before equivalence');
-near(PO.titrationPH(0.1, 0.025, 0.1, 0.026), 11.310, 0.001, 'pH 11.31 one millilitre after equivalence');
+near(PO.titrationPH(0.1, 0.025, 0.1, 0.026), 11.292, 0.001, 'pH 11.29 one millilitre after equivalence');
 near(PO.acidToReach(7.9, 7.5, 100) * 50000 / PO.MURIATIC_M, 0.421, 0.002, 'pool page: 50,000 L from pH 7.9 to 7.5 needs 0.42 L muriatic');
 near(PO.MURIATIC_M, 10.0, 0.01, '31.45 % muriatic acid ≈ 10.0 mol/L');
 
