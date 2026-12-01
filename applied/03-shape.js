@@ -278,8 +278,13 @@ function readout() {
     ? `Dish: ${GRAMS} g of water absorbing ${POWER} W, c = 4.184 J/(g·°C). The field is shown slowed about a billion times; the clock runs ${CLOCK}× fast.`
     : 'A dish of straight, nonpolar molecules: the field has no δ− and δ+ sides to turn, so nothing twists and nothing heats.';
 }
+// Before anyone presses a button the oven runs on its own: the field map, the twisting
+// molecules and the warming rings loop every minute of oven time until a button is used.
+let idle = false;
+const IDLE_LOOP_S = 60;
 function step(dt) {
   if (!state.on) return;
+  if (idle && state.t >= IDLE_LOOP_S) { acc.fill(0); state.t = 0; }
   const odt = dt * CLOCK;
   state.t += odt;
   state.turn += odt * (2 * Math.PI / 10);       // one turn every 10 s
@@ -303,6 +308,7 @@ function frame(t, dt) {
   renderer.render(scene, camera);
 }
 
+['run', 'reset', 'm-water', 'm-co2'].forEach((id) => $(id).addEventListener('click', () => { idle = false; }, { capture: true }));
 $('run').addEventListener('click', () => {
   if (reduceMotion) {
     if (state.on) setOn(false); else simulateTo(state.t + 20, true);
@@ -333,6 +339,7 @@ if (reduceMotion) {
   poseMolecules(0); controls.update(); renderer.render(scene, camera); ready();
   window.__ready = true;
 } else {
+  if (!(startAt > 0) && !params.has('on') && !params.has('off')) { idle = true; setOn(true); }
   runLoop({ frame: (t, dt) => frame(t, dt), isLost, size, onSecond: (fps) => { $('fps').textContent = `${Math.round(fps)} fps`; } });
 }
 window.__ready = true;
