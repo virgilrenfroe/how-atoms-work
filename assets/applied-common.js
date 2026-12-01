@@ -1,6 +1,6 @@
 // Shared page plumbing for the applied showcases (02 onward): renderer setup with a
 // capped pixel ratio, context-loss handling, the no-WebGL poster, the frame loop with
-// an fps readout and a one-time step down, the phone readout toggle (see applied-card.js), and the matrix table.
+// a one-time step down, the phone readout toggle (see applied-card.js), and the matrix table.
 import * as THREE from 'three';
 
 export const $ = (id) => document.getElementById(id);
@@ -47,11 +47,11 @@ export function watchSize(stage, renderer, camera, onResize) {
   window.addEventListener('resize', resize);
   window.addEventListener('atoms-webgl-resume', resize);
   resize();
-  return { resize, stepDown: () => { if (dpr > 1) { dpr = 1; resize(); return true; } return false; }, dpr: () => dpr };
+  return { resize, stepDown: () => { const floor = Math.min(window.devicePixelRatio || 1, 1.5); if (dpr > floor) { dpr = floor; resize(); return true; } return false; }, dpr: () => dpr };
 }
 
 // Frame loop: pauses on a hidden tab or a lost context; measures fps once a second and
-// drops the pixel ratio to 1 if it stays under 30 fps for 3 seconds.
+// drops the pixel ratio to min(devicePixelRatio, 1.5) if it stays under 30 fps for 3 seconds.
 export function runLoop({ frame, isLost, size, onSecond }) {
   let frames = 0, last = performance.now(), prev = performance.now() / 1000, t = 0, slow = 0;
   const state = { fps: 0 };
