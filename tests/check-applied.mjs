@@ -8,6 +8,11 @@ import { fileURLToPath } from 'node:url';
 import * as K from '../assets/constants-core.js';
 import * as MW from '../assets/microwave-core.js';
 import * as AB from '../assets/airbag-core.js';
+import * as MS from '../assets/massspec-core.js';
+import * as SV from '../assets/sieve-core.js';
+import * as BR from '../assets/breath-core.js';
+import * as SA from '../assets/salt-core.js';
+import * as PO from '../assets/pool-core.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 let fail = 0;
@@ -57,6 +62,67 @@ near(AB.molesGas(22.413969545, 273.15), 1, 1e-6, 'molar volume at 0 °C, 1 atm')
 near(AB.fillFraction(0), 0, 0, 'bag empty at trigger');
 near(AB.fillFraction(AB.FILL_MS), 1, 0, 'bag full 30 ms after trigger');
 ok(AB.FILL_MS === 30, 'fill time 30 ms (Scientific American 2001; NHTSA < 1/20 s)');
+
+
+// ---- 03 mass spectrometer (periodic table) ----
+for (const el of Object.keys(MS.ISOTOPES)) {
+  near(MS.abundanceSum(el), 100, 0.011, `${el}: abundances sum to 100 %`);
+  near(MS.averageMass(el), MS.ISOTOPES[el].standard, el === 'B' ? 0.006 : 0.004, `${el}: abundance-weighted mass matches the atomic weight`);
+}
+near(MS.ISOTOPES.Cl.iso[0][2], 75.76, 0, 'Cl-35 abundance 75.76 %');
+near(MS.ISOTOPES.Cl.iso[1][2], 24.24, 0, 'Cl-37 abundance 24.24 %');
+near(MS.ISOTOPES.Cl.iso[0][2] / MS.ISOTOPES.Cl.iso[1][2], 3.125, 0.001, 'Cl-35 : Cl-37 ≈ 3 : 1');
+ok(MS.neutrons('Cl', 35) === 18 && MS.neutrons('Cl', 37) === 20, 'Cl-35 has 18 neutrons, Cl-37 has 20');
+ok(MS.ISOTOPES.Cl.Z === 17 && MS.ISOTOPES.Br.Z === 35 && MS.ISOTOPES.Cu.Z === 29, 'proton counts name the elements');
+near(MS.sectorRadius(36.96590259, 3000, 0.5) / MS.sectorRadius(34.96885268, 3000, 0.5), 1.02816, 0.00002, 'r37/r35 = √(m37/m35)');
+near(MS.sectorRadius(1 / (MS.U_KG / 1.67262192369e-27), 1, 1), Math.sqrt(2 * 1.67262192369e-27 / MS.E_C), 1e-12, 'r = √(2mV/q)/B for a proton at 1 V, 1 T');
+
+// ---- 04 molecular sieve (115 molecules) ----
+ok(SV.passes('water', '3A') && SV.passes('ammonia', '3A'), '3A: water and ammonia enter');
+ok(!SV.passes('carbon-dioxide', '3A') && !SV.passes('methane', '3A') && !SV.passes('benzene', '3A'), '3A: CO2, methane, benzene stay out');
+ok(SV.passes('carbon-dioxide', '4A') && !SV.passes('benzene', '4A'), '4A: CO2 enters, benzene does not');
+ok(!SV.passes('benzene', '5A') && SV.passes('benzene', '13X'), 'benzene needs 13X');
+near(SV.KINETIC.water.d, 2.65, 0, 'water kinetic diameter 2.65 Å (Breck)');
+{
+  const geo = readFileSync(join(here, '../demos/molecules/geometries.js'), 'utf8') + readFileSync(join(here, '../demos/molecules/geometries-promoted.js'), 'utf8');
+  for (const id of Object.keys(SV.KINETIC)) ok(geo.includes(`"${id}": {`), `sieve molecule ${id} is a lesson model`);
+}
+
+// ---- 05 breathalyzer (ethanol) ----
+near(BR.M_ETHANOL, 46.069, 0.001, 'M(C2H5OH)');
+for (const [i, st] of BR.STEPS.entries()) {
+  ok(AB.balanced({ left: st.left, right: st.right }), `breath half-reaction ${i + 1} balances atoms`);
+  // oxidations put electrons on the right, the reduction on the left
+  const okCharge = i < 2 ? st.charge[0] === st.charge[1] - st.electrons : st.charge[0] - st.electrons === st.charge[1];
+  ok(okCharge, `breath half-reaction ${i + 1} balances charge`);
+}
+near(BR.bracGPerL(0.08) * 210, 0.08, 1e-15, '2100:1 — g/210 L breath equals g/100 mL blood');
+near(BR.ethanolMoles(0.08, 1), 8.27e-9, 0.01e-9, '1.0 mL breath at 0.080: mol ethanol');
+near(BR.charge(0.08, 1, 2) * 1000, 1.596, 0.001, 'charge at 2 e− (to acetaldehyde), mC');
+near(BR.charge(0.08, 1, 4) * 1000, 3.191, 0.001, 'charge at 4 e− (to acetic acid), mC');
+near(BR.charge(0.16, 1, 4) / BR.charge(0.08, 1, 4), 2, 1e-12, 'charge is proportional to ethanol');
+{ const slope = BR.calibrate(0.08, BR.charge(0.08, 1, 4)); near(BR.charge(0.05, 1, 4) / slope, 0.05, 1e-12, 'calibrated reading is linear through zero'); }
+
+// ---- 06 salt crystal (bonding) ----
+near(SA.M_NACL, 58.44, 0.001, 'M(NaCl)');
+near(SA.density(), 2.164, 0.002, 'ρ = 4M/(N_A a³), g/cm³ (measured 2.165)');
+near(SA.nearest(), 2.82, 0.0001, 'Na–Cl distance a/2, Å');
+near(SA.R_NA + SA.R_CL, SA.nearest(), 0.015, 'Shannon radii sum ≈ a/2');
+near(SA.ionsInCube(1e-3), 4.46e19, 0.01e19, 'ions in a 1 mm grain');
+near(SA.formationEnthalpy(), -411.2, 0.05, 'Born–Haber sum = ΔHf(NaCl) −411.2 kJ/mol');
+ok(SA.ionAt(0, 0, 0) === 'Na' && SA.ionAt(1, 0, 0) === 'Cl' && SA.ionAt(1, 1, 0) === 'Na' && SA.ionAt(-1, 0, 0) === 'Cl', 'rock-salt sites alternate');
+
+// ---- 07 pool pH (acids and bases) ----
+near(PO.titrationPH(0.1, 0.025, 0.1, 0.025), 7.0, 1e-9, 'strong acid + strong base at equivalence: pH 7.00');
+near(PO.titrationPH(0.1, 0.025, 0.1, 0.0249), 3.70, 0.005, '0.1 mL before equivalence: pH 3.70');
+near(PO.titrationPH(0.1, 0.025, 0.1, 0.0251), 10.30, 0.005, '0.1 mL after equivalence: pH 10.30');
+near(PO.titrationPH(0.1, 0.025, 0.1, 0), 1.0, 1e-6, '0.100 M HCl: pH 1.00');
+near(PO.equivalenceVolume(0.1, 0.025, 0.1), 0.025, 1e-15, 'equivalence volume');
+near(PO.hFromPH(7.2) / PO.hFromPH(7.8), 3.981, 0.001, '[H+] at pH 7.2 is 3.98× that at 7.8');
+near(PO.pH(1e-7), 7, 1e-12, 'pH = −log[H+]');
+near(PO.solvePH(PO.ppmToEq(100), PO.totalCarbonate(7.5, PO.ppmToEq(100))), 7.5, 1e-6, 'carbonate solver round-trips pH 7.5');
+near(PO.acidToReach(7.8, 7.4, 100) * 1e4, 1.022, 0.005, 'acid to bring 100 ppm pool from 7.8 to 7.4, ×10⁻⁴ mol/L');
+near(PO.MURIATIC_M, 10.0, 0.01, '31.45 % muriatic acid ≈ 10.0 mol/L');
 
 // ---- learner copy: no developer or status text, cards link both ways ----
 const banned = [/webgl/i, /\?safe/i, /\?still/i, /reduced[- ]motion/i, /coming (later|soon)/i, /\bTODO\b/, /\bGPU\b/i, /\bDPR\b/, /swiftshader/i, /device cap/i, /virgil/i, /placeholder/i, /lorem/i];
