@@ -38,3 +38,18 @@ export function acidToReach(pH0, pH1, alkPpm) {
 }
 // 31.45 % muriatic acid: 1.16 g/mL → mol/L of HCl.
 export const MURIATIC_M = (1160 * 0.3145) / 36.46;
+
+// Unbuffered water (no carbonate): to lower pH the acid must add the H3O+ difference AND
+// neutralize the OH- that disappears. Charge balance in mol/L: ([H]1 - [H]0) + (Kw/[H]0 - Kw/[H]1).
+export function unbufferedAcid(pH0, pH1) {
+  const h0 = hFromPH(pH0), h1 = hFromPH(pH1);
+  return (h1 - h0) + (KW / h0 - KW / h1);
+}
+// Scientific notation with a 1-9.9 mantissa (1.0e-13, never 10.0e-14).
+export function sci(x, digits = 1) {
+  if (!(x > 0)) return '0';
+  let e = Math.floor(Math.log10(x));
+  let m = Number((x / 10 ** e).toFixed(digits));
+  if (m >= 10) { m /= 10; e += 1; }
+  return `${m.toFixed(digits)}e${e}`;
+}

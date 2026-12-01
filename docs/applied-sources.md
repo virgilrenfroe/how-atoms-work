@@ -52,5 +52,5 @@ Docker/Railway build) checks each one against the known answers below.
 ## 07 Pool pH controller (lesson 07, Acids and bases; `applied/07-acids.html`) · water-treatment operators
 - pH = −log[H⁺]; pool range 7.2–7.8; approved adjusters include muriatic acid and CO₂: CDC Model Aquatic Health Code §5.7.3.4.1, https://www.cdc.gov/model-aquatic-health-code/
 - Kw = 1.0 × 10⁻¹⁴ at 25 °C; carbonic acid pKa1 6.35, pKa2 10.33 (Stumm & Morgan, *Aquatic Chemistry*, 3rd ed.).
-- Tests: strong acid + strong base at the equivalence point gives pH 7.00; 25.0 mL 0.100 M HCl with 24.9 mL / 25.1 mL 0.100 M NaOH gives 3.70 / 10.30 (the jump); [H⁺] at 7.2 is 3.98× that at 7.8; a 100 ppm alkalinity pool needs 1.02 × 10⁻⁴ mol/L acid to go from 7.8 to 7.4.
+- Tests: strong acid + strong base at the equivalence point gives pH 7.00; 25.0 mL 0.100 M HCl with 24.9 mL / 25.1 mL 0.100 M NaOH gives 3.70 / 10.30 (the jump); [H⁺] at 7.2 is 3.98× that at 7.8; a 100 ppm alkalinity pool needs 1.02 × 10⁻⁴ mol/L acid to go from 7.8 to 7.4. Unbuffered water from 7.9 to 7.5 needs Δ[H₃O⁺] + Δ[OH⁻] = 1.90 × 10⁻⁸ + 4.78 × 10⁻⁷ = 4.97 × 10⁻⁷ mol/L, so 50,000 L takes 0.025 mol HCl ≈ 2.5 mL of 31.45 % muriatic (charge balance with Kw = 1.0 × 10⁻¹⁴).
 - 31.45 % muriatic acid, 1.16 g/mL → 10.0 mol/L HCl (CRC Handbook density table).
