@@ -202,10 +202,12 @@ const banned = [/\bfps\b/i, /webgl/i, /\?safe/i, /\?still/i, /reduced[- ]motion/
 // Each piece shares its lesson's number and slug: applied/NN-slug.html <-> demos/NN-slug.html.
 const PIECES = [
   '01-atoms',
+  '02-bonds',
   '03-shape',
   '04-molecules',
   '05-ethanol',
   '06-reactions',
+  '07-acids',
 ];
 for (const stem of PIECES) {
   const nn = stem.slice(0, 2);
