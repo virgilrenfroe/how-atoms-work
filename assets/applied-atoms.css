@@ -1,4 +1,4 @@
-/* How Atoms Work applied pages: additions to the shared showcase shell.
+/* Inside the Atom applied pages: additions to the shared showcase shell.
    Each page's look comes from the tool its profession uses. */
 .label-sm { margin: 4px 0 4px; font: 700 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
 .card button.go { background: var(--red); color: #fff; border-color: var(--ink); }
