@@ -1,4 +1,4 @@
-# How Atoms Work
+# Inside the Atom
 
 Intro chemistry · atom structure → nucleus → quarks → Standard Model atlas.
 
