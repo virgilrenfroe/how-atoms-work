@@ -224,14 +224,14 @@ for (const stem of PIECES) {
   ok(raw.includes(`This is lesson ${nn}’s idea`), `${stem}: idea box names lesson ${nn}`);
   ok(existsSync(join(here, '../applied', `${stem}-still.jpg`)), `${stem}: has its card still`);
   const l = readFileSync(join(here, '../demos', `${stem}.html`), 'utf8');
-  ok(l.includes(`href="../applied/${stem}.html"`) && l.includes('applied-callout'), `demos/${stem}.html: has the See it applied card`);
+  ok(!l.includes(`href="../applied/${stem}.html"`) && !l.includes('<aside class="applied-callout"'), `demos/${stem}.html: no longer links to the applied page`);
 }
 
 // Hub card lives in header.top, which uses pointer-events: none so the header
 // does not steal clicks from the table. The callout has to opt back in or the
 // mass spectrometer button cannot be clicked.
 const hub = readFileSync(join(here, '../index.html'), 'utf8');
-ok(hub.includes('href="applied/01-atoms.html"') && hub.includes('applied-callout-btn'), 'hub: mass spectrometer button points at applied/01-atoms.html');
+ok(!hub.includes('href="applied/01-atoms.html"') && !hub.includes('applied-callout-btn'), 'hub: no longer links to applied/01-atoms.html');
 ok(existsSync(join(here, '../applied/01-atoms.html')), 'hub: applied/01-atoms.html exists');
 const calloutRule = hub.match(/\.atlas-hub header\.top \.applied-callout\s*\{[^}]+\}/);
 ok(calloutRule && /pointer-events:\s*auto/.test(calloutRule[0]), 'hub: See it applied card re-enables pointer events under header.top');
