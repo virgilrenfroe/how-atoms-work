@@ -1,0 +1,66 @@
+/* Inside the Atom hub · dark-glass skin (matches the Astra lesson builds). Loads last. */
+html[data-lab="atoms"] {
+  --void: #0b1222;
+  --dg-line: #25365a;
+  --dg-hair: rgba(148, 180, 255, .14);
+  --dg-glass: linear-gradient(180deg, rgba(24, 36, 62, .86), rgba(14, 22, 40, .9));
+  --dg-acc: #a78bfa;
+  color-scheme: dark;
+  background: #0b1222;
+}
+html[data-lab="atoms"] body.atlas-hub {
+  background:
+    radial-gradient(1100px 640px at 80% -6%, rgba(167, 139, 250, .12), transparent 62%),
+    radial-gradient(900px 640px at -10% 30%, rgba(56, 189, 248, .07), transparent 60%),
+    linear-gradient(180deg, #0f182b 0%, #0b1222 40%, #090f1d 100%) !important;
+  color: #e3edfb;
+}
+html[data-lab="atoms"] .atlas-hub .sts-nav {
+  background: rgba(11, 18, 34, .7) !important; color: #8c9fba !important;
+  border-bottom: 1px solid var(--dg-hair); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html[data-lab="atoms"] .atlas-hub .sts-back { color: #e3edfb !important; border: 1px solid var(--dg-line) !important; border-radius: 999px; padding: .38rem .8rem .34rem; background: rgba(16, 26, 46, .7); }
+html[data-lab="atoms"] .atlas-hub .sts-back::before { content: "\2190\00a0"; color: var(--dg-acc); }
+html[data-lab="atoms"] .atlas-hub .sts-nav-name::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: .55rem; border-radius: 50%; background: var(--dg-acc); box-shadow: 0 0 10px 2px rgba(167, 139, 250, .7); }
+html[data-lab="atoms"] .atlas-hub .sts-hero {
+  background: transparent !important; color: #e3edfb !important;
+  border-bottom: 1px solid var(--dg-hair);
+}
+html[data-lab="atoms"] .atlas-hub .sts-title { color: #fff !important; text-shadow: 0 2px 30px rgba(0, 0, 0, .45); }
+html[data-lab="atoms"] .atlas-hub .sts-title span:last-child { color: var(--dg-acc) !important; text-shadow: 0 0 36px rgba(167, 139, 250, .4); }
+html[data-lab="atoms"] .atlas-hub .sts-lead { color: #c9d6ea !important; }
+html[data-lab="atoms"] .atlas-hub .sts-motif { color: var(--dg-acc) !important; filter: drop-shadow(0 0 16px rgba(167, 139, 250, .55)); opacity: .8; }
+
+/* lesson doors: glass pills with a coloured dot (keeps each lesson's colour) */
+html[data-lab="atoms"] .atlas-hub .lesson-door {
+  background: rgba(16, 26, 46, .78) !important; color: #e3edfb !important;
+  border: 1px solid var(--dg-line) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  --dot: var(--lime);
+}
+html[data-lab="atoms"] .atlas-hub .lesson-door::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: .45rem; vertical-align: .05em; background: var(--dot); box-shadow: 0 0 8px var(--dot); }
+html[data-lab="atoms"] .atlas-hub .lesson-door[href$="01-atoms.html"] { --dot: var(--lime); }
+html[data-lab="atoms"] .atlas-hub .lesson-door[href$="02-bonds.html"] { --dot: var(--sky); }
+html[data-lab="atoms"] .atlas-hub .lesson-door[href$="03-shape.html"] { --dot: var(--pink); }
+html[data-lab="atoms"] .atlas-hub .lesson-door[href$="04-molecules.html"] { --dot: var(--pearl); }
+html[data-lab="atoms"] .atlas-hub .lesson-door[href$="05-ethanol.html"] { --dot: var(--door-gold); }
+html[data-lab="atoms"] .atlas-hub .lesson-door[href$="06-reactions.html"] { --dot: var(--door-violet); }
+html[data-lab="atoms"] .atlas-hub .lesson-door[href$="07-acids.html"] { --dot: var(--door-orange); }
+html[data-lab="atoms"] .atlas-hub .lesson-door:hover, html[data-lab="atoms"] .atlas-hub .lesson-door:focus-visible { border-color: var(--dg-acc) !important; background: rgba(30, 46, 78, .9) !important; }
+
+/* see it applied: night glass card */
+html[data-lab="atoms"] .atlas-hub .applied-callout-card {
+  background: var(--dg-glass) !important; border: 1px solid rgba(167, 139, 250, .45) !important;
+  box-shadow: 0 22px 44px -28px #000, inset 0 1px 0 rgba(255, 255, 255, .06) !important; border-radius: 16px !important;
+  background-image: none;
+}
+html[data-lab="atoms"] .atlas-hub .applied-callout-card::before, html[data-lab="atoms"] .atlas-hub .applied-callout-card::after { display: none !important; }
+html[data-lab="atoms"] .atlas-hub .applied-callout-still { border-radius: 10px; border: 1px solid var(--dg-hair) !important; }
+html[data-lab="atoms"] .atlas-hub .applied-callout-label { color: var(--dg-acc) !important; }
+html[data-lab="atoms"] .atlas-hub .applied-callout-desc { color: #e3edfb !important; }
+html[data-lab="atoms"] .atlas-hub .applied-callout-btn { background: var(--dg-acc) !important; color: #0b1324 !important; border-radius: 999px !important; border: 0 !important; box-shadow: none !important; }
+
+/* app panels */
+html[data-lab="atoms"] .atlas-hub .atom-panel { background: rgba(11, 18, 34, .92) !important; border-top: 1px solid var(--dg-line) !important; }
+html[data-lab="atoms"] .atlas-hub .real-world, html[data-lab="atoms"] .atlas-hub .guide { background: transparent; }
+html[data-lab="atoms"] .atlas-hub .sts-foot { color: #8c9fba !important; border-top: 1px solid var(--dg-hair); }
+html[data-lab="atoms"] .atlas-hub :focus-visible { outline: 2px solid var(--dg-acc) !important; outline-offset: 3px; }
