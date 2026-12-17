@@ -179,7 +179,11 @@ input[type=range]{accent-color:var(--cyan);height:44px;min-width:100px;flex:1;cu
  gap:4px;z-index:9;padding:4px;border-radius:14px;background:#101c32c9;border:1px solid #b7d5ff26;backdrop-filter:blur(14px);
  box-shadow:0 8px 24px #05091633;max-width:calc(100% - 24px)}
 #quarkPick{top:12px}
-#atlasPick{bottom:66px;gap:3px}
+#atlasPick{bottom:66px;gap:3px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;
+ scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#atlasPick::-webkit-scrollbar{display:none}
+#atlasPick button{flex:0 0 auto}
+#atlasPick .sep{flex:0 0 auto}
 #atlasPick button{padding:5px 9px;font-size:12px;min-height:32px}
 #atlasPick .sep{width:1px;background:#b7d5ff26;margin:4px 2px}
 .cinema #depthSteps,.cinema #quarkPick,.cinema #atlasPick{display:none!important}
@@ -187,8 +191,9 @@ input[type=range]{accent-color:var(--cyan);height:44px;min-width:100px;flex:1;cu
  #depthSteps{left:9px;bottom:9px}
  #depthSteps button{padding:6px 9px;font-size:12px}
  #quarkPick{top:auto;bottom:56px}
- #atlasPick{bottom:104px;max-width:calc(100% - 12px)}
- #atlasPick button{padding:4px 7px;font-size:11px;min-height:30px}
+ #quarkPick{bottom:52px}
+ #atlasPick{bottom:100px;max-width:calc(100% - 12px);padding:3px}
+ #atlasPick button{padding:3px 9px;font-size:13px;min-height:32px}
 }
 </style>
 <script type="importmap">
@@ -1605,30 +1610,61 @@ const depthNames=["atom","nucleus","quark"];
 let depth="atom",nucleonKind="p",atlasView=null,depthNucleus=null,quarkLevel=null,quarkCompact=null;
 const quarkSprites=new Set();
 const neutronCount=()=>isotope()-element.z;
+const quarkLabelBoost=()=>compact?1.75:1.35;
 function quarkLabelSprite(text,color){
- const font=44,padX=22;
+ const font=64,padX=30;
  const c=document.createElement("canvas"),x=c.getContext("2d");
  const face=`600 ${font}px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif`;
  x.font=face;
  const tw=Math.ceil(x.measureText(text).width);
- c.width=Math.max(80,tw+padX*2);c.height=84;
+ c.width=Math.max(110,tw+padX*2);c.height=116;
  x.font=face;
  x.fillStyle="rgba(16,28,50,0.80)";
  x.strokeStyle="rgba(183,213,255,0.20)";x.lineWidth=2;
  x.beginPath();
- if(x.roundRect)x.roundRect(2,8,c.width-4,68,22);else x.rect(2,8,c.width-4,68);
+ if(x.roundRect)x.roundRect(3,8,c.width-6,100,32);else x.rect(3,8,c.width-6,100);
  x.fill();x.stroke();
  x.textAlign="center";x.textBaseline="middle";
- x.fillStyle=typeof color==="number"?"#"+color.toString(16).padStart(6,"0"):(color||"#edf1fa");
- x.fillText(text,c.width/2,43);
+ const fill=typeof color==="number"?"#"+color.toString(16).padStart(6,"0"):(color||"#edf1fa");
+ x.lineJoin="round";x.strokeStyle="rgba(6,11,24,0.85)";x.lineWidth=7;
+ x.strokeText(text,c.width/2,59);
+ x.fillStyle=fill;
+ x.fillText(text,c.width/2,59);
  const tex=new THREE.CanvasTexture(c);
  tex.colorSpace=THREE.SRGBColorSpace;
  const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false}));
- spr.scale.set(.13*c.width/c.height,.13,1);
+ const h=.13*quarkLabelBoost();
+ spr.scale.set(h*c.width/c.height,h,1);
  spr.renderOrder=20;
  quarkSprites.add(spr);
  return spr;
 }
+// Astra's module sizes the labels it asks for, so enlarge them afterwards (more on phones).
+function boostQuarkLabels(){
+ const boost=quarkLabelBoost();
+ for(const spr of quarkSprites){
+  if(spr.userData.boosted||!spr.parent)continue;
+  spr.scale.multiplyScalar(boost);
+  spr.userData.boosted=true;
+ }
+}
+// The gluon and neutral pion views come without labels; add matching glass-chip labels here.
+const hostLabelViews={
+ g:{text:"gluon · carries the strong force",color:0xeff5ff,y:-0.62},
+ pi0:{text:"π⁰ · neutral pion",color:0xeff5ff,y:-0.86}
+};
+let hostLabel=null;
+function updateHostLabel(){
+ if(hostLabel){hostLabel.removeFromParent();quarkSprites.delete(hostLabel);hostLabel.material.map?.dispose();hostLabel.material.dispose();hostLabel=null}
+ if(!quarkLevel||!atlasView)return;
+ const spec=hostLabelViews[atlasView.kind==="gluon"?"g":atlasView.id];
+ if(!spec)return;
+ hostLabel=quarkLabelSprite(spec.text,spec.color);
+ hostLabel.position.set(0,spec.y,0.1);
+ hostLabel.userData.boosted=true;
+ quarkLevel.group.add(hostLabel);
+}
+function refreshQuarkLabels(){boostQuarkLabels();updateHostLabel()}
 function clearQuarkSprites(){
  for(const spr of quarkSprites){spr.removeFromParent();spr.material.map?.dispose();spr.material.dispose()}
  quarkSprites.clear();
@@ -1636,8 +1672,7 @@ function clearQuarkSprites(){
 const atlasEntries=[
  ["quark","u","u"],["quark","d","d"],["quark","c","c"],["quark","s","s"],["quark","t","t"],["quark","b","b"],
  ["sep"],["gluon","g","g"],
- ["sep"],["meson","pip","π⁺"],["meson","pim","π⁻"],["meson","pi0","π⁰"],["meson","kp","K⁺"],
- ["sep"],["baryon","bp","p = uud"],["baryon","bn","n = udd"]
+ ["sep"],["meson","pip","π⁺"],["meson","pim","π⁻"],["meson","pi0","π⁰"],["meson","kp","K⁺"]
 ];
 function buildAtlasPicker(){
  const box=$("atlasPick");box.replaceChildren();
@@ -1645,7 +1680,7 @@ function buildAtlasPicker(){
   if(kind==="sep"){const s=document.createElement("span");s.className="sep";s.setAttribute("aria-hidden","true");box.append(s);continue}
   const b=document.createElement("button");b.type="button";b.textContent=text;
   b.dataset.kind=kind;if(id)b.dataset.id=id;
-  b.setAttribute("aria-label",kind==="quark"?`${id} quark`:kind==="gluon"?"gluon":kind==="meson"?`${text} meson`:`${text} baryon`);
+  b.setAttribute("aria-label",kind==="quark"?`${id} quark`:kind==="gluon"?"gluon":`${text} meson`);
   b.setAttribute("aria-pressed","false");
   box.append(b);
  }
@@ -1659,8 +1694,10 @@ function buildQuarkLevel(){
  if(quarkLevel){quarkLevel.dispose();quarkLevel=null}
  clearQuarkSprites();
  quarkCompact=compact;
+ hostLabel=null;
  quarkLevel=makeQuarkLevel(THREE,{view:currentQuarkView(),compact,reducedMotion:still||motion.matches,labels:quarkLabelSprite,radius:1});
  scene.add(quarkLevel.group);
+ refreshQuarkLabels();
  quarkLevel.group.visible=depth==="quark";
 }
 function frameDistanceFor(radius,pad){
@@ -1683,7 +1720,7 @@ function frameDepth(){
  if(depth==="atom"){resetCamera();return}
  // On phones the pickers sit along the bottom, so lift the view to keep the model clear of them.
  // The atlas picker sits along the bottom of the quark step, so lift the view to keep the model and its caption clear of it.
- depthLift=depth==="quark"?(compact?.95:.3):(compact?.18:0);
+ depthLift=depth==="quark"?(compact?.8:.3):(compact?.18:0);
  if(depth==="nucleus"){
   const d=frameDistanceFor(1.25,compact?1.25:1.12);
   aimCamera(d,d*.62,d*1.9);
@@ -1697,6 +1734,21 @@ function setOverlayChips(entries){
  labels.forEach((chip,i)=>{chip.hidden=i>=entries.length});
  paths.forEach((p,i)=>{p.style.display=i<entries.length?"":"none"});
  tips.forEach((p,i)=>{p.style.display=i<entries.length?"":"none"});
+}
+const atlasInfo={
+ u:["Up quark","u · +2/3 e","#76ecf2"],d:["Down quark","d · −1/3 e","#c6baff"],
+ c:["Charm quark","c · +2/3 e","#76ecf2"],s:["Strange quark","s · −1/3 e","#c6baff"],
+ t:["Top quark","t · +2/3 e","#76ecf2"],b:["Bottom quark","b · −1/3 e","#c6baff"],
+ g:["Gluon","g · strong force","#eef3ff"],
+ pip:["Pion","π⁺ · u d̄","#76ecf2"],pim:["Pion","π⁻ · d ū","#c6baff"],
+ pi0:["Neutral pion","π⁰ · (uū − dd̄)","#eef3ff"],kp:["Kaon","K⁺ · u s̄","#76ecf2"],
+ bp:["Proton","uud","#ff9c97"],bn:["Neutron","udd","#c6baff"]
+};
+function atlasChips(){
+ if(!atlasView)return [];
+ const key=atlasView.kind==="gluon"?"g":atlasView.id;
+ const info=atlasInfo[key];
+ return info?[info]:[];
 }
 function syncDepthUI(){
  document.querySelectorAll("#depthSteps button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.depth===depth)));
@@ -1724,7 +1776,7 @@ function syncDepthUI(){
   if(!atlasView)setOverlayChips(nucleonKind==="p"
    ?[["Proton","uud","#ff9c97"],["Charge","+1 e","#76ecf2"]]
    :[["Neutron","udd","#c6baff"],["Charge","0","#76ecf2"]]);
-  else setOverlayChips([]);
+  else setOverlayChips(atlasChips());
  }
  if(atomLevel)labels.forEach(chip=>{chip.hidden=false});
  const hint=$("hint");
@@ -1760,12 +1812,12 @@ function updateDepthURL(){
 function chooseNucleon(kind){
  if(kind==="n"&&neutronCount()===0)return;
  nucleonKind=kind;atlasView=null;
- if(quarkLevel)quarkLevel.setView(currentQuarkView());
+ if(quarkLevel){quarkLevel.setView(currentQuarkView());refreshQuarkLabels()}
  syncDepthUI();updateDepthURL();
 }
 function chooseAtlas(kind,id){
  atlasView=kind==="gluon"?{type:"atlas",kind:"gluon"}:{type:"atlas",kind,id};
- if(quarkLevel)quarkLevel.setView(currentQuarkView());
+ if(quarkLevel){quarkLevel.setView(currentQuarkView());refreshQuarkLabels()}
  syncDepthUI();updateDepthURL();
 }
 $("depthSteps").addEventListener("click",event=>{
@@ -1776,21 +1828,27 @@ $("quarkPick").addEventListener("click",event=>{
 });
 $("atlasPick").addEventListener("click",event=>{
  const b=event.target.closest("button[data-kind]");if(!b)return;
- if(atlasView&&b.getAttribute("aria-pressed")==="true"){atlasView=null;if(quarkLevel)quarkLevel.setView(currentQuarkView());syncDepthUI();updateDepthURL();return}
+ if(atlasView&&b.getAttribute("aria-pressed")==="true"){atlasView=null;if(quarkLevel){quarkLevel.setView(currentQuarkView());refreshQuarkLabels()}syncDepthUI();updateDepthURL();return}
  chooseAtlas(b.dataset.kind,b.dataset.id);
 });
 // Zoom past the closest atom view steps in to the nucleus, then the quarks; zooming out steps back.
-let lastStep=-1e9;
+// One depth step per scroll burst: after a step, further steps wait until the wheel has been quiet
+// for a moment (trackpad inertia keeps sending events), and never sooner than the short lock.
+let lastStep=-1e9,lastWheelAt=-1e9,burstStepped=false;
+const STEP_LOCK_MS=500,BURST_GAP_MS=260;
 function stepDepth(direction){
  const now=performance.now();
- if(now-lastStep<650)return;
+ if(burstStepped||now-lastStep<STEP_LOCK_MS)return;
  const i=depthNames.indexOf(depth),j=i+direction;
  if(j<0||j>=depthNames.length)return;
- lastStep=now;setDepth(depthNames[j]);
+ lastStep=now;burstStepped=true;setDepth(depthNames[j]);
 }
 const stageEl=$("stage");
 stageEl.addEventListener("wheel",event=>{
  if(cinema)return;
+ const now=performance.now();
+ if(now-lastWheelAt>BURST_GAP_MS&&now-lastStep>=STEP_LOCK_MS)burstStepped=false;
+ lastWheelAt=now;
  const dist=camera.position.distanceTo(controls.target);
  if(event.deltaY<0&&depth!=="quark"&&dist<=controls.minDistance*1.03)stepDepth(1);
  else if(event.deltaY>0&&depth!=="atom"&&dist>=controls.maxDistance*.97)stepDepth(-1);
@@ -1817,7 +1875,7 @@ function depthElementChanged(){
   const total=isotope();
   nucleus(depthNucleus,total===1?.62:Math.min(1,.72+Math.cbrt(total)*.05));
  }
- if(depth==="quark"&&quarkLevel)quarkLevel.setView(currentQuarkView());
+ if(depth==="quark"&&quarkLevel){quarkLevel.setView(currentQuarkView());refreshQuarkLabels()}
  syncDepthUI();
  if(depth!=="atom")frameDepth();
  updateDepthURL();
