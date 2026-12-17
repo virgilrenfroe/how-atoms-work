@@ -1,0 +1,295 @@
+/* Inside the Atom · lesson pages in the dark-glass look of the main Inside the Atom page.
+   Loads last on demos/01 … demos/07. Restyles only the page chrome: top bar, back link,
+   lesson nav, headings, links, cards and panels. The 3D stages, canvases and their
+   in-scene labels keep their own look. Palette: night-indigo #0b1026 ground, glass panels,
+   porcelain #f4f1ea text, enamel cyan #5ee7f0, lavender #b9a6ff, coral #ff7a6b. */
+
+html[data-lab="atoms"] {
+  --ls-bg: #0b1026;
+  --ls-bg-2: #0e1430;
+  --ls-ink: #f4f1ea;
+  --ls-soft: rgba(244, 241, 234, 0.80);
+  --ls-dim: rgba(244, 241, 234, 0.62);
+  --ls-cyan: #5ee7f0;
+  --ls-lav: #b9a6ff;
+  --ls-coral: #ff7a6b;
+  --ls-line: rgba(185, 166, 255, 0.22);
+  --ls-hair: rgba(148, 180, 255, 0.14);
+  --ls-glass: linear-gradient(180deg, rgba(26, 32, 64, 0.78), rgba(13, 17, 40, 0.86));
+  --ls-pill: rgba(18, 23, 52, 0.72);
+  color-scheme: dark;
+  background: var(--ls-bg);
+}
+
+/* ground */
+html[data-lab="atoms"] body {
+  background:
+    radial-gradient(1100px 640px at 80% -6%, rgba(185, 166, 255, 0.12), transparent 62%),
+    radial-gradient(900px 640px at -10% 30%, rgba(94, 231, 240, 0.06), transparent 60%),
+    linear-gradient(180deg, #0f1533 0%, #0b1026 42%, #080c1f 100%) !important;
+  color: var(--ls-ink) !important;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-lab="atoms"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(148, 180, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 180, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(120% 80% at 50% 30%, #000 30%, transparent 85%);
+          mask-image: radial-gradient(120% 80% at 50% 30%, #000 30%, transparent 85%);
+}
+html[data-lab="atoms"] body > * { position: relative; z-index: 1; }
+html[data-lab="atoms"] body .app,
+html[data-lab="atoms"] body .screen,
+html[data-lab="atoms"] body .top,
+html[data-lab="atoms"] body .workspace,
+html[data-lab="atoms"] body .list { background: transparent !important; }
+html[data-lab="atoms"] body ::selection { background: rgba(185, 166, 255, 0.38); color: #fff; }
+html[data-lab="atoms"] body :focus-visible { outline: 2px solid var(--ls-cyan) !important; outline-offset: 3px; }
+
+/* —— top bar: dark glass instead of the bright violet band —— */
+html[data-lab="atoms"] body .sts-nav {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: rgba(11, 16, 38, 0.66) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+          backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--ls-hair);
+  color: var(--ls-dim) !important;
+  padding-top: max(0.7rem, env(safe-area-inset-top, 0px));
+  padding-bottom: 0.7rem;
+}
+html[data-lab="atoms"] body .sts-nav .sts-hub {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ls-line) !important;
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem 0.38rem;
+  background: var(--ls-pill);
+  color: var(--ls-ink) !important;
+  text-decoration: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+html[data-lab="atoms"] body .sts-nav .sts-hub::before { content: "\2190\00a0"; color: var(--ls-lav); }
+html[data-lab="atoms"] body .sts-nav .sts-hub:hover,
+html[data-lab="atoms"] body .sts-nav .sts-hub:focus-visible { border-color: var(--ls-lav) !important; opacity: 1; }
+html[data-lab="atoms"] body .sts-nav .sts-nav-name { color: var(--ls-dim) !important; opacity: 1; white-space: nowrap; }
+@media (max-width: 420px) {
+  html[data-lab="atoms"] body .sts-nav { gap: 0.5rem; }
+  html[data-lab="atoms"] body .sts-nav .sts-hub { padding-left: 0.7rem; padding-right: 0.7rem; font-size: 0.66rem; }
+  html[data-lab="atoms"] body .sts-nav .sts-nav-name { font-size: 0.66rem; }
+}
+html[data-lab="atoms"] body .sts-nav .sts-nav-name::before {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  vertical-align: 0.05em;
+  background: var(--ls-lav);
+  box-shadow: 0 0 10px 2px rgba(185, 166, 255, 0.7);
+}
+
+/* —— lesson nav: glass pills with a small colour dot, like the hub —— */
+html[data-lab="atoms"] body header.mast {
+  border-bottom: 1px solid var(--ls-hair) !important;
+  background: transparent !important;
+}
+html[data-lab="atoms"] body header.mast .home { display: none; }
+html[data-lab="atoms"] body :is(header.mast nav, .nav, .lesson-list, .lesson-nav) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px !important;
+  align-items: center;
+}
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door, header.top > a.back) {
+  display: inline-flex !important;
+  align-items: center;
+  font-family: var(--font-mono, "Space Mono", ui-monospace, monospace) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.03em !important;
+  line-height: 1.2;
+  text-transform: none !important;
+  white-space: nowrap;
+  color: var(--ls-ink) !important;
+  text-decoration: none !important;
+  background: var(--ls-pill) !important;
+  border: 1px solid var(--ls-line) !important;
+  border-radius: 999px !important;
+  padding: 0.5rem 0.85rem 0.46rem !important;
+  margin: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform: none !important;
+  transition: border-color .2s, background .2s;
+  --dot: var(--ls-lav);
+}
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door)::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  background: var(--dot);
+  box-shadow: 0 0 8px var(--dot);
+}
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door)[href$="01-atoms.html"],
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door)[href*="#elementViewerHost"] { --dot: #b6f26b; }
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door)[href$="02-bonds.html"] { --dot: var(--ls-cyan); }
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door)[href$="03-shape.html"] { --dot: #ff8fc4; }
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door)[href$="04-molecules.html"] { --dot: var(--ls-ink); }
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door)[href$="05-ethanol.html"] { --dot: #ffc58a; }
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door)[href$="06-reactions.html"] { --dot: var(--ls-lav); }
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door)[href$="07-acids.html"] { --dot: var(--ls-coral); }
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door)[href="../"],
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door)[href="../index.html"],
+html[data-lab="atoms"] body header.top > a.back[href="../index.html"] { --dot: var(--ls-lav); }
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door):hover,
+html[data-lab="atoms"] body header.top > a.back:hover {
+  border-color: var(--ls-lav) !important;
+  background: rgba(32, 38, 78, 0.9) !important;
+}
+html[data-lab="atoms"] body :is(header.mast nav a, .nav a, .lesson-list a, .lesson-door)[aria-current="page"] {
+  border-color: rgba(94, 231, 240, 0.7) !important;
+  background: rgba(94, 231, 240, 0.10) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(94, 231, 240, 0.18);
+}
+html[data-lab="atoms"] body header.top > a.back { color: var(--ls-soft) !important; }
+
+/* —— headings and text —— */
+html[data-lab="atoms"] body :is(h1, h2, h3, .mega) { color: var(--ls-ink); }
+html[data-lab="atoms"] body h1 .hot { color: var(--ls-lav) !important; }
+html[data-lab="atoms"] body .kicker,
+html[data-lab="atoms"] body .tag { color: var(--ls-cyan) !important; }
+html[data-lab="atoms"] body :is(.lede, .def, .copy p, .body p, .lesson p) { color: var(--ls-soft); }
+html[data-lab="atoms"] body .num { color: var(--ls-lav); }
+html[data-lab="atoms"] body .mega span { color: var(--ls-ink) !important; -webkit-text-stroke: 0 !important; }
+html[data-lab="atoms"] body .mega span:nth-child(2) { color: var(--ls-lav) !important; }
+html[data-lab="atoms"] body .mega span:nth-child(3) { color: var(--ls-ink) !important; }
+
+/* table of contents: quiet glass rows */
+html[data-lab="atoms"] body .toc li { border-bottom: 1px solid var(--ls-hair) !important; }
+html[data-lab="atoms"] body .toc a { color: var(--ls-ink) !important; }
+html[data-lab="atoms"] body .toc a span { color: var(--ls-lav) !important; }
+html[data-lab="atoms"] body .toc a:hover, html[data-lab="atoms"] body .toc a:focus-visible { color: var(--ls-cyan) !important; }
+
+/* inline links: cyan, no yellow underline */
+html[data-lab="atoms"] body :is(main, .lesson, .primer, .list, .sources, .check, .hud) a {
+  color: var(--ls-cyan) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(94, 231, 240, 0.45) !important;
+}
+html[data-lab="atoms"] body .mol, html[data-lab="atoms"] body a.mol { border-bottom-color: transparent !important; }
+
+/* —— 04 molecules gallery —— */
+html[data-lab="atoms"] body .group h2 { background: rgba(11, 16, 38, 0.88) !important; color: var(--ls-ink) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html[data-lab="atoms"] body .group h2 .idx, html[data-lab="atoms"] body .group h2 .count { color: var(--ls-lav) !important; }
+html[data-lab="atoms"] body .kind { color: var(--ls-cyan) !important; }
+html[data-lab="atoms"] body .mol[aria-current="true"] { border-left-color: var(--ls-cyan) !important; background: rgba(94, 231, 240, 0.06) !important; }
+html[data-lab="atoms"] body .mol[aria-current="true"] .who { color: var(--ls-cyan) !important; }
+html[data-lab="atoms"] body .mol:hover { border-left-color: rgba(94, 231, 240, 0.5) !important; }
+html[data-lab="atoms"] body details summary { color: var(--ls-ink); }
+html[data-lab="atoms"] body details summary::marker { color: var(--ls-lav); }
+html[data-lab="atoms"] body .hold { color: var(--ls-lav) !important; }
+html[data-lab="atoms"] body .mast .num { color: var(--ls-ink); }
+
+/* —— 05 ethanol —— */
+html[data-lab="atoms"] body .hud {
+  background: var(--ls-glass) !important;
+  border: 1px solid var(--ls-line) !important;
+  border-radius: 16px;
+  box-shadow: 0 22px 44px -28px #000, inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+html[data-lab="atoms"] body .hud h2 { color: var(--ls-ink) !important; }
+html[data-lab="atoms"] body .lesson .kicker, html[data-lab="atoms"] body .lesson .who { color: var(--ls-cyan) !important; }
+html[data-lab="atoms"] body .floor-lab b { color: rgba(185, 166, 255, 0.16) !important; }
+html[data-lab="atoms"] body .corners i { border-color: rgba(185, 166, 255, 0.35) !important; }
+
+/* —— stages: glass frame around the existing 3D canvas (canvas itself untouched) —— */
+html[data-lab="atoms"] body .stage {
+  border: 1px solid var(--ls-line) !important;
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html[data-lab="atoms"] body .stage .tick { border-color: rgba(185, 166, 255, 0.45) !important; }
+
+/* step buttons */
+html[data-lab="atoms"] body .steps button {
+  border-radius: 999px !important;
+  border: 1px solid var(--ls-line) !important;
+  background: var(--ls-pill) !important;
+  color: var(--ls-ink) !important;
+}
+html[data-lab="atoms"] body .steps button[aria-pressed="true"] {
+  background: rgba(94, 231, 240, 0.16) !important;
+  border-color: rgba(94, 231, 240, 0.75) !important;
+  color: var(--ls-ink) !important;
+}
+html[data-lab="atoms"] body .coef button {
+  border-radius: 10px;
+  border-color: var(--ls-line) !important;
+  background: var(--ls-pill) !important;
+  color: var(--ls-ink) !important;
+}
+
+/* cards */
+html[data-lab="atoms"] body .shape-card {
+  background: var(--ls-glass);
+  border: 1px solid var(--ls-line) !important;
+  border-radius: 16px;
+  margin: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html[data-lab="atoms"] body .shape-card .ang { color: var(--ls-coral) !important; }
+html[data-lab="atoms"] body .types article {
+  background: var(--ls-glass);
+  border: 1px solid var(--ls-line) !important;
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+html[data-lab="atoms"] body .types .who { color: var(--ls-cyan) !important; }
+
+/* "In the real world": glass panel instead of the flat coral band */
+html[data-lab="atoms"] body .real {
+  background: var(--ls-glass) !important;
+  color: var(--ls-ink) !important;
+  border-top: 1px solid var(--ls-line);
+  border-bottom: 1px solid var(--ls-line);
+}
+html[data-lab="atoms"] body .real .kicker { color: var(--ls-cyan) !important; }
+html[data-lab="atoms"] body .real h2 { color: var(--ls-ink) !important; }
+html[data-lab="atoms"] body .real .uses li { border-top-color: var(--ls-hair) !important; }
+html[data-lab="atoms"] body .real .uses .who { color: var(--ls-lav) !important; }
+html[data-lab="atoms"] body .real .uses .what { color: var(--ls-soft) !important; }
+html[data-lab="atoms"] body .real .uses .bond { color: var(--ls-dim) !important; }
+
+html[data-lab="atoms"] body .sts-foot {
+  color: var(--ls-dim) !important;
+  border-top: 1px solid var(--ls-hair);
+  background: transparent !important;
+}
+html[data-lab="atoms"] body .sts-foot a { color: var(--ls-soft) !important; }
+
+/* leftover lime accents in page chrome */
+html[data-lab="atoms"] body .atom-panel { border-top-color: rgba(185, 166, 255, 0.35) !important; }
+html[data-lab="atoms"] body .guide a,
+html[data-lab="atoms"] body .guide .who,
+html[data-lab="atoms"] body .guide .kicker,
+html[data-lab="atoms"] body p.depth { color: var(--ls-cyan) !important; }
+html[data-lab="atoms"] body p.depth { border-color: rgba(94, 231, 240, 0.45) !important; }
+html[data-lab="atoms"] body .mol .who,
+html[data-lab="atoms"] body .door .who,
+html[data-lab="atoms"] body .primer .who,
+html[data-lab="atoms"] body .meta b,
+html[data-lab="atoms"] body .card b { color: var(--ls-soft) !important; }
+html[data-lab="atoms"] body .mol[aria-current="true"] .who { color: var(--ls-cyan) !important; }
+html[data-lab="atoms"] body td.bal { color: var(--ls-cyan) !important; }
+html[data-lab="atoms"] body .guide a, html[data-lab="atoms"] body p.more a { border-bottom-color: rgba(94, 231, 240, 0.45) !important; }
