@@ -1,135 +1,470 @@
-// Magnetism view for element-viewer-dark-glass.html.
-// Kept in its own module so it can be swapped cleanly: Particle will rebuild the Magnetism mode separately.
+// Magnetism view for element-viewer-dark-glass.html (Particle rebuild).
 // The viewer calls createMagnetism(ctx) once and uses the returned makeMagnet(parent) through factories.magnet.
 // ctx must provide: THREE, RoundedBoxGeometry, TAU, PI, vec, mix, ramp, random, gaussian, direction,
 //   physical, mesh, group, instances, place, contact, chips, $, families,
 //   element(), fieldStrength(), polarity(), compact(), setAnchors(list).
 export function createMagnetism(ctx){
-const {THREE,RoundedBoxGeometry,TAU,PI,vec,mix,ramp,random,gaussian,direction,physical,mesh,group,instances,place,contact,chips,$}=ctx;
-const families=ctx.families;
-
-function fieldVector(point){
- const north=vec(1.16,0,0),south=vec(-1.16,0,0);
- const first=point.clone().sub(north),second=point.clone().sub(south);
- return first.multiplyScalar(1/Math.pow(Math.max(.13,first.length()),3))
-  .addScaledVector(second,-1/Math.pow(Math.max(.13,second.length()),3)).normalize();
-}
+const {THREE,RoundedBoxGeometry,TAU,PI,vec,mix,random,direction,physical,mesh,group,instances,place,contact,chips,$}=ctx;
 function makeMagnet(parent){
- const response={ferro:1,antiferro:.15,para:.1,dia:.035,unknown:0}[ctx.element().magnetic]??0;
- const description={ferro:"Ferromagnetic",antiferro:"Antiferromagnetic",
-  para:"Paramagnetic",dia:"Diamagnetic",unknown:"Unknown"}[ctx.element().magnetic]||"Unknown";
- const assembly=group(parent);assembly.rotation.set(-.12,.18,.10);
- const bodyMat=physical(0x8397b4,.83,.29,{clearcoat:.25});
- const body=mesh(assembly,new RoundedBoxGeometry(2.42,.72,.78,6,.15),bodyMat);
- const endMats=[physical(0xfa7e83,.25,.23),physical(0x66d6e5,.23,.2)];
- const endCaps=[];
- for(const side of [-1,1]){
-  const end=mesh(assembly,new RoundedBoxGeometry(.42,.745,.805,6,.13),endMats[side>0?0:1]);
-  end.position.x=side*1.1;endCaps.push(end);
-  const seam=mesh(assembly,new RoundedBoxGeometry(.045,.748,.806,3,.017),physical(0xb7c7da,.88,.2));
-  seam.position.x=side*.92;
- }
- const stripe=mesh(assembly,new RoundedBoxGeometry(1.53,.027,.16,3,.012),
-  physical(families[ctx.element().cat][0],.45,.26));
- stripe.position.y=.362;
- const axis=vec(0,1,0),quaternion=new THREE.Quaternion();
- const filings=[],filingCount=ctx.compact()?900:1500;
- const filingMaterial=physical(0xa8b6ca,.86,.29,{clearcoat:.14});
- const filingBatch=instances(assembly,new RoundedBoxGeometry(1,1,1,2,.29),filingMaterial,filingCount);
- const clumps=Array.from({length:48},(_,index)=>{
-  const side=index%2?1:-1;
-  const angle=random()*TAU;
-  const rad=.24+random()*.55;
-  const center=vec(side*(1.3+random()*.6),Math.cos(angle)*rad,Math.sin(angle)*rad);
-  return {center,axis:fieldVector(center),spread:.055+random()*.15,side};
- });
- for(let index=0;index<filingCount;index++){
-  const clump=clumps[Math.floor(random()*clumps.length)];
-  const position=clump.center.clone().addScaledVector(clump.axis,gaussian()*.22);
-  position.x+=gaussian()*clump.spread;
-  position.y+=gaussian()*clump.spread;
-  position.z+=gaussian()*clump.spread;
-  if(Math.abs(position.x)<1.35&&Math.abs(position.y)<.44&&Math.abs(position.z)<.47)
-   position.x=clump.side*(1.35+random()*.19);
-  const resting=vec(position.x+gaussian()*.37,-.83+random()*.12,position.z+gaussian()*.35);
-  const initial=direction();initial.y*=.13;initial.normalize();
-  const field=fieldVector(position).addScaledVector(direction(),.17).normalize();
-  filings.push({position,resting,initial,field,length:.062+random()*.135,
-   width:.012+random()*.018,phase:random()*TAU,threshold:random()});
-  const shade=.46+random()*.5;
-  filingBatch.setColorAt(index,new THREE.Color(shade*.85,shade*.93,shade));
- }
- const arcs=[];
- for(let index=0;index<25;index++){
-  const angle=index*2.39996;
-  const radius=.64+Math.pow((index+.5)/25,.83)*1.5;
-  const points=[];
-  for(let step=0;step<=64;step++){
-   const fraction=step/64,theta=PI*fraction;
-   const x=1.22*Math.cos(theta)+.58*radius*Math.sin(2*theta);
-   const radial=.25+radius*Math.sin(theta);
-   points.push(vec(x,Math.cos(angle)*radial,Math.sin(angle)*radial));
+  /* ============================================================ *
+   *  "Inside the Atom" — MAGNETISM mode
+   *  Two modelled pole pieces, an element sample in the gap,
+   *  and a picture that changes with element.magnetic.
+   * ============================================================ */
+
+  const CORAL_C=0xff8f8b,CYAN_C=0x6fe3ee,LAV_C=0xbca8f0;
+  const CORAL_S="#ff9a95",CYAN_S="#7be9f1",LAV_S="#c6afff";
+  const FONT='"Inter",system-ui,-apple-system,"Segoe UI",sans-serif';
+
+  const KNOWN=["ferro","antiferro","para","dia"];
+  const mode=(ctx.element()&&KNOWN.indexOf(ctx.element().magnetic)>=0)?ctx.element().magnetic:"unknown";
+  const elName=(ctx.element()&&ctx.element().name)||"This element";
+  const elSym=(ctx.element()&&ctx.element().sym)||"?";
+  const PX=2.04,FACE=1.24;
+
+  const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+  const smooth=(e0,e1,x)=>{const t=clamp((x-e0)/(e1-e0),0,1);return t*t*(3-2*t);};
+
+  const response={ferro:1,antiferro:.16,para:.52,dia:.36,unknown:0}[mode];
+  const alignMax={ferro:1,antiferro:1,para:.34,dia:.30,unknown:0}[mode];
+  const driftOf ={ferro:.16,antiferro:.015,para:.135,dia:-.11,unknown:0}[mode];
+  const glowOf  ={ferro:1,antiferro:.02,para:.20,dia:.02,unknown:0}[mode];
+
+  /* ---------------------- canvas text ---------------------- */
+  function canvasTex(draw,w,h){
+    const c=document.createElement("canvas");
+    c.width=w;c.height=h;
+    const g=c.getContext("2d");
+    g.clearRect(0,0,w,h);
+    draw(g,w,h);
+    const tex=new THREE.CanvasTexture(c);
+    tex.colorSpace=THREE.SRGBColorSpace;
+    tex.anisotropy=4;
+    tex.needsUpdate=true;
+    return tex;
   }
-  const geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),72,.008,6,false);
-  const material=new THREE.ShaderMaterial({
-   uniforms:{strength:{value:1},distanceFade:{value:Math.exp(-radius*.76)},sign:{value:1},time:{value:0}},
-   vertexShader:`varying vec2 vUV;void main(){vUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-   fragmentShader:`varying vec2 vUV;uniform float strength,distanceFade,sign,time;
-    void main(){
-     float t=sign>0.?vUV.x:1.-vUV.x;
-     vec3 tint=mix(vec3(1.,.36,.39),vec3(.21,.84,.94),smoothstep(0.,1.,t));
-     float pulse=.72+.28*pow(.5+.5*cos(18.85*t-time*2.2),5.);
-     float edge=.32+.68*pow(abs(2.*t-1.),1.7);
-     gl_FragColor=vec4(tint,strength*distanceFade*pulse*edge);
-    }`,
-   transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
+  /* one big letter, "pole" beneath — clearly readable on a 4:3 plate */
+  function poleTex(letter,color){
+    return canvasTex(function(g,w,h){
+      g.textAlign="center";g.textBaseline="middle";
+      g.fillStyle=color;
+      g.font="700 "+Math.round(h*0.46)+"px "+FONT;
+      g.fillText(letter,w*0.5,h*0.36);
+      g.globalAlpha=.88;
+      g.font="600 "+Math.round(h*0.17)+"px "+FONT;
+      g.fillText("pole",w*0.5,h*0.74);
+    },512,384);
+  }
+  /* large crisp element symbol, small label beneath */
+  function symbolTex(sym){
+    return canvasTex(function(g,w,h){
+      g.textAlign="center";g.textBaseline="middle";
+      g.fillStyle="#eef3ff";
+      g.font="700 "+Math.round(h*0.50)+"px "+FONT;
+      g.fillText(sym,w*0.5,h*0.38);
+      g.globalAlpha=.62;
+      g.fillStyle="#9fb0cd";
+      g.font="500 "+Math.round(h*0.145)+"px "+FONT;
+      g.fillText("sample",w*0.5,h*0.82);
+    },512,320);
+  }
+  function noteTex(title,l1,l2){
+    return canvasTex(function(g,w,h){
+      g.textAlign="center";g.textBaseline="middle";
+      g.fillStyle="#eaf1ff";
+      g.font="600 "+Math.round(h*0.22)+"px "+FONT;
+      g.fillText(title,w*0.5,h*0.24);
+      g.fillStyle="#a9bce0";
+      g.font="500 "+Math.round(h*0.145)+"px "+FONT;
+      g.fillText(l1,w*0.5,h*0.55);
+      g.fillText(l2,w*0.5,h*0.80);
+    },1024,420);
+  }
+
+  /* ---------------------- materials ---------------------- */
+  const steel    =physical(0x8d9bb4,.86,.34,{clearcoat:.3});
+  const darkSteel=physical(0x66748f,.92,.44,{clearcoat:.16});
+  const glass    =physical(0x0c1233,.18,.22,{clearcoat:1,clearcoatRoughness:.06,transparent:true,opacity:.95});
+  const faceCoral=physical(CORAL_C,.30,.20,{clearcoat:.9,clearcoatRoughness:.10,emissive:new THREE.Color(CORAL_C),emissiveIntensity:.15});
+  const faceCyan =physical(CYAN_C ,.30,.20,{clearcoat:.9,clearcoatRoughness:.10,emissive:new THREE.Color(CYAN_C ),emissiveIntensity:.15});
+
+  /* ---------------------- pole pieces ---------------------- */
+  const poles=[];
+  for(const side of [-1,1]){
+    const g=group(parent);
+
+    const body=mesh(g,new RoundedBoxGeometry(.64,1.02,.92,5,.10),steel);
+    body.position.x=side*PX;
+
+    const flange=mesh(g,new THREE.CylinderGeometry(.45,.45,.14,44),darkSteel);
+    flange.rotation.z=PI/2;
+    flange.position.x=side*(PX-.37);
+
+    const shoe=mesh(g,new THREE.CylinderGeometry(.30,.37,.34,44,1),steel);
+    shoe.rotation.z=side*PI/2;
+    shoe.position.x=side*(FACE+.17);
+
+    const cap=mesh(g,new THREE.CylinderGeometry(.303,.303,.07,44),faceCoral);
+    cap.rotation.z=side*PI/2;
+    cap.position.x=side*(FACE+.015);
+
+    const ring=mesh(g,new THREE.TorusGeometry(.318,.026,10,44),faceCyan);
+    ring.rotation.y=PI/2;
+    ring.position.x=side*(FACE+.045);
+
+    for(let i=0;i<4;i++){
+      const bolt=mesh(g,new THREE.CylinderGeometry(.036,.036,.04,6),darkSteel);
+      bolt.rotation.x=PI/2;
+      bolt.position.set(side*PX+((i%2)?.19:-.19),(i<2?.32:-.32),.455);
+    }
+    poles.push({g,cap,ring});
+  }
+
+  /* ---------------------- pole labels ---------------------- *
+   *  A plate well in front of the pole (z=0.60 > pole front
+   *  0.46) so the letter is never hidden behind the pole face. */
+  const texN=poleTex("N",CORAL_S), texS=poleTex("S",CYAN_S);
+  const labelGroups=[];
+  for(const side of [-1,1]){
+    const g=group(parent);
+    mesh(g,new RoundedBoxGeometry(.74,.56,.05,4,.06),glass);
+    const pN=mesh(g,new THREE.PlaneGeometry(.66,.495),
+      new THREE.MeshBasicMaterial({map:texN,transparent:true,depthWrite:false}));
+    const pS=mesh(g,new THREE.PlaneGeometry(.66,.495),
+      new THREE.MeshBasicMaterial({map:texS,transparent:true,depthWrite:false}));
+    pN.position.z=.032; pS.position.z=.032;
+    g.position.set(side*PX,.04,.60);
+    pS.visible=false;
+    labelGroups.push({pN,pS});
+  }
+
+  /* ---------------------- plinth + sample ---------------------- */
+  const plinth=mesh(parent,new RoundedBoxGeometry(5.2,.14,2.0,4,.06),glass);
+  plinth.position.y=-.58;
+
+  const post=mesh(parent,new THREE.CylinderGeometry(.05,.065,.20,16),steel);
+  post.position.y=-.42;
+
+  contact(parent,-.665,6.4,3.2);
+
+  /* clearer glass for the ordered samples so the arrows read */
+  const sampleOpacity={ferro:.20,antiferro:.20,para:.30,dia:.28,unknown:.12}[mode];
+
+  const sampleRoot=group(parent);
+  const sampleMat=physical(0xdfe8fa,.06,.20,{
+    transparent:true,opacity:sampleOpacity,
+    clearcoat:1,clearcoatRoughness:.05,side:THREE.DoubleSide,
+    depthWrite:false,envMapIntensity:1.15
   });
-  mesh(assembly,geometry,material);arcs.push(material);
- }
- const shadow=contact(parent,-1.02,6,3.2);
- const position=vec(),alignment=vec(),size=vec();
- let fieldNow=ctx.fieldStrength(),signNow=ctx.polarity();
- ctx.setAnchors([vec(-1.26,.25,.1),vec(1.26,.25,.1),vec(-1.63,-.6,.4)]);
- function magnetChips(){
-  chips([["Applied pole",ctx.polarity()>0?"S":"N",ctx.polarity()>0?"#74e7ef":"#ff9692"],
-   ["Applied pole",ctx.polarity()>0?"N":"S",ctx.polarity()>0?"#ff9692":"#74e7ef"],
-   ["Response",({ferro:"Strong",antiferro:"Opposed",para:"Weak +",dia:"Weak −",unknown:"Unknown"})[ctx.element().magnetic]||"Unknown","#c6afff"]]);
- }
- magnetChips();
- $("explanation").textContent=`${description}. `+({
-  ferro:"The sample can develop a strong magnetization. Iron filings trace the combined field.",
-  antiferro:"Opposing magnetic moments largely cancel. The filings mainly trace the applied field.",
-  para:"The sample weakly reinforces an applied field. The filings themselves are iron.",
-  dia:"The sample weakly opposes an applied field. The filings mainly show the external field.",
-  unknown:"The sample response is unavailable. Only the applied field is illustrated."
- }[ctx.element().magnetic]||"The applied field is illustrated.")+" Pole colors mark the external field, not permanent poles of every element.";
- return (time,dt,pose)=>{
-  fieldNow=pose?ctx.fieldStrength():mix(fieldNow,ctx.fieldStrength(),1-Math.exp(-dt*5));
-  signNow=pose?ctx.polarity():mix(signNow,ctx.polarity(),1-Math.exp(-dt*5));
-  const effective=fieldNow*(.54+.46*response);
-  const flipAmount=Math.abs(signNow);
-  endCaps[0].material=signNow>0?endMats[1]:endMats[0];
-  endCaps[1].material=signNow>0?endMats[0]:endMats[1];
-  endMats.forEach(material=>{
-   material.emissive.copy(material.color);material.emissiveIntensity=.12*fieldNow;
+  const crystal=mesh(sampleRoot,new THREE.CylinderGeometry(.34,.42,.64,6,1),sampleMat);
+  crystal.rotation.y=PI/6;
+  crystal.renderOrder=4;
+
+  const coreColor={ferro:CYAN_C,antiferro:LAV_C,para:LAV_C,dia:CORAL_C,unknown:LAV_C}[mode];
+  const coreMat=physical(coreColor,.15,.4,{
+    transparent:true,opacity:mode==="unknown"?.05:.10,depthWrite:false,
+    emissive:new THREE.Color(coreColor),emissiveIntensity:.6
   });
-  for(let index=0;index<filings.length;index++){
-   const item=filings[index];
-   const amount=ramp(effective*flipAmount,item.threshold*.49,item.threshold*.49+.36);
-   position.copy(item.resting).lerp(item.position,amount);
-   position.y+=.012*amount*Math.sin(item.phase+time*1.6);
-   alignment.copy(item.initial).lerp(item.field,amount).normalize();
-   quaternion.setFromUnitVectors(axis,alignment);
-   size.set(item.width,item.length,item.width*.68);
-   place(filingBatch,index,position,size,quaternion);
+  const core=mesh(sampleRoot,new THREE.CylinderGeometry(.21,.25,.56,6,1),coreMat);
+  core.rotation.y=PI/6; core.renderOrder=3;
+
+  /* specimen tag — big, crisp, clearly in front of the sample */
+  const tag=group(sampleRoot);
+  mesh(tag,new RoundedBoxGeometry(.60,.38,.05,4,.05),glass);
+  const tagText=mesh(tag,new THREE.PlaneGeometry(.54,.3375),
+    new THREE.MeshBasicMaterial({map:symbolTex(elSym),transparent:true,depthWrite:false}));
+  tagText.position.z=.032;
+  tag.position.set(0,-.40,.62);
+
+  /* induced-pole glows */
+  const glowMatC=physical(CYAN_C,.1,.3,{emissive:new THREE.Color(CYAN_C),emissiveIntensity:0,transparent:true,opacity:0,depthWrite:false});
+  const glowMatR=physical(CORAL_C,.1,.3,{emissive:new THREE.Color(CORAL_C),emissiveIntensity:0,transparent:true,opacity:0,depthWrite:false});
+  const glowGeo=new THREE.SphereGeometry(1,16,12);
+  const glowCyan=mesh(sampleRoot,glowGeo,glowMatC);
+  const glowCoral=mesh(sampleRoot,glowGeo,glowMatR);
+  glowCyan.scale.set(.13,.27,.22); glowCoral.scale.set(.13,.27,.22);
+  glowCyan.visible=false; glowCoral.visible=false;
+
+  /* ---------------------- interior domains / spins ---------------------- *
+   *  Bigger, brighter arrows. Rows alternate (parity from iy) so the
+   *  antiferromagnetic pattern is unmistakable. Rendered above the
+   *  glass (renderOrder 6) so they are never buried in haze.            */
+  const domPts=[];
+  for(let ix=0;ix<4;ix++)for(let iy=0;iy<3;iy++)for(let iz=0;iz<2;iz++){
+    domPts.push({
+      p:vec((ix/3-.5)*.44,(iy/2-.5)*.38,(iz-.5)*.28),
+      disorder:direction(),
+      parity:iy%2
+    });
   }
-  filingBatch.instanceMatrix.needsUpdate=true;
-  for(const material of arcs){
-   material.uniforms.strength.value=effective*flipAmount*1.65;
-   material.uniforms.sign.value=signNow;material.uniforms.time.value=time;
+  const domMat=physical(0xd8c9ff,.20,.32,{clearcoat:.4,emissive:new THREE.Color(0xd8c9ff),emissiveIntensity:.6});
+  const domShaft=instances(sampleRoot,new THREE.BoxGeometry(.030,.14,.030),domMat,domPts.length);
+  const domHead =instances(sampleRoot,new THREE.ConeGeometry(.058,.105,6),domMat,domPts.length);
+  domShaft.renderOrder=6; domHead.renderOrder=6;
+
+  /* ---------------------- field lines ---------------------- */
+  const lineMat=new THREE.ShaderMaterial({
+    uniforms:{
+      dirn:{value:1},time:{value:0},strength:{value:1},
+      colA:{value:new THREE.Color(CORAL_C)},
+      colB:{value:new THREE.Color(CYAN_C)}
+    },
+    vertexShader:`
+      varying vec2 vUV;
+      void main(){ vUV=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }
+    `,
+    fragmentShader:`
+      varying vec2 vUV;
+      uniform float dirn,time,strength;
+      uniform vec3 colA,colB;
+      void main(){
+        float t = vUV.x;
+        float tf = dirn>0.0 ? t : 1.0-t;
+        vec3 tint = mix(colA,colB,smoothstep(0.0,1.0,tf));
+        float pulse = 0.72+0.28*pow(0.5+0.5*cos(26.0*tf-time*2.4),6.0);
+        float ends = smoothstep(0.0,0.10,t)*smoothstep(0.0,0.10,1.0-t);
+        gl_FragColor = vec4(tint, strength*pulse*ends*0.62);
+      }
+    `,
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
+  });
+
+  const lineGroup=group(parent);
+  const arrowMat=new THREE.MeshBasicMaterial({
+    transparent:true,depthWrite:false,
+    blending:THREE.AdditiveBlending,toneMapped:false
+  });
+  const maxArrows=(ctx.compact()?8:9)*(ctx.compact()?3:4)*3;
+  const arrowBatch=instances(parent,new THREE.ConeGeometry(.038,.105,6),arrowMat,maxArrows);
+
+  const arrowData=[];
+  (function buildLines(){
+    if(mode==="unknown"){ arrowBatch.count=0; return; }
+    const az=ctx.compact()?8:9;
+    const radii=ctx.compact()?[.22,.52,.82]:[.16,.39,.63,.87];
+    const SEG=ctx.compact()?34:44;
+    for(let a=0;a<az;a++){
+      const phi=a/az*TAU+0.24;
+      for(let r=0;r<radii.length;r++){
+        const R=radii[r], pts=[];
+        for(let i=0;i<=SEG;i++){
+          const t=i/SEG;
+          const x=-FACE+0.03+(2*FACE-0.06)*t;
+          const pinch=Math.exp(-(x*x)/(0.62*0.62));
+          let rad=R*Math.pow(Math.sin(PI*t),0.85);
+          if(mode==="ferro")      rad*=(1-0.80*pinch);
+          else if(mode==="para")  rad*=(1-0.70*pinch);   /* clearly bends inward, still < ferro */
+          else if(mode==="dia")   rad*=(1+0.92*pinch);
+          else if(mode==="antiferro") rad*=0.42*(1-0.22*pinch);
+          pts.push(vec(x,Math.cos(phi)*rad,Math.sin(phi)*rad));
+        }
+        const curve=new THREE.CatmullRomCurve3(pts);
+        mesh(lineGroup,new THREE.TubeGeometry(curve,SEG,0.0075,5,false),lineMat);
+        const n=3;
+        for(let k=0;k<n;k++){
+          const t=(k+0.5)/n;
+          arrowData.push({
+            p:curve.getPointAt(t),
+            tan:curve.getTangentAt(t).normalize(),
+            t:t
+          });
+        }
+      }
+    }
+    arrowBatch.count=arrowData.length;
+  })();
+
+  /* ---------------------- iron filings ---------------------- */
+  const filingCount=ctx.compact()?200:440;
+  const filingMat=physical(0x9db0c8,.8,.35,{clearcoat:.2});
+  const filingBatch=instances(parent,new THREE.BoxGeometry(1,1,1),filingMat,filingCount);
+  filingBatch.visible=(mode!=="unknown");
+
+  const spikes=[];
+  for(let i=0;i<9;i++){
+    const s=i%2?1:-1;
+    spikes.push(vec(s,(random()-.5)*1.6,(random()-.5)*1.6).normalize());
   }
- };
+  const filings=[];
+  for(let i=0;i<filingCount;i++){
+    const rest=vec((random()-.5)*4.4,-.505+random()*.014,(random()-.5)*1.5);
+    const sp=spikes[Math.floor(random()*spikes.length)];
+    const dist=.46+Math.pow(random(),1.6)*.40;
+    const attach=vec(sp.x*dist,sp.y*dist*.8,sp.z*dist*.8).addScaledVector(direction(),.035);
+    filings.push({
+      rest,attach,spin:direction(),phase:random()*TAU,thr:random(),
+      len:.05+random()*.07,wid:.012+random()*.012
+    });
+    const shade=.48+random()*.46;
+    filingBatch.setColorAt(i,new THREE.Color(shade*.86,shade*.92,shade));
+  }
+
+  /* ---------------------- unknown plaque ---------------------- */
+  if(mode==="unknown"){
+    const pg=group(parent);
+    mesh(pg,new RoundedBoxGeometry(2.08,.90,.05,4,.06),glass);
+    const txt=mesh(pg,new THREE.PlaneGeometry(1.98,.812),
+      new THREE.MeshBasicMaterial({
+        map:noteTex(elName+" ("+elSym+")",
+                     "exists for only a moment,",
+                     "or is too rare to be measured."),
+        transparent:true,depthWrite:false
+      }));
+    txt.position.z=.032;
+    pg.position.set(0,.82,.30);
+  }
+
+  /* ---------------------- anchors / chips / caption ---------------------- */
+  ctx.setAnchors([vec(-PX,.02,.60),vec(0,.0,.55),vec(PX,.02,.60)]);
+
+  const plainWord={
+    ferro:"strongly magnetic",
+    antiferro:"opposing spins cancel",
+    para:"weakly attracted",
+    dia:"weakly repelled",
+    unknown:"not measured"
+  }[mode];
+
+  function chipSet(){
+    chips([
+      ["Left pole",ctx.polarity()>0?"N":"S",ctx.polarity()>0?"#ff9692":"#7be9f1"],
+      ["Sample",elSym+" · "+plainWord,"#c6afff"],
+      ["Right pole",ctx.polarity()>0?"S":"N",ctx.polarity()>0?"#7be9f1":"#ff9692"]
+    ]);
+  }
+  chipSet();
+
+  $("explanation").textContent={
+    ferro:elName+" is pulled strongly toward the magnet. Its tiny magnetic regions line up and it becomes a magnet itself.",
+    para:elName+" is pulled toward the magnet, but only weakly.",
+    dia:elName+" is pushed away slightly. Its electrons resist the magnet's field.",
+    antiferro:"Inside "+elName+", neighboring magnetic atoms point opposite ways and cancel out, so it barely reacts.",
+    unknown:elName+" exists for only a moment, or is too rare, so its magnetism has never been measured."
+  }[mode];
+
+  /* ---------------------- update ---------------------- */
+  let fieldNow=ctx.fieldStrength(), signNow=ctx.polarity(), lastPolarity=ctx.polarity(), sampleX=0;
+  const q=new THREE.Quaternion(), up=vec(0,1,0);
+  const tmpA=vec(), target=vec(), align=vec();
+  const cr=((CORAL_C>>16)&255)/255, cg=((CORAL_C>>8)&255)/255, cb=(CORAL_C&255)/255;
+  const dr=((CYAN_C>>16)&255)/255, dg=((CYAN_C>>8)&255)/255, db=(CYAN_C&255)/255;
+
+  return function update(time,dt,pose){
+    const step=Math.min(dt>0?dt:0,0.1);
+    const k=pose?1:1-Math.exp(-step*7);
+    fieldNow+=(ctx.fieldStrength()-fieldNow)*k;
+    signNow+=(ctx.polarity()-signNow)*k;
+
+    const f=clamp(fieldNow,0,1);
+    const dirSign=ctx.polarity()>0?1:-1;      // field runs +x when the left pole is N
+    const effective=f*response;
+    const dim=(mode==="unknown")?.45:1;
+
+    if(lastPolarity!==ctx.polarity()){ lastPolarity=ctx.polarity(); chipSet(); }
+
+    /* pole labels & enamel faces */
+    labelGroups[0].pN.visible=ctx.polarity()>0; labelGroups[0].pS.visible=ctx.polarity()<0;
+    labelGroups[1].pN.visible=ctx.polarity()<0; labelGroups[1].pS.visible=ctx.polarity()>0;
+    poles[0].cap.material = ctx.polarity()>0?faceCoral:faceCyan;
+    poles[1].cap.material = ctx.polarity()>0?faceCyan:faceCoral;
+    const glowI=(.10+.6*f)*dim;
+    faceCoral.emissiveIntensity=glowI;
+    faceCyan.emissiveIntensity=glowI;
+
+    /* field lines */
+    lineMat.uniforms.dirn.value=signNow>=0?1:-1;
+    lineMat.uniforms.time.value=pose?0:time;
+    lineMat.uniforms.strength.value=(mode==="unknown")?0:f*(.7+.5*Math.min(1,response*.9));
+
+    /* arrowheads */
+    for(let i=0;i<arrowData.length;i++){
+      const d=arrowData[i];
+      tmpA.copy(d.tan).multiplyScalar(dirSign);
+      q.setFromUnitVectors(up,tmpA);
+      place(arrowBatch,i,d.p,1,q);
+      const tf=dirSign>0?d.t:1-d.t;
+      const m=smooth(0,1,tf);
+      arrowBatch.setColorAt(i,new THREE.Color(
+        cr+(dr-cr)*m, cg+(dg-cg)*m, cb+(db-cb)*m
+      ));
+    }
+    if(arrowData.length){
+      arrowBatch.instanceMatrix.needsUpdate=true;
+      if(arrowBatch.instanceColor) arrowBatch.instanceColor.needsUpdate=true;
+    }
+    arrowMat.opacity=(mode==="unknown")?0:clamp(f*1.1,0,1);
+    arrowBatch.visible=(mode!=="unknown"&&f>0.01);
+
+    /* sample drift */
+    const targetX=-dirSign*driftOf*f;
+    sampleX+=(targetX-sampleX)*(pose?1:1-Math.exp(-step*4.5));
+    sampleRoot.position.x=sampleX;
+
+    /* induced pole glow */
+    const endGlow=glowOf*f;
+    glowCyan.position.x=-dirSign*.40;
+    glowCoral.position.x= dirSign*.40;
+    glowMatC.emissiveIntensity=endGlow*1.8;
+    glowMatR.emissiveIntensity=endGlow*1.8;
+    glowMatC.opacity=Math.min(.95,endGlow);
+    glowMatR.opacity=Math.min(.95,endGlow);
+    glowCyan.visible=glowCoral.visible=endGlow>0.01;
+
+    /* interior domains / spins */
+    const alignAmt = (mode==="antiferro")
+      ? 0.82+0.14*clamp(f,0,1)                    /* intrinsic ordered lattice */
+      : alignMax*clamp(f*1.25,0,1);                /* ferro disordered at 0%, para weak */
+    const sc = (mode==="antiferro")?1.30:(mode==="ferro"?1.18:1.0);
+    for(let i=0;i<domPts.length;i++){
+      const d=domPts[i];
+      let tx=0;
+      if(mode==="antiferro") tx=dirSign*(d.parity?-1:1);
+      else if(mode==="ferro"||mode==="para") tx=dirSign;
+      else if(mode==="dia") tx=-dirSign;
+      target.set(tx,0,0);
+      align.copy(d.disorder).lerp(target,alignAmt);
+      if(align.lengthSq()<1e-6) align.copy(up); else align.normalize();
+      q.setFromUnitVectors(up,align);
+      place(domShaft,i,d.p,sc,q);
+      tmpA.copy(d.p).addScaledVector(align,.075*sc);
+      place(domHead,i,tmpA,sc,q);
+    }
+    domShaft.instanceMatrix.needsUpdate=true;
+    domHead.instanceMatrix.needsUpdate=true;
+    domMat.emissiveIntensity = (mode==="antiferro")
+      ? 1.15
+      : 0.45+0.75*clamp(f*1.3,0,1);
+
+    /* iron filings */
+    if(filingBatch.visible){
+      for(let i=0;i<filings.length;i++){
+        const it=filings[i];
+        let amount=0;
+        if(mode==="ferro"){
+          amount=clamp((effective*1.35-it.thr*.5)*1.7,0,1);
+        }
+        tmpA.copy(it.rest);
+        if(amount>0){
+          target.copy(it.attach); target.x+=sampleX;
+          tmpA.lerp(target,amount);
+          if(!pose) tmpA.y+=Math.sin(time*2.2+it.phase)*.008*amount;
+          align.copy(it.attach).normalize();
+          align.y*=.55; align.normalize();
+          align.lerp(it.spin,0.12).normalize();
+        }else{
+          const lean=(mode==="para"?.6:mode==="ferro"?.45:mode==="dia"?.14:mode==="antiferro"?.3:0)*f;
+          align.copy(it.spin).lerp(vec(dirSign,0,0),lean).normalize();
+          align.y*=.25; align.normalize();
+        }
+        q.setFromUnitVectors(up,align);
+        target.set(it.wid,it.len,it.wid);
+        place(filingBatch,i,tmpA,target,q);
+      }
+      filingBatch.instanceMatrix.needsUpdate=true;
+    }
+  };
 }
+
 
 return {makeMagnet};
 }
