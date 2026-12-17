@@ -1,464 +1,544 @@
-<!DOCTYPE html>
-<html lang="en" data-lab="atoms">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1222">
+<meta name="mc-kind" content="agent-page">
 <title>115 incredible molecules · Inside the Atom</title>
-<link rel="canonical" href="https://seethesystems.com/how-atoms-work/demos/04-molecules.html" />
-<meta name="description" content="A molecule is two or more atoms held together by chemical bonds. A gallery of 115 molecules for intro chemistry: what each one is, and the jobs where people meet it." />
-<meta property="og:title" content="115 incredible molecules · Inside the Atom" />
-<meta property="og:description" content="A molecule is two or more atoms held together by chemical bonds. What each one is, and the jobs where people meet it." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://seethesystems.com/how-atoms-work/demos/04-molecules.html" />
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="115 incredible molecules · Inside the Atom" />
-<meta name="twitter:description" content="A molecule is two or more atoms held together by chemical bonds. What each one is, and the jobs where people meet it." />
 <style>
-  :root {
-    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-    --font-sans: "Instrument Sans", system-ui, sans-serif;
-    --font-mono: "Space Mono", ui-monospace, monospace;
-    --void: #0a0f3d;
-    --pearl: #efe6f2;
-    --mute: rgba(239, 230, 242, 0.58);
-    --accent: #c8ff3d;
-    --line: rgba(239, 230, 242, 0.14);
-    --safe-t: env(safe-area-inset-top, 0px);
-    --safe-b: env(safe-area-inset-bottom, 0px);
-    --safe-l: env(safe-area-inset-left, 0px);
-    --safe-r: env(safe-area-inset-right, 0px);
-  }
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0; height: 100%;
-    background: var(--void); color: var(--pearl);
-    font-family: var(--font-sans);
-  }
-  body { overflow: hidden; }
-  .app {
-    height: 100%;
-    min-height: 100dvh;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    background: var(--void);
-  }
-  .top {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px 20px;
-    padding:
-      max(12px, var(--safe-t))
-      max(18px, var(--safe-r))
-      8px
-      max(16px, var(--safe-l));
-    background: var(--void);
-  }
-  .tag {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(200, 255, 61, 0.82);
-  }
-  .nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-  .nav a {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    letter-spacing: -0.04em;
-    color: var(--accent);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(200, 255, 61, 0.55);
-  }
-  .nav a:hover, .nav a:focus-visible { color: var(--pearl); }
-  .workspace {
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.25fr);
-    background: var(--void);
-  }
-  .list {
-    min-height: 0;
-    min-width: 0;
-    overflow: auto;
-    padding: 4px 18px max(18px, var(--safe-b)) max(16px, var(--safe-l));
-    border-right: 1px solid var(--line);
-    background: var(--void);
-  }
-  .mast { padding: 6px 12px 16px 0; }
-  .mast h1 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 640;
-    font-size: clamp(2.6rem, 4.4vw, 4rem);
-    letter-spacing: -0.06em;
-    line-height: 0.86;
-  }
-  .mast .name {
-    display: block;
-    max-width: 12ch;
-    font-weight: 520;
-    font-size: 0.46em;
-    letter-spacing: -0.045em;
-    line-height: 0.95;
-    color: var(--pearl);
-  }
-  .group { margin: 0 0 18px; }
-  .group h2 {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    margin: 0;
-    padding: 10px 0 4px;
-    background: var(--void);
-    font-family: var(--font-display);
-    font-weight: 640;
-    font-size: clamp(1.55rem, 2.2vw, 2.05rem);
-    letter-spacing: -0.05em;
-    line-height: 0.92;
-  }
-  .group .idx {
-    display: block;
-    margin-bottom: 2px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(200, 255, 61, 0.78);
-  }
-  .blurb {
-    margin: 0 0 8px;
-    max-width: 42ch;
-    color: var(--mute);
-    font-size: 0.98rem;
-    line-height: 1.35;
-  }
-  .lede {
-    margin: 12px 0 0;
-    max-width: 42ch;
-    font-size: 1.02rem;
-    line-height: 1.45;
-    color: var(--pearl);
-  }
-  .mast details {
-    margin: 10px 0 4px;
-    max-width: 42ch;
-  }
-  .mast summary {
-    cursor: pointer;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    color: var(--accent);
-  }
-  .mast details p {
-    margin: 8px 0 0;
-    color: var(--mute);
-    font-size: 0.98rem;
-    line-height: 1.45;
-  }
-  .primer {
-    margin: 22px 0 28px;
-    padding-top: 8px;
-    border-top: 1px solid var(--line);
-    max-width: 46ch;
-  }
-  .primer h2 {
-    position: static;
-    margin: 22px 0 8px;
-    padding: 0;
-    background: transparent;
-    font-family: var(--font-display);
-    font-weight: 560;
-    font-size: clamp(1.45rem, 2vw, 1.85rem);
-    letter-spacing: -0.045em;
-    line-height: 0.95;
-  }
-  .primer h2:first-child { margin-top: 8px; }
-  .primer p { margin: 0 0 10px; font-size: 0.98rem; line-height: 1.45; }
-  .primer .uses { list-style: none; margin: 0; padding: 0; }
-  .primer .uses li { border-top: 1px solid var(--line); padding: 10px 0 12px; }
-  .primer .who {
-    display: block;
-    margin-bottom: 4px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgba(200, 255, 61, 0.9);
-  }
-  .primer .groups { margin: 0; padding: 0; list-style: none; }
-  .primer .groups li { margin: 0 0 8px; color: var(--mute); font-size: 0.95rem; line-height: 1.4; }
-  .primer .groups b { color: var(--pearl); font-weight: 600; }
-  .primer details { border-top: 1px solid var(--line); padding: 10px 0; }
-  .primer details:last-of-type { border-bottom: 1px solid var(--line); }
-  .primer summary { cursor: pointer; font-weight: 600; }
-  .primer details p { margin: 8px 0 0; color: var(--mute); }
-  .primer .more { margin-top: 14px; font-family: var(--font-mono); font-size: 12px; line-height: 1.7; }
-  .primer a { color: var(--accent); }
-  .mol, .door {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-    width: 100%;
-    margin: 0;
-    padding: 7px 8px 7px 10px;
-    border: 0;
-    border-left: 2px solid transparent;
-    background: transparent;
-    color: var(--pearl);
-    text-align: left;
-    text-decoration: none;
-    cursor: pointer;
-    font: inherit;
-  }
-  .mol:hover, .door:hover, .mol:focus-visible, .door:focus-visible {
-    border-left-color: rgba(200, 255, 61, 0.7);
-  }
-  .mol[aria-current="true"] {
-    border-left-color: var(--accent);
-    background: transparent;
-  }
-  .mol[aria-current="true"] .who { color: var(--accent); }
-  .mol .who, .door .who {
-    font-family: var(--font-display);
-    font-weight: 560;
-    font-size: 1.22rem;
-    letter-spacing: -0.04em;
-    line-height: 1.02;
-  }
-  .meta {
-    flex: 0 0 auto;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    color: var(--mute);
-    text-align: right;
-  }
-  .meta b {
-    display: block;
-    font-weight: 400;
-    color: rgba(200, 255, 61, 0.9);
-  }
-  .view {
-    min-width: 0;
-    min-height: 0;
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    background: var(--void);
-    overflow: hidden;
-  }
-  .view.mode-model { grid-template-rows: minmax(200px, 1fr) 45%; }
-  .lesson {
-    position: relative;
-    min-width: 0;
-    min-height: 0;
-  }
-  .view.mode-model .lesson,
-  .view.mode-card .lesson { height: 100%; }
-  .lesson::after {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    left: 0;
-    right: 14px;
-    bottom: 0;
-    height: 42px;
-    pointer-events: none;
-    background: linear-gradient(to bottom, rgba(10, 15, 61, 0), rgba(10, 15, 61, 0.94) 72%, #0a0f3d);
-    opacity: 0;
-  }
-  .lesson.is-more::after { opacity: 1; }
-  .stage-wrap {
-    position: relative;
-    min-height: 0;
-    min-width: 0;
-  }
-  #stage { position: absolute; inset: 0; }
-  #stage canvas.gl {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    display: block;
-    touch-action: none;
-    cursor: grab;
-  }
-  #stage canvas.gl:active { cursor: grabbing; }
-  .readout {
-    border-top: 1px solid var(--line);
-    padding: 12px 18px max(14px, var(--safe-b)) 20px;
-    max-height: none;
-    height: 100%;
-    min-height: 0;
-    overflow: auto;
-    background: var(--void);
-  }
-  .view.mode-card { grid-template-rows: minmax(0, 1fr); }
-  .view.mode-card .stage-wrap { display: none; }
-  .view.mode-card .readout {
-    max-height: none;
-    border-top: 0;
-    overflow: auto;
-    padding: 6vh 7vw max(24px, var(--safe-b)) 6vw;
-  }
-  .view h2 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 640;
-    letter-spacing: -0.055em;
-    line-height: 0.9;
-  }
-  .view.mode-model h2 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
-  .view.mode-model .head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px 28px;
-  }
-  .view.mode-model .head .formula { margin: 0; text-align: right; }
-  .view.mode-card h2 { font-size: clamp(2.5rem, 4.6vw, 4.2rem); max-width: 16ch; }
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px 22px;
-    margin-top: 26px;
-    max-width: 82ch;
-  }
-  .fact .k {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(200, 255, 61, 0.88);
-  }
-  .fact .v {
-    margin: 6px 0 0;
-    font-size: 1.05rem;
-    line-height: 1.4;
-  }
-  .sketch {
-    margin: 18px 0 0;
-    max-width: 440px;
-  }
-  .sketch svg { width: 100%; height: auto; display: block; }
-  .sketch figcaption {
-    margin: 8px 0 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--mute);
-  }
-  .formula {
-    margin: 8px 0 0;
-    font-family: var(--font-mono);
-    font-size: 15px;
-    letter-spacing: 0.02em;
-  }
-  .formula sub { font-size: 0.75em; }
-  .badge {
-    margin: 12px 0 0;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(200, 255, 61, 0.88);
-  }
-  .teach, .note, .bonds, .pick, .hold {
-    margin: 10px 0 0;
-    max-width: 46ch;
-    line-height: 1.45;
-  }
-  .teach { font-size: 1.12rem; }
-  .world { margin-top: 14px; max-width: 46ch; }
-  .view.mode-card .world { margin-top: 22px; max-width: 62ch; }
-  .world h3 {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(200, 255, 61, 0.88);
-  }
-  .world p {
-    margin: 8px 0 0;
-    font-size: 1.02rem;
-    line-height: 1.45;
-  }
-  .note, .bonds, .pick, .hold {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--mute);
-  }
-  .hold { color: rgba(200, 255, 61, 0.9); }
-  .swatch { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 10px; }
-  .swatch span {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-  }
-  .swatch i {
-    display: inline-block;
-    width: 9px; height: 9px;
-    margin-right: 6px;
-    vertical-align: -1px;
-    border: 1px solid rgba(239, 230, 242, 0.35);
-  }
-  #err {
-    margin: 8px 0 0;
-    max-width: 42ch;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: #ffd6d6;
-    display: none;
-  }
-  @media (max-width: 800px) {
-    body { overflow: hidden; }
-    .workspace {
-      grid-template-columns: 1fr;
-      grid-template-rows: minmax(148px, 36dvh) minmax(0, 1fr);
-    }
-    .list { border-right: 0; border-bottom: 1px solid var(--line); }
-    .mast h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
-    .view.mode-model { grid-template-rows: minmax(200px, 1fr) minmax(0, 42%); }
-    .view.mode-model h2 { font-size: 1.55rem; }
-    .view.mode-card h2 { font-size: clamp(2.2rem, 10vw, 3.2rem); }
-    .view.mode-model .readout { max-height: none; }
-    .view.mode-card .readout { max-height: none; padding-top: 18px; overflow: auto; }
-    .facts { grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
-    .top { flex-direction: column; align-items: flex-start; gap: 4px; padding-bottom: 6px; }
-    .nav { gap: 0 14px; }
-    .nav a { font-size: 0.98rem; display: inline-flex; align-items: center; min-height: 32px; }
-    .view.mode-model .head { flex-wrap: wrap; gap: 4px 16px; }
-    .view.mode-model .head .formula { text-align: left; }
-    .view .readout { overflow: auto; -webkit-overflow-scrolling: touch; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .mol, .door { transition: none; }
-  }
+:root{
+  color-scheme:dark;
+  --night:#0b1222;
+  --paper:#edf1fa;
+  --muted:#a4b2ca;
+  --cyan:#75e4ed;
+  --lavender:#a78bfa;
+  --coral:#ff938e;
+  --edge:rgba(174,199,244,.16);
+  --glass:linear-gradient(145deg,rgba(27,40,67,.8),rgba(13,22,43,.75));
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{
+  margin:0;
+  min-width:0;
+  background:radial-gradient(ellipse at 70% 0%,#182342,transparent 58%) fixed,var(--night);
+  color:var(--paper);
+  font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,a,summary{-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+a{color:inherit;text-decoration:none}
+button{appearance:none}
+h1,h2,h3,h4,p,figure,dl,dd{margin:0}
+h1,h2,h3,h4,.serif{
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+  line-height:1.12;
+}
+h1{font-size:clamp(49px,6.4vw,88px);letter-spacing:-.052em}
+h2{font-size:clamp(32px,4vw,49px);letter-spacing:-.038em}
+h3{font-size:clamp(23px,2.5vw,31px);letter-spacing:-.025em}
+p{color:var(--muted)}
+strong{font-weight:550;color:var(--paper)}
+sub{font-size:.66em;line-height:0;vertical-align:-.28em}
+::selection{background:#75e4ed42;color:white}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1160px,calc(100% - 80px));margin:auto}
+.glass{
+  background:var(--glass);
+  border:1px solid var(--edge);
+  border-radius:var(--radius);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 20px 55px #0207152b,inset 0 1px 0 #ffffff08;
+}
+.eyebrow{
+  color:var(--cyan);
+  font-size:10px;
+  line-height:1.6;
+  font-weight:650;
+  text-transform:uppercase;
+  letter-spacing:.2em;
+}
+.top{display:flex;align-items:center;gap:24px;padding:28px 0 20px}
+.back,.nav a,.control{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:10px 16px;
+  border:1px solid var(--edge);
+  border-radius:11px;
+  background:#182641;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.4;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.back{gap:10px;border-radius:30px;background:#182641a0}
+.back span{color:var(--cyan);font-size:19px;line-height:1}
+.brand{display:flex;align-items:center;gap:11px;color:#d8e0f3;font-size:14px}
+.dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+  background:var(--lavender);box-shadow:0 0 15px #a78bfaad;
+}
+.nav{display:flex;flex-wrap:wrap;gap:7px}
+.nav a{
+  padding:8px 13px;border-radius:30px;font-size:12px;
+  color:var(--muted);background:#13213a8c;
+}
+.control:hover:not(:disabled),.nav a:hover,.back:hover{
+  border-color:#75e4ed66;color:var(--paper);
+}
+.control[aria-pressed=true],.nav [aria-current=page]{
+  color:var(--cyan);border-color:#75e4ed80;
+  background:#75e4ed10;box-shadow:inset 0 1px #75e4ed14;
+}
+.hero{padding:72px 0 49px}
+.hero h1{margin:10px 0 20px}
+.hero h1 span{
+  color:var(--lavender);
+  font-size:1.13em;
+  font-variant-numeric:lining-nums;
+  letter-spacing:-.065em;
+}
+.lead{max-width:780px;font-size:clamp(18px,2vw,22px);line-height:1.55}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.guide{max-width:780px;margin-top:22px}
+.guide summary{
+  display:inline-flex;align-items:center;gap:12px;
+  min-height:44px;color:var(--cyan);font-size:14px;
+}
+.guide summary::before,.quiz summary::after{
+  content:"+";
+  font:400 21px Georgia,serif;
+  width:28px;height:28px;
+  border:1px solid var(--edge);
+  border-radius:50%;
+  display:grid;place-items:center;
+  flex-shrink:0;color:var(--cyan);
+}
+.guide[open] summary::before,.quiz details[open] summary::after{content:"−"}
+.guide p{margin:7px 0 0 41px;font-size:15px}
+.lesson{margin-top:82px}
+.first{margin-top:0}
+.section-head{display:flex;gap:22px;align-items:flex-start;margin-bottom:26px}
+.number{font:400 24px Georgia,serif;color:var(--lavender);min-width:34px;padding-top:1px}
+.section-head h2{margin-top:8px}
+.section-head p{max-width:790px;margin-top:15px}
+.gallery{
+  display:grid;
+  grid-template-columns:minmax(310px,.86fr) minmax(0,1.9fr);
+  gap:16px;
+  align-items:start;
+}
+.catalog,.viewer,.display,.readout,.category,.row{min-width:0}
+.catalog{
+  position:sticky;
+  top:16px;
+  max-height:calc(100dvh - 32px);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.catalog-head{padding:22px 18px 15px;border-bottom:1px solid var(--edge)}
+.catalog-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.catalog-heading h3{font-size:26px}
+.catalog-heading output{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.search{
+  display:flex;align-items:center;gap:10px;margin-top:16px;
+  padding:0 12px;
+  background:#0c172b9c;border:1px solid var(--edge);
+  min-height:46px;border-radius:12px;
+}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 2px #75e4ed15}
+.search svg{width:17px;height:17px;stroke:var(--muted);flex-shrink:0}
+.search input{
+  width:100%;min-width:0;
+  border:0;background:none;outline:none;
+  padding:10px 0;font-size:13px;
+}
+.search input::placeholder{color:#94a5c2}
+.filters{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.filters .control{flex:1;padding:8px 7px;font-size:11px;min-width:50px}
+.catalog-list{
+  overflow-y:auto;overscroll-behavior:contain;
+  min-height:0;
+  padding:5px 9px 12px;
+  scrollbar-width:thin;
+  scrollbar-color:#52688c #101b3000;
+}
+.catalog-list::-webkit-scrollbar{width:5px}
+.catalog-list::-webkit-scrollbar-thumb{background:#52688c;border-radius:5px}
+.category{border-bottom:1px solid var(--edge)}
+.category:last-child{border-bottom:0}
+.category summary{
+  display:flex;align-items:center;gap:9px;
+  min-height:53px;padding:11px 9px;
+  font-size:13px;line-height:1.4;font-weight:550;
+  color:#d6e1f5;
+}
+.category summary::before{
+  content:"";width:6px;height:6px;
+  border-right:1.5px solid var(--muted);
+  border-bottom:1.5px solid var(--muted);
+  transform:rotate(-45deg);
+  transition:transform .2s;
+  margin-right:3px;flex-shrink:0;
+}
+.category[open] summary::before{transform:rotate(45deg)}
+.category[open] summary{color:var(--paper)}
+.category summary .count{
+  margin-left:auto;
+  color:var(--muted);
+  font-weight:400;font-size:11px;
+  font-variant-numeric:tabular-nums;
+}
+.rows{padding-bottom:8px;display:grid;gap:3px}
+.row{
+  display:grid;
+  grid-template-columns:26px minmax(0,1fr) auto;
+  align-items:center;gap:7px;
+  padding:11px 9px;
+  width:100%;min-height:61px;
+  background:transparent;border:1px solid transparent;
+  border-radius:12px;text-align:left;
+  line-height:1.35;
+  transition:background .18s,border-color .18s;
+}
+.row:hover{background:#75e4ed08;border-color:var(--edge)}
+.row[aria-pressed=true]{background:#75e4ed10;border-color:#75e4ed66}
+.row[aria-pressed=true] .row-name,.row[aria-pressed=true] .index{color:var(--cyan)}
+.index{font-size:10px;color:#8d9fbe;font-variant-numeric:tabular-nums}
+.row-name{display:block;font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.row-formula{
+  display:block;margin-top:4px;color:var(--muted);
+  font:400 16px/1.25 Georgia,serif;overflow-wrap:anywhere;
+}
+.badge{
+  --badge:var(--cyan);
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:5px 9px;border-radius:20px;
+  color:var(--badge);
+  border:1px solid color-mix(in srgb,var(--badge) 28%,transparent);
+  background:color-mix(in srgb,var(--badge) 7%,transparent);
+  font-size:11px;font-weight:500;line-height:1.3;
+}
+.badge[data-mode=card-only]{--badge:#b6c8e1}
+.badge[data-mode=schematic]{--badge:#c5afff}
+.row .badge{font-size:10px;padding:4px 7px}
+.ethanol-link{color:#c5afff}
+.ethanol-link .badge{--badge:#c5afff}
+.empty{padding:30px 15px;text-align:center;font-size:14px}
+.viewer{scroll-margin-top:16px}
+.display{padding:14px}
+.stage{
+  position:relative;
+  isolation:isolate;overflow:hidden;
+  border:1px solid var(--edge);border-radius:17px;
+  height:clamp(480px,45vw,575px);
+  background:radial-gradient(ellipse at 50% 46%,#192d4b 0%,#11213b 49%,#0a1224 100%);
+  box-shadow:inset 0 0 55px #03081735;
+}
+.stage::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 50%,#050b1a30);
+}
+.stage canvas{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  touch-action:none;cursor:grab;z-index:1;
+}
+.stage canvas:active{cursor:grabbing}
+.stage canvas:focus-visible{outline-offset:-5px}
+.stage-top{
+  position:absolute;z-index:5;top:16px;left:18px;right:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  pointer-events:none;
+}
+.stage-name{
+  min-width:0;font-size:10px;
+  text-transform:uppercase;letter-spacing:.14em;
+  color:#b7c9e6;line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.reset{
+  min-height:44px;pointer-events:auto;
+  padding:8px 13px;gap:7px;
+  background:#101c32c9;
+  font-size:12px;flex-shrink:0;
+  backdrop-filter:blur(14px);
+}
+.reset svg{width:15px;height:15px;stroke:var(--cyan)}
+.hud,.leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hud{z-index:3}
+.leaders{z-index:2;overflow:hidden}
+.chip{
+  position:absolute;min-width:68px;
+  padding:12px 14px;border:1px solid #aec7f437;
+  border-radius:13px;background:#101c32c9;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 6px 20px #03091a32,inset 0 1px #ffffff08;
+  line-height:1.25;
+}
+.chip b{
+  display:block;color:var(--accent,var(--paper));
+  font:400 23px/1.1 Georgia,serif;
+  font-variant-numeric:tabular-nums;
+}
+.chip small{display:block;color:#bac9df;font-size:11px;margin-top:4px}
+.chip.lt{top:76px;left:18px}
+.chip.rt{top:76px;right:18px;text-align:right}
+.chip.bl{bottom:53px;left:18px}
+.chip.br{bottom:53px;right:18px;text-align:right}
+.stage-foot{
+  position:absolute;z-index:4;bottom:15px;left:10px;right:10px;
+  text-align:center;color:#adbfda;font-size:11px;pointer-events:none;
+}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:16px 6px 4px}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.swatch{
+  display:inline-block;width:11px;height:11px;
+  background:radial-gradient(circle at 30% 24%,#ffffffbf,transparent 32%),var(--swatch);
+  border:1px solid #ffffff35;border-radius:50%;
+  box-shadow:0 0 8px color-mix(in srgb,var(--swatch) 24%,transparent);
+  flex-shrink:0;
+}
+.bond-swatch{display:inline-flex;flex-direction:column;gap:2px}
+.bond-swatch i{
+  display:block;height:3px;width:17px;border-radius:5px;
+  background:linear-gradient(#e0eaff,#8fa1bd);
+}
+.inspector{
+  display:flex;align-items:flex-start;gap:13px;
+  margin:15px 3px 2px;padding:15px 13px;
+  background:#0c172b70;border:1px solid var(--edge);border-radius:13px;
+}
+.inspect-symbol{
+  display:grid;place-items:center;flex-shrink:0;
+  width:41px;height:41px;border-radius:12px;
+  background:#75e4ed0b;border:1px solid #75e4ed35;
+  color:var(--cyan);font:400 23px Georgia,serif;
+}
+.inspector p{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.inspector strong{font-size:14px;display:block;margin-bottom:3px}
+.inspector .check{color:var(--cyan);font-size:12px;margin-top:5px}
+.readout{margin-top:16px;padding:30px 32px 31px;overflow-wrap:anywhere}
+.readout-top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.readout-top .eyebrow{min-width:0}
+.readout-top .badge{flex-shrink:0}
+.readout h3{
+  margin-top:13px;font-size:clamp(33px,4vw,46px);
+  letter-spacing:-.04em;
+}
+.formula-line{
+  display:flex;align-items:baseline;flex-wrap:wrap;
+  gap:9px 14px;margin:10px 0 17px;
+}
+.big-formula{
+  min-width:0;
+  font:400 32px/1.3 Georgia,serif;
+  color:var(--cyan);overflow-wrap:anywhere;
+}
+.formula-label{color:#c5afff;font-size:12px}
+.teach{font-size:17px;line-height:1.65;color:#d8e2f2}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 16px}
+.metric{
+  padding:16px 17px;min-width:0;
+  background:#0c172b65;
+  border:1px solid var(--edge);border-radius:13px;
+}
+.metric span{display:block;font-size:11px;color:var(--muted)}
+.metric strong{display:block;font:400 31px Georgia,serif;margin:6px 0;color:var(--cyan)}
+.metric:nth-child(2) strong{color:#c5afff}
+.metric small{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.note{font-size:14px;margin-top:17px}
+.notice{
+  margin-top:21px;padding:15px 17px;border-radius:13px;
+  border:1px solid #a78bfa36;background:#a78bfa09;
+  color:#cbb9f7;font-size:14px;
+}
+.notice.mismatch{color:#ffb2ae;border-color:#ff938e46;background:#ff938e08}
+.world-copy{margin-top:24px;padding-top:21px;border-top:1px solid var(--edge)}
+.world-copy h4{font-size:25px;margin-bottom:10px}
+.world-copy p{font-size:15px}
+.facts{margin-top:21px;display:grid;gap:10px}
+.fact{
+  padding:13px 15px;
+  border:1px solid var(--edge);border-radius:12px;background:#0c172b55;
+  font-size:14px;color:var(--muted);
+}
+.fact dt{font-size:12px;color:var(--cyan);margin-bottom:4px}
+.fact dd{overflow-wrap:anywhere}
+.pager{display:flex;gap:10px;margin-top:14px}
+.pager .control{flex:1;gap:10px}
+.pager .control span{color:var(--cyan);font-size:17px}
+.loading,.fallback{
+  min-height:290px;display:grid;place-content:center;
+  padding:32px;text-align:center;gap:12px;
+}
+.loading p,.fallback p{max-width:430px;font-size:14px}
+.loading h3,.fallback h3{font-size:29px}
+.fallback{position:absolute;inset:0;z-index:6;min-height:0}
+.fallback p{max-width:350px}
+.world-grid,.group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.world-card,.group-card{padding:25px 27px;min-width:0}
+.world-card{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.world-card h3{font-size:29px}
+.world-card h3 span{color:var(--accent,var(--cyan));white-space:nowrap}
+.world-card p,.group-card p{font-size:15px}
+.profession{font-size:12px;color:var(--accent,var(--cyan));line-height:1.55}
+.world-card a{color:var(--cyan);font-size:14px;margin-top:auto}
+.group-card{display:flex;gap:19px;align-items:flex-start}
+.group-card .serif{color:#b9a5fa;font-size:23px;line-height:1.25}
+.group-card h3{font-size:24px;overflow-wrap:anywhere}
+.group-card p{margin-top:10px;font-size:14px}
+.group-card small{display:block;color:var(--cyan);font-size:11px;margin-top:12px}
+.quiz{margin-top:76px;padding:31px 34px}
+.quiz h2{font-size:38px;margin:7px 0 24px}
+.quiz details{border-top:1px solid var(--edge)}
+.quiz summary{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  min-height:62px;padding:19px 0;font-size:16px;
+}
+.quiz details[open] summary{color:var(--cyan)}
+.quiz details p{padding:0 40px 22px 0;max-width:850px;font-size:15px}
+footer{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 11px;
+  padding:30px 0 65px;font-size:13px;line-height:1.8;color:var(--muted);
+}
+footer b{font-weight:500;color:var(--paper)}
+footer a:hover,.world-card a:hover{color:var(--cyan);text-decoration:underline}
+footer .separator{color:#7285a5}
+.sr-only{
+  position:absolute;width:1px;height:1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;
+}
+@media(max-width:1100px){
+  .wrap{width:calc(100% - 48px)}
+  .gallery{grid-template-columns:minmax(294px,.85fr) minmax(0,1.5fr)}
+  .catalog-head{padding:18px 14px 14px}
+  .readout{padding:25px}
+  .display{padding:11px}
+  .stage{height:500px}
+}
+@media(max-width:880px){
+  .gallery{grid-template-columns:minmax(0,1fr);gap:18px}
+  .catalog{position:relative;top:auto;max-height:none;overflow:visible}
+  .catalog-list{overflow:visible;max-height:none;overscroll-behavior:auto}
+  .catalog-head{padding:21px 20px 16px}
+  .filters .control{max-width:130px}
+  .category summary{padding:13px;font-size:14px}
+  .row{padding:12px 14px;grid-template-columns:32px minmax(0,1fr) auto}
+  .row-name{font-size:14px}
+  .stage{height:540px}
+  .hero{padding:55px 0 40px}
+  .lesson{margin-top:65px}
+  .first{margin-top:0}
+  .world-card,.group-card{padding:23px}
+}
+@media(max-width:600px){
+  :root{--radius:17px}
+  body{font-size:15px}
+  .wrap{width:calc(100% - 32px)}
+  .top{gap:13px;justify-content:space-between;padding:18px 0 15px}
+  .back{font-size:12px;padding:9px 12px;gap:6px}
+  .brand{font-size:12px;gap:7px}
+  .nav{gap:6px}
+  .nav a{font-size:11px;padding:7px 10px}
+  .hero{padding:46px 0 34px}
+  .hero h1{font-size:clamp(43px,11.8vw,61px);margin:9px 0 15px}
+  .lead{font-size:17px}
+  .guide{margin-top:17px}
+  .guide p{font-size:14px;margin-left:0}
+  .lesson{margin-top:58px}
+  .first{margin-top:0}
+  .section-head{gap:11px;margin-bottom:19px}
+  .number{font-size:20px;min-width:25px}
+  .section-head h2{font-size:31px;line-height:1.15}
+  .section-head p{font-size:15px;margin-top:12px}
+  .catalog-head{padding:18px 15px 14px}
+  .catalog-heading h3{font-size:25px}
+  .category summary{padding:12px 9px}
+  .filters .control{padding:8px 5px;font-size:11px}
+  .row{padding:11px 9px;gap:7px;grid-template-columns:26px minmax(0,1fr) auto}
+  .row-name{font-size:13px}
+  .display{padding:8px}
+  .stage{height:450px;border-radius:13px}
+  .stage-top{top:12px;left:12px;right:12px}
+  .stage-name{font-size:9px;letter-spacing:.11em}
+  .reset{padding:8px 11px}
+  .chip{padding:12px;min-width:60px}
+  .chip b{font-size:20px}
+  .chip small{font-size:10px}
+  .chip.lt{top:68px;left:10px}
+  .chip.rt{top:68px;right:10px}
+  .chip.bl{bottom:49px;left:10px}
+  .chip.br{bottom:49px;right:10px}
+  .stage-foot{font-size:10px;bottom:13px}
+  .legend{padding:14px 6px 5px;gap:9px 14px}
+  .legend span{font-size:11px}
+  .inspector{gap:10px;padding:13px 11px;margin-top:12px}
+  .inspect-symbol{width:36px;height:36px;font-size:20px}
+  .inspector p{font-size:12px}
+  .inspector strong{font-size:13px}
+  .readout{padding:23px 19px;margin-top:13px}
+  .readout h3{font-size:34px}
+  .big-formula{font-size:29px}
+  .teach{font-size:16px}
+  .metric{padding:13px}
+  .metric strong{font-size:27px}
+  .metric small{font-size:11px}
+  .world-grid,.group-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+  .world-card,.group-card{padding:21px}
+  .world-card h3{font-size:26px}
+  .group-card{gap:14px}
+  .group-card h3{font-size:23px}
+  .quiz{margin-top:58px;padding:23px 19px}
+  .quiz h2{font-size:32px}
+  .quiz summary{font-size:15px}
+  .quiz details p{padding-right:12px;font-size:14px}
+  footer{padding:25px 0 40px;font-size:12px;gap:4px 8px}
+}
+@media(max-width:355px){
+  .wrap{width:calc(100% - 24px)}
+  .top{flex-wrap:wrap}
+  .stage{height:425px}
+  .chip{padding:12px}
+  .chip b{font-size:18px}
+  .readout{padding:20px 15px}
+  .filters{display:grid;grid-template-columns:1fr 1fr}
+  .filters .control{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+html.still,html.still *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 </style>
-<link rel="stylesheet" href="../assets/theme.css" />
-  <link rel="stylesheet" href="../assets/sts-system.css" />
-  <link rel="stylesheet" href="../assets/applied-callout.css" />
-  <link rel="stylesheet" href="../assets/applied-callout-atoms.css" />
+<script type="importmap">
+{
+  "imports":{
+    "three":"../assets/vendor/three/build/three.module.js",
+    "three/addons/":"../assets/vendor/three/examples/jsm/"
+  }
+}
+</script>
 </head>
 <body>
-
-  <nav class="sts-nav">
-    <!-- hall-link: later change href to https://seethesystems.com/labs/ -->
-    <a class="sts-hub" href="../">Back to Inside the Atom</a>
-    <span class="sts-nav-name">Inside the Atom</span>
-  </nav>
-<div class="app">
-  <header class="top">
-<nav class="nav">
-      <a href="../index.html">← Atom room</a>
-      <a href="01-atoms.html">Atom builder</a>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <a class="back glass" href="../"><span aria-hidden="true">←</span> Back to Inside the Atom</a>
+      <div class="brand"><i class="dot" aria-hidden="true"></i>Inside the Atom</div>
+    </div>
+    <nav class="nav" aria-label="Inside the Atom lessons">
+      <a href="../index.html#elementViewerHost">Atom builder</a>
       <a href="02-bonds.html">How atoms bond</a>
       <a href="03-shape.html">How molecules shape</a>
       <a href="04-molecules.html" aria-current="page">115 molecules</a>
@@ -467,523 +547,1758 @@
       <a href="07-acids.html">Acids and bases</a>
     </nav>
   </header>
-  <div class="workspace">
-    <aside class="list" id="list" aria-label="Molecule groups">
-      <div class="mast">
-        <h1><span class="num">115</span><span class="name">incredible molecules</span></h1>
-        <p class="lede">A molecule is two or more atoms held together by chemical bonds. This gallery teaches what each molecule is, where people meet it, and why that formula matters.</p>
-        <details>
-          <summary>How to read a card</summary>
-          <p>Pick a name. A model is a ball-and-stick picture. A pattern is a predicted diagram. A card is the public facts when the picture stays off the page. A formula marked as a piece is a short length of a longer chain, not the whole plastic or fiber.</p>
-        </details>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Molecular gallery · Inside the Atom</div>
+      <h1><span>115</span> incredible molecules</h1>
+      <p class="lead">A molecule is two or more atoms held together by chemical bonds. This gallery teaches what each molecule is, where people meet it, and why that formula matters.</p>
+      <details class="guide">
+        <summary>How to read a card</summary>
+        <p>Pick a name. A model is a ball-and-stick picture. A pattern is a predicted diagram. A card is the public facts when the picture stays off the page. A formula marked as a piece is a short length of a longer chain, not the whole plastic or fiber.</p>
+      </details>
+    </section>
+
+    <section class="lesson first" aria-labelledby="explore-title">
+      <div class="section-head">
+        <span class="number">01</span>
+        <div>
+          <div class="eyebrow">Interactive molecular viewer</div>
+          <h2 id="explore-title">Explore the collection</h2>
+          <p>Choose a molecule, turn its model and click an atom. Compare the atoms you find with the numbers in its formula.</p>
+        </div>
       </div>
-      <div id="catalog"></div>
-      <section class="primer" id="real-world" aria-label="How to read the gallery">
-        <h2>In the real world</h2>
-        <p>Each molecule you open adds its own note. These four are written here, with the job attached.</p>
-        <ul class="uses">
-          <li>
-            <span class="who">Water · H₂O · physicians, nurses, water-treatment engineers</span>
-            <span class="what">Water is the solvent in blood, and an intravenous fluid is built around it. A water-treatment engineer moves it from a river or a well to a tap and tests what is dissolved in it. In the model the molecule is bent, not straight.</span>
-          </li>
-          <li>
-            <span class="who">Oxygen · O₂ · respiratory therapists</span>
-            <span class="what">Oxygen gas is two oxygen atoms. Respiratory therapists give patients extra oxygen from tanks and concentrators. That molecule is on <a href="02-bonds.html">How atoms bond</a>. In this gallery, ozone is three oxygen atoms: an atmospheric chemist tracks it high up, where it blocks ultraviolet light, and near the ground, where it irritates lungs.</span>
-          </li>
-          <li>
-            <span class="who">Methane · CH₄ · gas engineers and farmers</span>
-            <span class="what">Methane is the main part of natural gas, a fuel for heat and for power plants. A farmer and a climate scientist also meet it as a gas from livestock and from wetlands. Carbon sits in the middle of four hydrogens.</span>
-          </li>
-          <li>
-            <span class="who">Ethanol · C₂H₆O · brewers, pharmacists, and chemical engineers</span>
-            <span class="what">Ethanol is the alcohol in beer, wine, and spirits, made when yeast ferments sugars. Pharmacists meet it in some antiseptics and as a solvent in liquid medicines. Chemical engineers blend it into gasoline. The model is on its <a href="05-ethanol.html">own page</a>.</span>
-          </li>
-        </ul>
-        <h2>The ten groups</h2>
-        <ul class="groups">
-          <li><b>History-changers and life-savers.</b> Molecules that changed medicine, materials, or what a cell can do.</li>
-          <li><b>Molecular wonders and strange shapes.</b> A ball, a cube, a prism, a house, a tube. The shape is the lesson.</li>
-          <li><b>Sensory explosions.</b> A few atoms in the right pattern, and a nose or a tongue notices.</li>
-          <li><b>High energy and explosives.</b> Famous because they release energy fast. Names and public facts only.</li>
-          <li><b>Chemical extremes.</b> Molecules at the edge of what a body or a container can stand.</li>
-          <li><b>Mind-alterers and neurotransmitters.</b> Signals between nerve cells, and molecules that change those signals.</li>
-          <li><b>Materials and technological marvels.</b> The piece that a fiber, a plastic, or a crystal repeats.</li>
-          <li><b>Cosmos and atmosphere.</b> Small molecules in air, clouds, rocks, and the space between stars.</li>
-          <li><b>Botanical and animal anomalies.</b> Made by a plant or an animal, and strange enough to study on purpose.</li>
-          <li><b>Future and exotic.</b> Predicted, glimpsed, or still a sketch. Labeled that way.</li>
-        </ul>
-        <h2 id="check-h">Check yourself</h2>
-        <details>
-          <summary>What is a molecule, if an atom is one nucleus with its electrons?</summary>
-          <p>A molecule is two or more atoms held by chemical bonds. On the periodic table, oxygen is one kind of atom. The oxygen you breathe is the molecule O₂, two of those atoms bonded together. Water is three atoms: two hydrogens and one oxygen.</p>
-        </details>
-        <details>
-          <summary>What does "piece" mean on a formula?</summary>
-          <p>The model is a short length of a repeating chain. A polyethylene bag is that pattern repeated thousands of times. The note on the card says the drawing is a piece, not the whole material.</p>
-        </details>
-        <details>
-          <summary>Why do some names open words and no model?</summary>
-          <p>The page still gives the name, the formula, and what the molecule does. A model is drawn when there is an exact structure to show. Some entries stay as public facts on purpose.</p>
-        </details>
-        <details>
-          <summary>Where is ethanol?</summary>
-          <p>Ethanol, C₂H₆O, is its own page, linked from the history group and from the header. It is not drawn a second time in this list.</p>
-        </details>
-        <p class="more">Related lessons: <a href="../index.html">Periodic table</a> · <a href="02-bonds.html">How atoms bond</a> · <a href="03-shape.html">How molecules shape</a> · <a href="05-ethanol.html">Ethanol</a></p>
-      </section>
-    </aside>
-    <section class="view mode-model" id="view" aria-live="polite">
-      <div class="stage-wrap">
-        <div id="stage"></div>
-      </div>
-      <div class="lesson">
-        <article class="readout" id="readout"></article>
+
+      <div class="gallery">
+        <aside class="catalog glass" aria-label="Molecule catalog">
+          <div class="catalog-head">
+            <div class="catalog-heading">
+              <h3>Catalog</h3>
+              <output id="result-count" aria-live="polite">115 molecules</output>
+            </div>
+            <label class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.8"/>
+                <path d="m15.5 15.5 5 5"/>
+              </svg>
+              <input id="search" type="search" placeholder="Find a name or formula" aria-label="Find a molecule by name or formula" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="filters" role="group" aria-label="Filter by presentation">
+              <button type="button" class="control" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="control" data-filter="ballstick" aria-pressed="false">Models</button>
+              <button type="button" class="control" data-filter="schematic" aria-pressed="false">Patterns</button>
+              <button type="button" class="control" data-filter="card-only" aria-pressed="false">Facts</button>
+            </div>
+          </div>
+          <div class="catalog-list" id="catalog-list">
+            <p class="empty" id="catalog-status">Opening the collection…</p>
+          </div>
+        </aside>
+
+        <div class="viewer" id="viewer" tabindex="-1">
+          <div class="glass loading" id="loading">
+            <div class="eyebrow">Inside the Atom</div>
+            <h3>Opening the gallery</h3>
+            <p>Reading the molecular catalog and its coordinates.</p>
+          </div>
+
+          <div class="glass display" id="display" hidden>
+            <figure class="stage" id="stage" aria-label="Interactive molecular model">
+              <div class="stage-top">
+                <span class="stage-name" id="stage-name"></span>
+                <button type="button" class="control reset" id="reset" aria-label="Reset model view">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 11a8 8 0 1 1 2.3 6M4 4v7h7"/>
+                  </svg>
+                  Reset
+                </button>
+              </div>
+              <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+              <div class="hud" id="hud" aria-hidden="true"></div>
+              <figcaption class="stage-foot" id="stage-foot">Drag to turn · Pinch or scroll to zoom</figcaption>
+              <div class="fallback" id="fallback" hidden>
+                <h3>3D viewer unavailable</h3>
+                <p>The model needs WebGL 2 and the lab’s local Three.js modules. The molecule’s information is still available below.</p>
+              </div>
+            </figure>
+            <div id="legend" class="legend" aria-label="Element and bond legend"></div>
+            <div class="inspector" id="inspector" aria-live="polite" aria-atomic="true">
+              <span class="inspect-symbol" id="inspect-symbol">?</span>
+              <div>
+                <strong id="inspect-title">Click an atom.</strong>
+                <p id="inspect-description">The count has to match the formula.</p>
+                <p class="check" id="inspect-check"></p>
+              </div>
+            </div>
+          </div>
+
+          <article class="glass readout" id="readout" hidden aria-labelledby="molecule-name">
+            <div class="readout-top">
+              <div class="eyebrow" id="category-name"></div>
+              <span class="badge" id="mode-badge"></span>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <h3 id="molecule-name"></h3>
+              <div class="formula-line">
+                <span class="big-formula" id="formula"></span>
+                <span class="formula-label" id="formula-label"></span>
+              </div>
+            </div>
+            <p class="teach" id="teach"></p>
+            <div class="metrics" id="metrics">
+              <div class="metric">
+                <span id="atom-caption">Atoms</span>
+                <strong id="atom-count"></strong>
+                <small id="composition"></small>
+              </div>
+              <div class="metric">
+                <span id="bond-caption">Bond connections</span>
+                <strong id="bond-count"></strong>
+                <small id="bond-summary"></small>
+              </div>
+            </div>
+            <p class="notice" id="notice" hidden></p>
+            <div class="facts" id="facts" hidden></div>
+            <p class="note" id="note" hidden></p>
+            <div class="world-copy">
+              <h4>In the real world</h4>
+              <p id="world"></p>
+            </div>
+          </article>
+
+          <div class="pager" id="pager" hidden>
+            <button type="button" class="control" id="previous"><span aria-hidden="true">←</span> Previous</button>
+            <button type="button" class="control" id="next">Next <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
       </div>
     </section>
-  </div>
+
+    <section class="lesson" aria-labelledby="world-title">
+      <div class="section-head">
+        <span class="number">02</span>
+        <div>
+          <div class="eyebrow">Chemistry at work</div>
+          <h2 id="world-title">In the real world</h2>
+        </div>
+      </div>
+      <div class="world-grid">
+        <article class="glass world-card">
+          <h3>Water <span>· H₂O</span></h3>
+          <div class="profession">Physicians, nurses and water-treatment engineers</div>
+          <p>Water is the solvent in blood. Treatment engineers bring it to the tap. Its two hydrogen atoms meet oxygen at an angle, giving the molecule its bent shape.</p>
+        </article>
+        <article class="glass world-card" style="--accent:#ff938e">
+          <h3>Oxygen <span>· O₂</span></h3>
+          <div class="profession">Respiratory therapists</div>
+          <p>Oxygen gas is two oxygen atoms. In this gallery, ozone is three. Scientists track ozone high up, where it blocks UV, and near the ground, where it irritates lungs.</p>
+        </article>
+        <article class="glass world-card" style="--accent:#c5afff">
+          <h3>Methane <span>· CH₄</span></h3>
+          <div class="profession">Gas engineers and farmers</div>
+          <p>Methane is the main part of natural gas. One carbon atom sits in the middle of four hydrogen atoms, arranged toward the corners of a tetrahedron.</p>
+        </article>
+        <article class="glass world-card">
+          <h3>Ethanol <span>· C₂H₆O</span></h3>
+          <div class="profession">Brewers, pharmacists and chemical engineers</div>
+          <p>Ethanol is the alcohol in beer, wine and spirits. Its model has a lesson of its own.</p>
+          <a href="05-ethanol.html">Explore ethanol →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson" aria-labelledby="groups-title">
+      <div class="section-head">
+        <span class="number">03</span>
+        <div>
+          <div class="eyebrow">Collection guide</div>
+          <h2 id="groups-title">The ten groups</h2>
+          <p>Each group brings together molecules with a shared theme.</p>
+        </div>
+      </div>
+      <div id="groups" class="group-grid"></div>
+    </section>
+
+    <section class="quiz glass" aria-labelledby="quiz-title">
+      <div class="eyebrow">Review</div>
+      <h2 id="quiz-title">Check yourself</h2>
+      <details>
+        <summary>What is a molecule?</summary>
+        <p>Two or more atoms held by chemical bonds. The oxygen you breathe is O₂. Water is two hydrogens and one oxygen.</p>
+      </details>
+      <details>
+        <summary>What does “piece” mean on a formula?</summary>
+        <p>A short length of a repeating chain. A polyethylene bag repeats that pattern thousands of times.</p>
+      </details>
+      <details>
+        <summary>Why do some names open words and no model?</summary>
+        <p>The page still gives the name, formula and what it does. A model is drawn when there is an exact structure to show.</p>
+      </details>
+      <details>
+        <summary>Where is ethanol?</summary>
+        <p>On <a href="05-ethanol.html" style="color:var(--cyan)">its own page</a>, linked from the history group and the lesson bar.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <b>Related lessons</b>
+    <a href="../">Periodic table</a>
+    <span class="separator">·</span>
+    <a href="02-bonds.html">How atoms bond</a>
+    <span class="separator">·</span>
+    <a href="03-shape.html">How molecules shape</a>
+    <span class="separator">·</span>
+    <a href="05-ethanol.html">Ethanol</a>
+  </footer>
 </div>
-<noscript>
-  <p>Scripts list the molecules and draw the models. The definition under the title, the four jobs, the ten groups, and Check yourself are on the page without a script.</p>
-</noscript>
-<script type="importmap">
-{
-  "imports": {
-    "three": "../assets/vendor/three/build/three.module.js",
-    "three/addons/": "../assets/vendor/three/examples/jsm/"
-  }
-}
-</script>
+
 <script type="module">
-import { CATEGORIES, MOLECULES } from "./04-molecules/molecules-data.js";
-import { GEOMETRIES } from "./04-molecules/geometries.js";
-import { createViewer, bondRecords, angleAt } from "./04-molecules.js";
+const byId = id => document.getElementById(id);
+const still = new URLSearchParams(location.search).get('still') === '1';
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+const compactQuery = matchMedia('(max-width: 880px)');
+const quiet = () => still || motionQuery.matches;
+const clamp = (value,minimum,maximum) => Math.max(minimum,Math.min(maximum,value));
+const pad = value => String(value).padStart(2,'0');
 
-const NAMES = {
-  H: "hydrogen", C: "carbon", N: "nitrogen", O: "oxygen",
-  F: "fluorine", P: "phosphorus", S: "sulfur", Cl: "chlorine",
-  Mg: "magnesium", Si: "silicon", Fe: "iron", Na: "sodium",
+if(still) document.documentElement.classList.add('still');
+
+const elements = {
+  H:{name:'Hydrogen',color:0xe9edf7,ink:'#edf1fa',radius:.31,roughness:.25,metalness:.03},
+  C:{name:'Carbon',color:0x35445f,ink:'#b1c4e2',radius:.47,roughness:.27,metalness:.24},
+  O:{name:'Oxygen',color:0xf56d72,ink:'#ff938e',radius:.44,roughness:.24,metalness:.08},
+  N:{name:'Nitrogen',color:0x9f81eb,ink:'#c5afff',radius:.455,roughness:.26,metalness:.07},
+  S:{name:'Sulfur',color:0x42c9b4,ink:'#72e6cf',radius:.54,roughness:.28,metalness:.12},
+  F:{name:'Fluorine',color:0x6aaff2,ink:'#9ecbff',radius:.414,roughness:.23,metalness:.08},
+  Si:{name:'Silicon',color:0xd18fc9,ink:'#edb4e4',radius:.56,roughness:.29,metalness:.16},
+  Mg:{name:'Magnesium',color:0x9aa9c3,ink:'#d3dff3',radius:.57,roughness:.32,metalness:.48}
 };
-const SWATCH = {
-  H: "#ffffff", C: "#909090", N: "#3050F8", O: "#FF0D0D",
-  F: "#90E050", P: "#FF8000", S: "#FFFF30", Cl: "#1FF01F",
-  Si: "#F0C8A0", Mg: "#8AFF00",
+
+const orderNames = {
+  1:'single',
+  2:'double',
+  3:'triple',
+  1.5:'aromatic',
+  4:'aromatic',
+  5:'delocalized'
 };
 
-const byId = Object.fromEntries(MOLECULES.map((m) => [m.id, m]));
-const countEl = document.querySelector(".mast .num");
-if (countEl) countEl.textContent = String(MOLECULES.length);
-const catalog = document.getElementById("catalog");
-const view = document.getElementById("view");
-const readout = document.getElementById("readout");
-function syncReadoutCue() {
-  const lesson = readout.closest(".lesson");
-  if (!lesson) return;
-  const extra = readout.scrollHeight - readout.clientHeight;
-  const room = readout.scrollHeight - readout.scrollTop - readout.clientHeight;
-  lesson.classList.toggle("is-more", extra > 8 && room > 8);
-}
-readout.addEventListener("scroll", syncReadoutCue, { passive: true });
-window.addEventListener("resize", syncReadoutCue);
+const modeNames = {
+  ballstick:'model',
+  schematic:'pattern',
+  'card-only':'facts'
+};
 
-function formatFormula(raw) {
-  if (!raw) return "";
-  const body = raw.replace(/([A-Z][a-z]?)(\d*)/g, (_, el, n) => (n ? `${el}<sub>${n}</sub>` : el));
-  return body.replace(/\+/g, "<sup>+</sup>");
-}
-function displayFormula(m) {
-  return formatFormula(m.formulaLabel || m.formula || "");
-}
-function parseFormula(formula) {
-  const counts = {};
-  const re = /([A-Z][a-z]?)(\d*)/g;
-  let match;
-  while ((match = re.exec(formula))) {
-    counts[match[1]] = (counts[match[1]] || 0) + (match[2] ? Number(match[2]) : 1);
-  }
-  return counts;
-}
-function sameCounts(a, b) {
-  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
-  for (const k of keys) if ((a[k] || 0) !== (b[k] || 0)) return false;
-  return true;
-}
-function badge(m) {
-  if (m.structureMode === "ballstick") return "Ball and stick";
-  if (m.structureMode === "schematic") return "Predicted pattern";
-  return "";
-}
-function footer(m) {
-  if (m.restraint) return "Public facts only.";
-  return "";
-}
-function worldBlock(m) {
-  if (!m.world) return null;
-  const wrap = document.createElement("section");
-  wrap.className = "world";
-  const heading = document.createElement("h3");
-  heading.textContent = "In the real world";
-  const p = document.createElement("p");
-  p.textContent = m.world;
-  wrap.append(heading, p);
-  return wrap;
+const digitMap = '₀₁₂₃₄₅₆₇₈₉';
+
+function plainDigits(value){
+  return String(value ?? '').replace(/[₀-₉]/g,digit => String(digitMap.indexOf(digit)));
 }
 
-CATEGORIES.forEach((cat, i) => {
-  const section = document.createElement("section");
-  section.className = "group";
-  section.id = "group-" + cat.id;
-  const h = document.createElement("h2");
-  const idx = document.createElement("span");
-  idx.className = "idx";
-  idx.textContent = String(i + 1).padStart(2, "0");
-  h.append(idx, document.createTextNode(cat.name));
-  const blurb = document.createElement("p");
-  blurb.className = "blurb";
-  blurb.textContent = cat.blurb;
-  section.append(h, blurb);
-  for (const m of MOLECULES.filter((row) => row.category === cat.id)) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "mol";
-    btn.dataset.id = m.id;
-    const who = document.createElement("span");
-    who.className = "who";
-    who.textContent = m.name;
-    const meta = document.createElement("span");
-    meta.className = "meta";
-    meta.innerHTML = displayFormula(m);
-    if (m.structureMode === "ballstick") {
-      const tag = document.createElement("b");
-      tag.textContent = "model";
-      meta.prepend(tag);
-    } else if (m.structureMode === "schematic") {
-      const tag = document.createElement("b");
-      tag.textContent = "pattern";
-      meta.prepend(tag);
+function formulaText(value){
+  return plainDigits(value).replace(/\d/g,digit => digitMap[Number(digit)]);
+}
+
+function putFormula(node,value){
+  node.replaceChildren();
+  const parts = plainDigits(value).split(/(\d+)/);
+  for(const part of parts){
+    if(!part) continue;
+    if(/^\d+$/.test(part)){
+      const subscript = document.createElement('sub');
+      subscript.textContent = part;
+      node.append(subscript);
+    }else{
+      node.append(document.createTextNode(part));
     }
-    btn.append(who, meta);
-    btn.addEventListener("click", () => openMolecule(m.id, true));
-    section.append(btn);
   }
-  if (cat.id === "history") {
-    const door = document.createElement("a");
-    door.className = "door";
-    door.href = "05-ethanol.html";
-    const who = document.createElement("span");
-    who.className = "who";
-    who.textContent = "Ethanol";
-    const meta = document.createElement("span");
-    meta.className = "meta";
-    meta.innerHTML = "<b>model</b>C<sub>2</sub>H<sub>6</sub>O";
-    door.append(who, meta);
-    section.append(door);
-  }
-  catalog.append(section);
-});
-
-let viewer = null;
-try {
-  viewer = createViewer(document.getElementById("stage"));
-  if (!viewer.ok) throw viewer.error || new Error("no-gl");
-  viewer.onPick((index) => {
-    if (!current || current.structureMode !== "ballstick") return;
-    renderPick(index);
-  });
-} catch (e) {
-  console.error(e);
-  errEl.style.display = "block";
-  errEl.textContent = "This browser can’t draw the 3D molecule. The cards still open.";
-  viewer = null;
+  node.setAttribute('aria-label',plainDigits(value));
 }
 
-let current = null;
-
-function setCurrentButton(id) {
-  for (const btn of catalog.querySelectorAll(".mol")) {
-    btn.setAttribute("aria-current", btn.dataset.id === id ? "true" : "false");
-  }
+function make(tag,className,text){
+  const node = document.createElement(tag);
+  if(className) node.className = className;
+  if(text !== undefined) node.textContent = String(text);
+  return node;
 }
 
-function bondLine(geo) {
-  const rows = bondRecords(geo);
-  const groups = new Map();
-  for (const row of rows) {
-    const pair = [row.elA, row.elB].sort().join("");
-    const key = pair + ":" + row.order;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(row.angstrom);
-  }
-  const markFor = { 1: "–", 1.5: "–", 2: "=", 3: "≡", 4: "–", 5: "–" };
-  const bits = [];
-  for (const [key, lengths] of groups) {
-    const [pair, order] = key.split(":");
-    const lo = Math.min(...lengths);
-    const hi = Math.max(...lengths);
-    const shown = Math.abs(hi - lo) < 0.008 ? lo.toFixed(3) : `${lo.toFixed(3)}–${hi.toFixed(3)}`;
-    const word = order === "4" || order === "1.5" ? "aromatic " : order === "5" ? "partial " : "";
-    bits.push(`${word}${pair[0]}${markFor[order] || "–"}${pair.slice(1)} ${shown} Å${lengths.length > 1 ? ` ×${lengths.length}` : ""}`);
-  }
-  return bits.join(" · ");
+function normalized(value){
+  return plainDigits(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+    .toLowerCase().replace(/[\s·_–—-]+/g,'');
 }
 
-function countLine(geo) {
-  const counts = {};
-  for (const a of geo.atoms) counts[a.el] = (counts[a.el] || 0) + 1;
-  return counts;
-}
+function parseFormula(raw){
+  const text = plainDigits(raw).replace(/\s+/g,'');
+  if(!text) return null;
+  let cursor = 0;
 
-const errEl = document.createElement("p");
-errEl.id = "err";
-errEl.setAttribute("role", "status");
+  function readCount(){
+    const start = cursor;
+    while(cursor < text.length && /\d/.test(text[cursor])) cursor++;
+    if(start === cursor) return 1;
+    const count = Number(text.slice(start,cursor));
+    if(!Number.isSafeInteger(count) || count < 1) throw new Error('Invalid count');
+    return count;
+  }
 
-function renderPick(index) {
-  const pick = readout.querySelector(".pick");
-  if (!pick || !current) return;
-  const geo = GEOMETRIES[current.id];
-  if (index == null || !geo) {
-    pick.textContent = "Click an atom. The count has to match the formula.";
-    return;
-  }
-  const atom = geo.atoms[index];
-  const touch = bondRecords(geo).filter((b) => b.i === index || b.j === index);
-  const bits = touch.map((b) => {
-    const other = b.i === index ? b.elB : b.elA;
-    const glyph = b.order === 2 ? "=" : b.order === 3 ? "≡" : "–";
-    const word = b.order === 1.5 || b.order === 4 ? "aromatic " : b.order === 5 ? "partial " : "";
-    return `${word}${atom.el}${glyph}${other} ${b.angstrom.toFixed(3)} Å`;
-  });
-  const ang = angleAt(geo, index);
-  const angBit = ang == null ? "" : ` · angle ${ang.toFixed(1)}°`;
-  pick.textContent = `${NAMES[atom.el] || atom.el} · ${bits.join(" · ")}${angBit}`;
-}
-
-function showModel(m) {
-  const geo = GEOMETRIES[m.id];
-  view.className = "view mode-model";
-  readout.scrollTop = 0;
-  readout.replaceChildren();
-  if (!geo) {
-    errEl.style.display = "block";
-    errEl.textContent = "This model is not on the page yet.";
-    readout.append(errEl);
-    requestAnimationFrame(syncReadoutCue);
-    return;
-  }
-  const got = countLine(geo);
-  if (m.formula && !sameCounts(got, parseFormula(m.formula))) {
-    errEl.style.display = "block";
-    errEl.textContent = "The atom count does not match the formula, so the model stays hidden.";
-    readout.append(errEl);
-    requestAnimationFrame(syncReadoutCue);
-    return;
-  }
-  errEl.style.display = "none";
-  if (viewer) {
-    viewer.setVisible(true);
-    viewer.show(geo);
-  }
-  const els = Object.keys(got);
-  const head = document.createElement("div");
-  head.className = "head";
-  const h = document.createElement("h2");
-  h.textContent = m.name;
-  const formula = document.createElement("p");
-  formula.className = "formula";
-  formula.innerHTML = displayFormula(m);
-  head.append(h, formula);
-  const b = document.createElement("p");
-  b.className = "badge";
-  b.textContent = badge(m);
-  const teach = document.createElement("p");
-  teach.className = "teach";
-  teach.textContent = m.teach;
-  const bonds = document.createElement("p");
-  bonds.className = "bonds";
-  const countText = els.map((el) => `${got[el]} ${el}`).join(" · ");
-  bonds.textContent = `${countText} · ${bondLine(geo)}`;
-  readout.append(head, b, teach);
-  if (m.note) {
-    const note = document.createElement("p");
-    note.className = "note";
-    note.textContent = m.note;
-    readout.append(note);
-  }
-  const world = worldBlock(m);
-  if (world) readout.append(world);
-  readout.append(bonds);
-  const pick = document.createElement("p");
-  pick.className = "pick";
-  pick.textContent = "Click an atom. The count has to match the formula.";
-  readout.append(pick);
-  const sw = document.createElement("div");
-  sw.className = "swatch";
-  for (const el of els) {
-    const span = document.createElement("span");
-    const chip = document.createElement("i");
-    chip.style.background = SWATCH[el] || "#c8b8d4";
-    span.append(chip, document.createTextNode(NAMES[el] || el));
-    sw.append(span);
-  }
-  readout.append(sw);
-  const line = footer(m);
-  if (line) {
-    const hold = document.createElement("p");
-    hold.className = "hold";
-    hold.textContent = line;
-    readout.append(hold);
-  }
-  if (viewer) viewer.resize();
-  requestAnimationFrame(syncReadoutCue);
-}
-
-function svgEl(name, attrs) {
-  const el = document.createElementNS("http://www.w3.org/2000/svg", name);
-  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
-  return el;
-}
-
-function patternSketch(kind) {
-  const fig = document.createElement("figure");
-  fig.className = "sketch";
-  const svg = svgEl("svg", { viewBox: "0 0 420 150", role: "img" });
-  const ink = "rgba(239,230,242,0.88)";
-  const accent = "#c8ff3d";
-  if (kind === "graphyne") {
-    const title = svgEl("title", {});
-    title.textContent = "Predicted graphyne pattern: hexagons joined by a triple-bond link";
-    svg.append(title);
-    const hex = (cx, cy, r) => {
-      const pts = [];
-      for (let i = 0; i < 6; i++) {
-        const a = (i * Math.PI) / 3;
-        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+  function readGroup(close=''){
+    const counts = {};
+    while(cursor < text.length){
+      const token = text[cursor];
+      if(close && token === close){
+        cursor++;
+        return counts;
       }
-      return pts.map((p) => p.map((n) => n.toFixed(1)).join(",")).join(" ");
-    };
-    svg.append(svgEl("polygon", { points: hex(78, 78, 42), fill: "none", stroke: ink, "stroke-width": "2.2" }));
-    svg.append(svgEl("polygon", { points: hex(342, 78, 42), fill: "none", stroke: ink, "stroke-width": "2.2" }));
-    svg.append(svgEl("line", { x1: "120", y1: "78", x2: "168", y2: "78", stroke: ink, "stroke-width": "2.2" }));
-    svg.append(svgEl("line", { x1: "184", y1: "78", x2: "258", y2: "78", stroke: accent, "stroke-width": "2.4" }));
-    svg.append(svgEl("line", { x1: "184", y1: "72", x2: "258", y2: "72", stroke: accent, "stroke-width": "1.4" }));
-    svg.append(svgEl("line", { x1: "184", y1: "84", x2: "258", y2: "84", stroke: accent, "stroke-width": "1.4" }));
-    svg.append(svgEl("line", { x1: "274", y1: "78", x2: "300", y2: "78", stroke: ink, "stroke-width": "2.2" }));
-    const cap = svgEl("text", { x: "221", y: "56", fill: accent, "font-family": "Space Mono, ui-monospace, monospace", "font-size": "13", "text-anchor": "middle" });
-    cap.textContent = "triple bond";
-    svg.append(cap);
-  } else if (kind === "carbyne") {
-    svg.append(svgEl("title", {}));
-    svg.querySelector("title").textContent = "Predicted carbyne pattern: single and triple bonds alternating";
-    const marks = [
-      [36, 70, 78, 70, ink, "2.4"],
-      [96, 64, 150, 64, accent, "1.5"],
-      [96, 70, 150, 70, accent, "2.4"],
-      [96, 76, 150, 76, accent, "1.5"],
-      [168, 70, 210, 70, ink, "2.4"],
-      [228, 64, 282, 64, accent, "1.5"],
-      [228, 70, 282, 70, accent, "2.4"],
-      [228, 76, 282, 76, accent, "1.5"],
-      [300, 70, 342, 70, ink, "2.4"],
-    ];
-    for (const [x1, y1, x2, y2, stroke, w] of marks) {
-      svg.append(svgEl("line", { x1, y1, x2, y2, stroke, "stroke-width": w }));
+      if(token === '(' || token === '['){
+        cursor++;
+        const inner = readGroup(token === '(' ? ')' : ']');
+        const multiplier = readCount();
+        for(const [symbol,count] of Object.entries(inner)){
+          counts[symbol] = (counts[symbol] || 0) + count * multiplier;
+        }
+        continue;
+      }
+      if(!/[A-Z]/.test(token)) throw new Error('Invalid symbol');
+      let symbol = text[cursor++];
+      if(cursor < text.length && /[a-z]/.test(text[cursor])) symbol += text[cursor++];
+      counts[symbol] = (counts[symbol] || 0) + readCount();
     }
-    "C C C C C".split(" ").forEach((label, i) => {
-      const t = svgEl("text", { x: String(48 + i * 72), y: "108", fill: ink, "font-family": "Space Mono, ui-monospace, monospace", "font-size": "16", "text-anchor": "middle" });
-      t.textContent = label;
-      svg.append(t);
+    if(close) throw new Error('Unclosed group');
+    return counts;
+  }
+
+  try{
+    const counts = readGroup();
+    return Object.keys(counts).length ? counts : null;
+  }catch{
+    return null;
+  }
+}
+
+function atomCounts(atoms){
+  const counts = {};
+  for(const atom of atoms) counts[atom.el] = (counts[atom.el] || 0) + 1;
+  return counts;
+}
+
+function matchesFormula(counts,actual){
+  if(!counts || !actual) return false;
+  const symbols = new Set([...Object.keys(counts),...Object.keys(actual)]);
+  return [...symbols].every(symbol => (counts[symbol] || 0) === (actual[symbol] || 0));
+}
+
+function readableComposition(counts){
+  return Object.entries(counts).map(([symbol,count]) => `${count} ${symbol}`).join(' · ');
+}
+
+function bondSummary(bonds){
+  const groups = new Map();
+  for(const bond of bonds){
+    const label = orderNames[bond[2]] || 'single';
+    groups.set(label,(groups.get(label) || 0) + 1);
+  }
+  return [...groups].map(([label,count]) => `${count} ${label}`).join(' · ') || 'No connections shown';
+}
+
+function validGeometry(geometry){
+  if(!geometry || !Array.isArray(geometry.atoms) || !geometry.atoms.length ||
+    !Array.isArray(geometry.bonds)) return false;
+  if(!geometry.atoms.every(atom => atom && Object.hasOwn(elements,atom.el) &&
+    [atom.x,atom.y,atom.z].every(Number.isFinite))) return false;
+  return geometry.bonds.every(bond => Array.isArray(bond) &&
+    bond.length >= 3 && Number.isInteger(bond[0]) && Number.isInteger(bond[1]) &&
+    bond[0] >= 0 && bond[1] >= 0 && bond[0] !== bond[1] &&
+    bond[0] < geometry.atoms.length && bond[1] < geometry.atoms.length &&
+    [1,2,3,1.5,4,5].includes(bond[2]));
+}
+
+function carbynePattern(){
+  const atoms = [];
+  const bonds = [];
+  let position = 0;
+  for(let index=0;index<10;index++){
+    atoms.push({el:'C',x:position,y:0,z:0});
+    if(index < 9){
+      const order = index % 2 === 0 ? 3 : 1;
+      bonds.push([index,index+1,order]);
+      position += order === 3 ? 1.23 : 1.38;
+    }
+  }
+  return {atoms,bonds,pattern:true};
+}
+
+function graphynePattern(){
+  const atoms = [];
+  const bonds = [];
+  const ringRadius = 1.4;
+  const bridgeLength = 1.4 + 1.22 + 1.4;
+  const centerDistance = ringRadius * 2 + bridgeLength;
+  const rings = [];
+  function addAtom(x,y){
+    atoms.push({el:'C',x,y,z:0});
+    return atoms.length - 1;
+  }
+  function addRing(x,y){
+    const ring = [];
+    for(let index=0;index<6;index++){
+      const angle = index * Math.PI / 3;
+      ring.push(addAtom(x + ringRadius * Math.cos(angle),y + ringRadius * Math.sin(angle)));
+    }
+    for(let index=0;index<6;index++){
+      bonds.push([ring[index],ring[(index+1)%6],1.5]);
+    }
+    rings.push(ring);
+  }
+  addRing(0,0);
+  for(const direction of [0,2,4]){
+    const angle = direction * Math.PI / 3;
+    const dx = Math.cos(angle);
+    const dy = Math.sin(angle);
+    addRing(centerDistance * dx,centerDistance * dy);
+    const first = addAtom((ringRadius+1.4)*dx,(ringRadius+1.4)*dy);
+    const second = addAtom((ringRadius+2.62)*dx,(ringRadius+2.62)*dy);
+    bonds.push([rings[0][direction],first,1]);
+    bonds.push([first,second,3]);
+    bonds.push([second,rings[rings.length-1][(direction+3)%6],1]);
+  }
+  return {atoms,bonds,pattern:true};
+}
+
+function predictedGeometry(entry){
+  const key = normalized(`${entry.id} ${entry.name}`);
+  if(key.includes('graphyne')) return graphynePattern();
+  if(key.includes('carbyne')) return carbynePattern();
+  return null;
+}
+
+let categories = [];
+let molecules = [];
+let geometries = {};
+let activeEntry = null;
+let currentModel = null;
+let graphics = null;
+let graphicsUnavailable = false;
+let selectedFilter = 'all';
+let filteredEntries = [];
+const categoryMap = new Map();
+const catalogRows = new Map();
+const catalogGroups = [];
+const moleculeIndex = new Map();
+
+function categoryFor(entry){
+  return categoryMap.get(String(entry.category));
+}
+
+function factsGroup(entry){
+  const category = categoryFor(entry);
+  const label = `${category?.id ?? ''} ${category?.name ?? ''}`;
+  return /explosiv|high[\s_-]*energy|energetic[\s_-]*materials/i.test(label);
+}
+
+function effectiveMode(entry){
+  if(factsGroup(entry)) return 'card-only';
+  return Object.hasOwn(modeNames,entry.structureMode) ? entry.structureMode : 'card-only';
+}
+
+function presentation(entry){
+  const mode = effectiveMode(entry);
+  if(mode === 'card-only') return {mode,geometry:null};
+  if(mode === 'schematic') return {mode,geometry:predictedGeometry(entry)};
+  const geometry = geometries[entry.id];
+  if(!validGeometry(geometry)) return {mode:'card-only',geometry:null,missing:true};
+  const expected = parseFormula(entry.formula);
+  const actual = atomCounts(geometry.atoms);
+  if(!matchesFormula(expected,actual)){
+    return {mode:'card-only',geometry:null,mismatch:true};
+  }
+  return {mode,geometry,expected,actual};
+}
+
+function renderGroups(){
+  const host = byId('groups');
+  host.replaceChildren();
+  categories.forEach((category,index) => {
+    const count = molecules.filter(entry => String(entry.category) === String(category.id)).length;
+    const card = make('article','glass group-card');
+    const number = make('span','serif',pad(index+1));
+    const copy = make('div');
+    copy.append(
+      make('h3','',category.name),
+      make('p','',category.blurb),
+      make('small','',`${count} ${count === 1 ? 'entry' : 'entries'}`)
+    );
+    card.append(number,copy);
+    host.append(card);
+  });
+}
+
+function buildCatalog(){
+  const host = byId('catalog-list');
+  host.replaceChildren();
+  catalogRows.clear();
+  catalogGroups.length = 0;
+
+  for(const category of categories){
+    const entries = molecules.filter(entry => String(entry.category) === String(category.id));
+    const group = make('details','category');
+    const summary = make('summary');
+    const count = make('span','count',entries.length);
+    summary.append(make('span','',category.name),count);
+    const rows = make('div','rows');
+    group.append(summary,rows);
+    host.append(group);
+
+    const record = {category,group,count,entries,rows,ethanol:null};
+    catalogGroups.push(record);
+
+    for(const entry of entries){
+      const index = moleculeIndex.get(entry.id);
+      const mode = effectiveMode(entry);
+      const row = make('button','row');
+      row.type = 'button';
+      row.setAttribute('aria-pressed','false');
+      row.setAttribute('aria-label',`${index+1}. ${entry.name}, ${plainDigits(entry.formula)}, ${modeNames[mode]}`);
+      const number = make('span','index',String(index+1).padStart(3,'0'));
+      const label = make('span');
+      const name = make('span','row-name',entry.name);
+      const formula = make('span','row-formula');
+      putFormula(formula,entry.formula);
+      label.append(name,formula);
+      const badge = make('span','badge',modeNames[mode]);
+      badge.dataset.mode = mode;
+      row.append(number,label,badge);
+      row.addEventListener('click',() => selectEntry(entry,true));
+      rows.append(row);
+      catalogRows.set(entry.id,{row,record,badge});
+    }
+
+    if(/history|historic/i.test(`${category.id} ${category.name}`)){
+      const link = make('a','row ethanol-link');
+      link.href = '05-ethanol.html';
+      const label = make('span');
+      label.append(make('span','row-name','Ethanol · C₂H₆O'));
+      link.append(make('span','index','↗'),label,make('span','badge','lesson'));
+      rows.append(link);
+      record.ethanol = link;
+    }
+
+    group.addEventListener('toggle',() => {
+      if(!compactQuery.matches || !group.open || byId('search').value.trim()) return;
+      for(const other of catalogGroups){
+        if(other.group !== group) other.group.open = false;
+      }
     });
   }
-  const cap = document.createElement("figcaption");
-  cap.textContent = "Predicted pattern.";
-  fig.append(svg, cap);
-  return fig;
+
+  const empty = make('p','empty','No molecules match that search.');
+  empty.id = 'empty';
+  empty.hidden = true;
+  host.append(empty);
+  applyFilter();
 }
 
-function showCard(m) {
-  view.className = "view mode-card";
-  if (viewer) viewer.setVisible(false);
-  readout.scrollTop = 0;
-  readout.replaceChildren();
-  const h = document.createElement("h2");
-  h.textContent = m.name;
-  const formula = document.createElement("p");
-  formula.className = "formula";
-  formula.innerHTML = displayFormula(m);
-  const teach = document.createElement("p");
-  teach.className = "teach";
-  teach.textContent = m.teach;
-  readout.append(h, formula);
-  const label = badge(m);
-  if (label) {
-    const b = document.createElement("p");
-    b.className = "badge";
-    b.textContent = label;
-    readout.append(b);
+function applyFilter(){
+  const query = normalized(byId('search').value);
+  const filtered = new Set();
+  const searching = Boolean(query) || selectedFilter !== 'all';
+  for(const entry of molecules){
+    const matches = !query || normalized(`${entry.name} ${entry.formula}`).includes(query);
+    const modeMatches = selectedFilter === 'all' || effectiveMode(entry) === selectedFilter;
+    const visible = matches && modeMatches;
+    const item = catalogRows.get(entry.id);
+    if(item) item.row.hidden = !visible;
+    if(visible) filtered.add(entry.id);
   }
-  readout.append(teach);
-  if (m.sketch) readout.append(patternSketch(m.sketch));
-  if (m.facts && m.facts.length) {
-    const facts = document.createElement("div");
-    facts.className = "facts";
-    for (const [k, v] of m.facts) {
-      const item = document.createElement("div");
-      item.className = "fact";
-      const key = document.createElement("p");
-      key.className = "k";
-      key.textContent = k;
-      const val = document.createElement("p");
-      val.className = "v";
-      val.textContent = v;
-      item.append(key, val);
-      facts.append(item);
+
+  let ethanolVisible = false;
+  for(const record of catalogGroups){
+    const count = record.entries.filter(entry => filtered.has(entry.id)).length;
+    const showEthanol = Boolean(record.ethanol) && selectedFilter === 'all' &&
+      (!query || normalized('Ethanol C2H6O').includes(query));
+    if(record.ethanol) record.ethanol.hidden = !showEthanol;
+    ethanolVisible ||= showEthanol;
+    record.group.hidden = count === 0 && !showEthanol;
+    record.count.textContent = searching ? `${count} / ${record.entries.length}` : String(count);
+    if(searching) record.group.open = !record.group.hidden;
+    else record.group.open = !compactQuery.matches &&
+      record.entries.some(entry => activeEntry && entry.id === activeEntry.id);
+  }
+
+  filteredEntries = molecules.filter(entry => filtered.has(entry.id));
+  byId('result-count').textContent = searching ?
+    `${filteredEntries.length} of ${molecules.length}` :
+    `${molecules.length} molecules`;
+  byId('empty').hidden = filteredEntries.length > 0 || ethanolVisible;
+  updatePager();
+}
+
+function updatePager(){
+  const index = filteredEntries.findIndex(entry => activeEntry && entry.id === activeEntry.id);
+  byId('previous').disabled = index <= 0;
+  byId('next').disabled = !filteredEntries.length || index === filteredEntries.length-1;
+}
+
+function pageBy(direction){
+  const index = filteredEntries.findIndex(entry => activeEntry && entry.id === activeEntry.id);
+  const next = index < 0 ? 0 : index + direction;
+  if(next < 0 || next >= filteredEntries.length) return;
+  selectEntry(filteredEntries[next],true);
+}
+
+function renderFacts(value){
+  const host = byId('facts');
+  host.replaceChildren();
+  host.hidden = true;
+  if(value === null || value === undefined || value === '') return;
+
+  function addFact(label,content){
+    if(content === null || content === undefined || content === '') return;
+    if(Array.isArray(content)){
+      for(const item of content) addFact(label,item);
+      return;
     }
-    readout.append(facts);
+    if(typeof content === 'object'){
+      const heading = content.label ?? content.title ?? content.name ?? label;
+      const body = content.value ?? content.text ?? content.description ?? content.detail;
+      if(body !== undefined){
+        addFact(heading,body);
+      }else{
+        for(const [key,item] of Object.entries(content)){
+          addFact(key.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/_/g,' '),item);
+        }
+      }
+      return;
+    }
+    const card = make('dl','fact');
+    if(label) card.append(make('dt','',label));
+    card.append(make('dd','',content));
+    host.append(card);
   }
-  const world = worldBlock(m);
-  if (world) readout.append(world);
-  if (m.note) {
-    const note = document.createElement("p");
-    note.className = "note";
-    note.textContent = m.note;
-    readout.append(note);
-  }
-  const line = footer(m);
-  if (line) {
-    const hold = document.createElement("p");
-    hold.className = "hold";
-    hold.textContent = line;
-    readout.append(hold);
-  }
-  requestAnimationFrame(syncReadoutCue);
+  addFact('',value);
+  host.hidden = !host.childElementCount;
 }
 
-function openMolecule(id, scroll) {
-  const m = byId[id];
-  if (!m) return;
-  current = m;
-  setCurrentButton(id);
-  if (scroll && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
-  if (m.structureMode === "ballstick") showModel(m);
-  else showCard(m);
-  if (scroll || location.hash === "#" + id) {
-    const btn = catalog.querySelector(`.mol[data-id="${id}"]`);
-    btn?.scrollIntoView({ block: "nearest" });
+function renderLegend(geometry){
+  const host = byId('legend');
+  host.replaceChildren();
+  const counts = atomCounts(geometry.atoms);
+  for(const [symbol,count] of Object.entries(counts)){
+    const element = elements[symbol];
+    const label = make('span');
+    const swatch = make('i','swatch');
+    swatch.style.setProperty('--swatch',`#${element.color.toString(16).padStart(6,'0')}`);
+    swatch.setAttribute('aria-hidden','true');
+    label.append(swatch,document.createTextNode(`${element.name} · ${symbol} × ${count}`));
+    host.append(label);
+  }
+  const orders = new Set(geometry.bonds.map(bond => orderNames[bond[2]]));
+  for(const label of orders){
+    const item = make('span');
+    const icon = make('i','bond-swatch');
+    icon.setAttribute('aria-hidden','true');
+    const lines = label === 'double' ? 2 : label === 'triple' ? 3 : 1;
+    for(let index=0;index<lines;index++) icon.append(make('i'));
+    item.append(icon,document.createTextNode(label[0].toUpperCase()+label.slice(1)));
+    host.append(item);
   }
 }
 
-const start = (location.hash || "").slice(1);
-openMolecule(byId[start] ? start : "buckminsterfullerene", false);
-if (document.fonts) {
-  document.fonts.ready.then(() => {
-    if (current && current.structureMode === "ballstick") showModel(current);
+function resetInspection(){
+  const pattern = currentModel?.mode === 'schematic';
+  byId('inspect-symbol').textContent = '?';
+  byId('inspect-symbol').style.color = 'var(--cyan)';
+  byId('inspect-title').textContent = 'Click an atom.';
+  byId('inspect-description').textContent = pattern ?
+    'Inspect the bonds in this predicted pattern.' :
+    'The count has to match the formula.';
+  byId('inspect-check').textContent = pattern ?
+    'A sample of the pattern, not a complete molecule.' :
+    'Atom count matches the formula.';
+}
+
+function inspectAtom(index){
+  const geometry = currentModel?.geometry;
+  const atom = geometry?.atoms[index];
+  if(!atom) return;
+  const element = elements[atom.el];
+  const neighbors = [];
+  for(const [first,second,order] of geometry.bonds){
+    if(first !== index && second !== index) continue;
+    const other = geometry.atoms[first === index ? second : first];
+    neighbors.push({symbol:other.el,order});
+  }
+  const grouped = new Map();
+  for(const neighbor of neighbors){
+    const key = `${neighbor.symbol}|${neighbor.order}`;
+    grouped.set(key,(grouped.get(key) || 0)+1);
+  }
+  const descriptions = [...grouped].map(([key,count]) => {
+    const [symbol,order] = key.split('|');
+    return `${count} ${elements[symbol].name.toLowerCase()} (${orderNames[order]})`;
+  });
+  const counts = atomCounts(geometry.atoms);
+  byId('inspect-symbol').textContent = atom.el;
+  byId('inspect-symbol').style.color = element.ink;
+  byId('inspect-title').textContent = `${element.name} · atom ${index+1}`;
+  byId('inspect-description').textContent = descriptions.length ?
+    `Bonds to ${descriptions.join(', ')}.` :
+    'No bonded neighbors are shown in this sample.';
+  byId('inspect-check').textContent = currentModel.mode === 'schematic' ?
+    `${counts[atom.el]} ${atom.el} atoms in the illustrated sample.` :
+    `${counts[atom.el]} ${atom.el} in the model · ${currentModel.expected[atom.el]} in the formula. Match.`;
+}
+
+function showViewerFailure(){
+  graphicsUnavailable = true;
+  byId('fallback').hidden = false;
+  byId('hud').hidden = true;
+  byId('leaders').style.display = 'none';
+  byId('stage-foot').hidden = true;
+  byId('reset').disabled = true;
+  byId('inspector').hidden = true;
+}
+
+function selectEntry(entry,userAction=false){
+  if(!entry) return;
+  activeEntry = entry;
+  currentModel = presentation(entry);
+  const {mode,geometry,mismatch,missing} = currentModel;
+  const category = categoryFor(entry);
+  const pattern = mode === 'schematic';
+
+  for(const [id,item] of catalogRows){
+    item.row.setAttribute('aria-pressed',String(id === entry.id));
+  }
+
+  const selected = catalogRows.get(entry.id);
+  if(selected){
+    selected.badge.textContent = modeNames[mode];
+    selected.badge.dataset.mode = mode;
+    if(!compactQuery.matches){
+      selected.record.group.open = true;
+      requestAnimationFrame(() => {
+        const host = byId('catalog-list');
+        const bounds = host.getBoundingClientRect();
+        const rowBounds = selected.row.getBoundingClientRect();
+        if(rowBounds.top < bounds.top || rowBounds.bottom > bounds.bottom){
+          host.scrollTop += rowBounds.top - bounds.top - 55;
+        }
+      });
+    }
+  }
+
+  byId('loading').hidden = true;
+  byId('readout').hidden = false;
+  byId('pager').hidden = false;
+  byId('display').hidden = !geometry;
+  byId('readout').style.marginTop = geometry ? '' : '0';
+  byId('category-name').textContent = category?.name || 'Molecular gallery';
+  byId('molecule-name').textContent = entry.name;
+  putFormula(byId('formula'),entry.formula);
+  byId('formula-label').textContent = entry.formulaLabel || '';
+  byId('formula-label').hidden = !entry.formulaLabel;
+  byId('mode-badge').dataset.mode = mode;
+  byId('mode-badge').textContent = pattern ? 'Predicted pattern' :
+    mode === 'ballstick' ? '3D model' : 'Public facts';
+  byId('teach').textContent = entry.teach || '';
+  byId('note').textContent = entry.note || '';
+  byId('note').hidden = !entry.note;
+  byId('world').textContent = entry.world || '';
+  byId('metrics').hidden = !geometry;
+  renderFacts(entry.facts);
+
+  const notice = byId('notice');
+  notice.classList.toggle('mismatch',Boolean(mismatch));
+  notice.hidden = false;
+  if(mismatch){
+    notice.textContent = 'The atom count does not match the formula, so the model stays hidden.';
+  }else if(missing){
+    notice.textContent = 'The structure is unavailable, so the picture stays off the page.';
+  }else if(pattern){
+    notice.textContent = geometry ?
+      entry.name.toLowerCase().includes('graphyne') ?
+        'Predicted pattern. Carbon hexagons are joined by links containing triple bonds. The model shows a small sample of the repeating sheet.' :
+        'Predicted pattern. Single and triple bonds alternate along the carbon chain. The model shows a short sample, not the whole chain.' :
+      'Predicted pattern. The picture stays off the page on purpose. This card gives the public facts without inventing a structure.';
+  }else if(!geometry){
+    notice.textContent = 'The picture stays off the page on purpose. This card gives the name, formula and public facts.';
+  }else{
+    notice.hidden = true;
+  }
+
+  if(geometry){
+    const counts = atomCounts(geometry.atoms);
+    byId('stage-name').textContent = entry.formula ? `${formulaText(entry.formula)} · ${entry.name}` : entry.name;
+    byId('stage').setAttribute('aria-label',`${entry.name}, ${pattern ? 'predicted pattern' : 'three-dimensional molecular model'}`);
+    byId('atom-caption').textContent = pattern ? 'Atoms in sample' : 'Atoms';
+    byId('bond-caption').textContent = pattern ? 'Links in sample' : 'Bond connections';
+    byId('atom-count').textContent = geometry.atoms.length;
+    byId('composition').textContent = readableComposition(counts);
+    byId('bond-count').textContent = geometry.bonds.length;
+    byId('bond-summary').textContent = bondSummary(geometry.bonds);
+    renderLegend(geometry);
+    resetInspection();
+    if(graphics) graphics.load(geometry,entry);
+    if(graphicsUnavailable) showViewerFailure();
+  }else{
+    if(graphics) graphics.clear();
+  }
+
+  updatePager();
+
+  if(userAction && compactQuery.matches){
+    requestAnimationFrame(() => {
+      byId('viewer').scrollIntoView({behavior:quiet() ? 'instant' : 'smooth',block:'start'});
+    });
+  }
+  if(!geometry || graphicsUnavailable) window.__ready = true;
+}
+
+byId('search').addEventListener('input',applyFilter);
+byId('previous').addEventListener('click',() => pageBy(-1));
+byId('next').addEventListener('click',() => pageBy(1));
+byId('reset').addEventListener('click',() => {
+  graphics?.reset();
+  resetInspection();
+});
+
+for(const button of document.querySelectorAll('[data-filter]')){
+  button.addEventListener('click',() => {
+    selectedFilter = button.dataset.filter;
+    for(const candidate of document.querySelectorAll('[data-filter]')){
+      candidate.setAttribute('aria-pressed',String(candidate === button));
+    }
+    applyFilter();
   });
 }
-window.addEventListener("hashchange", () => {
-  const id = location.hash.slice(1);
-  if (byId[id]) openMolecule(id, true);
-});
+
+compactQuery.addEventListener('change',applyFilter);
+
+async function startViewer(){
+  const [
+    THREE,
+    {OrbitControls},
+    {RoomEnvironment}
+  ] = await Promise.all([
+    import('three'),
+    import('three/addons/controls/OrbitControls.js'),
+    import('three/addons/environments/RoomEnvironment.js')
+  ]);
+
+  const stage = byId('stage');
+  const hud = byId('hud');
+  const leaders = byId('leaders');
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('webgl2',{
+    alpha:true,antialias:true,powerPreference:'high-performance'
+  });
+  if(!context) throw new Error('WebGL 2 unavailable');
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,context,alpha:true,antialias:true,powerPreference:'high-performance'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000,0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  canvas.tabIndex = 0;
+  stage.prepend(canvas);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(31,1,.05,160);
+  camera.position.set(0,.6,12);
+
+  const controls = new OrbitControls(camera,canvas);
+  controls.enablePan = false;
+  controls.enableDamping = !quiet();
+  controls.dampingFactor = .085;
+  controls.rotateSpeed = .7;
+  controls.zoomSpeed = .72;
+  controls.minPolarAngle = .035;
+  controls.maxPolarAngle = Math.PI-.035;
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const room = new RoomEnvironment();
+  const environment = pmrem.fromScene(room,.035);
+  scene.environment = environment.texture;
+  scene.environmentIntensity = .82;
+  room.dispose();
+  pmrem.dispose();
+
+  const key = new THREE.DirectionalLight(0xe5f2ff,2.55);
+  key.position.set(-5,8,7);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024,1024);
+  key.shadow.camera.left = -5;
+  key.shadow.camera.right = 5;
+  key.shadow.camera.bottom = -5;
+  key.shadow.camera.top = 5;
+  key.shadow.camera.near = .1;
+  key.shadow.camera.far = 30;
+  key.shadow.bias = -.0005;
+  key.shadow.normalBias = .012;
+  scene.add(key);
+
+  const rim = new THREE.DirectionalLight(0x9d8eff,2.3);
+  rim.position.set(4,2,-5);
+  scene.add(rim);
+
+  const fill = new THREE.DirectionalLight(0x83e7f5,1.15);
+  fill.position.set(5,-2,4);
+  scene.add(fill);
+
+  scene.add(new THREE.HemisphereLight(0xc4d9ff,0x29324d,.8));
+
+  const root = new THREE.Group();
+  const assembly = new THREE.Group();
+  root.add(assembly);
+  scene.add(root);
+
+  const sphere = new THREE.SphereGeometry(1,48,32);
+  const cylinder = new THREE.CylinderGeometry(1,1,1,20,1,false);
+  const materials = {};
+  for(const [symbol,element] of Object.entries(elements)){
+    materials[symbol] = new THREE.MeshPhysicalMaterial({
+      color:element.color,
+      roughness:element.roughness,
+      metalness:element.metalness,
+      clearcoat:.43,
+      clearcoatRoughness:.21,
+      sheen:.14,
+      sheenColor:new THREE.Color(symbol === 'C' ? 0x8499c3 : 0xdde9ff),
+      sheenRoughness:.52,
+      envMapIntensity:1.06
+    });
+  }
+
+  const bondMaterial = new THREE.MeshPhysicalMaterial({
+    color:0xa8bcd8,metalness:.52,roughness:.32,
+    clearcoat:.33,clearcoatRoughness:.24,envMapIntensity:1.12
+  });
+
+  const contact = new THREE.Mesh(
+    new THREE.PlaneGeometry(1,1),
+    new THREE.ShaderMaterial({
+      transparent:true,depthWrite:false,
+      uniforms:{strength:{value:.43}},
+      vertexShader:`
+        varying vec2 vUv;
+        void main(){
+          vUv=uv;
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);
+        }
+      `,
+      fragmentShader:`
+        varying vec2 vUv;
+        uniform float strength;
+        void main(){
+          vec2 p=(vUv-.5)*2.;
+          float shade=exp(-3.8*dot(p,p));
+          shade*=1.-smoothstep(.68,1.,length(p));
+          gl_FragColor=vec4(.008,.019,.065,shade*strength);
+          #include <colorspace_fragment>
+        }
+      `
+    })
+  );
+  contact.rotation.x = -Math.PI/2;
+  contact.scale.set(7.5,4.6,1);
+  contact.position.y = -2.55;
+  scene.add(contact);
+
+  const shadowReceiver = new THREE.Mesh(
+    new THREE.PlaneGeometry(15,15),
+    new THREE.ShadowMaterial({color:0x020716,opacity:.14,depthWrite:false})
+  );
+  shadowReceiver.rotation.x = -Math.PI/2;
+  shadowReceiver.receiveShadow = true;
+  shadowReceiver.position.y = -2.54;
+  scene.add(shadowReceiver);
+
+  const aura = new THREE.Mesh(
+    new THREE.PlaneGeometry(1,1),
+    new THREE.ShaderMaterial({
+      transparent:true,
+      depthWrite:false,
+      blending:THREE.AdditiveBlending,
+      uniforms:{
+        glowColor:{value:new THREE.Color(0x507ec6)},
+        strength:{value:.17}
+      },
+      vertexShader:`
+        varying vec2 vUv;
+        void main(){
+          vUv=uv;
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+        }
+      `,
+      fragmentShader:`
+        uniform vec3 glowColor;
+        uniform float strength;
+        varying vec2 vUv;
+        void main(){
+          vec2 p=2.*vUv-1.;
+          float d=dot(p,p);
+          float bloom=exp(-3.6*d)*(1.-smoothstep(.65,1.,sqrt(d)));
+          gl_FragColor=vec4(glowColor,bloom*strength);
+          #include <colorspace_fragment>
+        }
+      `
+    })
+  );
+  aura.renderOrder = -4;
+  scene.add(aura);
+
+  const selectionShell = new THREE.Mesh(
+    sphere,
+    new THREE.ShaderMaterial({
+      transparent:true,depthWrite:false,
+      blending:THREE.AdditiveBlending,
+      side:THREE.FrontSide,
+      uniforms:{tint:{value:new THREE.Color(0x75e4ed)}},
+      vertexShader:`
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main(){
+          vec4 mv=modelViewMatrix*vec4(position,1.);
+          vNormal=normalize(normalMatrix*normal);
+          vView=normalize(-mv.xyz);
+          gl_Position=projectionMatrix*mv;
+        }
+      `,
+      fragmentShader:`
+        varying vec3 vNormal;
+        varying vec3 vView;
+        uniform vec3 tint;
+        void main(){
+          float facing=abs(dot(normalize(vNormal),normalize(vView)));
+          float rim=pow(1.-facing,2.15);
+          gl_FragColor=vec4(tint,.08+rim*.9);
+          #include <colorspace_fragment>
+        }
+      `
+    })
+  );
+  selectionShell.visible = false;
+  selectionShell.renderOrder = 5;
+  assembly.add(selectionShell);
+
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const unitY = new THREE.Vector3(0,1,0);
+  const temporary = new THREE.Vector3();
+  const worldPosition = new THREE.Vector3();
+  const projected = new THREE.Vector3();
+  const matrix = new THREE.Matrix4();
+  const quaternion = new THREE.Quaternion();
+  const scale = new THREE.Vector3();
+  const spherical = new THREE.Spherical();
+
+  let width = 0;
+  let height = 0;
+  let model = null;
+  let atomMeshes = [];
+  let modelMeshes = [];
+  let labels = [];
+  let fittedDistance = 12;
+  let interacting = false;
+  let visible = true;
+  let dirty = true;
+  let lost = false;
+  let lastTime = performance.now();
+  let lastInteraction = -10000;
+  let elapsed = 0;
+  let selectedAtom = -1;
+  let idleYaw = 0;
+  let idlePitch = 0;
+  let down = null;
+  let pointerCount = 0;
+  let transitionTime = -10000;
+
+  function makeInstances(geometry,material,count){
+    const mesh = new THREE.InstancedMesh(geometry,material,count);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+    assembly.add(mesh);
+    modelMeshes.push(mesh);
+    return mesh;
+  }
+
+  function clear(){
+    for(const mesh of modelMeshes){
+      assembly.remove(mesh);
+      mesh.dispose();
+    }
+    atomMeshes = [];
+    modelMeshes = [];
+    labels = [];
+    model = null;
+    selectedAtom = -1;
+    selectionShell.visible = false;
+    hud.replaceChildren();
+    leaders.replaceChildren();
+    dirty = true;
+  }
+
+  function principalOrientation(points){
+    if(points.length < 2) return new THREE.Quaternion();
+    const center = new THREE.Vector3();
+    for(const point of points) center.add(point);
+    center.divideScalar(points.length);
+    const covariance = new THREE.Matrix3();
+    let xx=0,xy=0,xz=0,yy=0,yz=0,zz=0;
+    for(const point of points){
+      const offset = point.clone().sub(center);
+      xx += offset.x*offset.x;
+      xy += offset.x*offset.y;
+      xz += offset.x*offset.z;
+      yy += offset.y*offset.y;
+      yz += offset.y*offset.z;
+      zz += offset.z*offset.z;
+    }
+    covariance.set(xx,xy,xz,xy,yy,yz,xz,yz,zz);
+    let major = new THREE.Vector3(1,.61,.37).normalize();
+    for(let index=0;index<20;index++){
+      const next = major.clone().applyMatrix3(covariance);
+      if(next.lengthSq() < 1e-10) break;
+      major = next.normalize();
+    }
+    let minor = Math.abs(major.y) < .9 ?
+      new THREE.Vector3(0,1,0) : new THREE.Vector3(0,0,1);
+    minor.addScaledVector(major,-minor.dot(major)).normalize();
+    for(let index=0;index<18;index++){
+      const next = minor.clone().applyMatrix3(covariance);
+      next.addScaledVector(major,-next.dot(major));
+      if(next.lengthSq() < 1e-10) break;
+      minor = next.normalize();
+    }
+    const normal = new THREE.Vector3().crossVectors(major,minor).normalize();
+    if(normal.lengthSq() < .9) return new THREE.Quaternion();
+    minor.crossVectors(normal,major).normalize();
+    const basis = new THREE.Matrix4().makeBasis(major,minor,normal);
+    return new THREE.Quaternion().setFromRotationMatrix(basis).invert();
+  }
+
+  function load(geometry,entry){
+    clear();
+    const points = geometry.atoms.map(atom => new THREE.Vector3(atom.x,atom.y,atom.z));
+    const orientation = principalOrientation(points);
+    const center = new THREE.Box3().setFromPoints(points).getCenter(new THREE.Vector3());
+    const artRotation = new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(geometry.pattern ? -.24 : -.16,.18,.10)
+    );
+
+    for(const point of points){
+      point.sub(center).applyQuaternion(orientation).applyQuaternion(artRotation);
+    }
+
+    const bounds = new THREE.Box3();
+    const radii = geometry.atoms.map(atom => elements[atom.el].radius);
+    points.forEach((point,index) => {
+      const radius = radii[index];
+      bounds.expandByPoint(point.clone().addScalar(radius));
+      bounds.expandByPoint(point.clone().addScalar(-radius));
+    });
+    const fittedCenter = bounds.getCenter(new THREE.Vector3());
+    for(const point of points) point.sub(fittedCenter);
+
+    let extent = 0;
+    for(let index=0;index<points.length;index++){
+      extent = Math.max(extent,points[index].length()+radii[index]);
+    }
+    const normalizer = 2.55/Math.max(extent,.1);
+    for(const point of points) point.multiplyScalar(normalizer);
+    for(let index=0;index<radii.length;index++) radii[index] *= normalizer;
+
+    const grouped = new Map();
+    geometry.atoms.forEach((atom,index) => {
+      if(!grouped.has(atom.el)) grouped.set(atom.el,[]);
+      grouped.get(atom.el).push(index);
+    });
+
+    for(const [symbol,indices] of grouped){
+      const mesh = makeInstances(sphere,materials[symbol],indices.length);
+      mesh.userData.atomIds = indices;
+      atomMeshes.push(mesh);
+      indices.forEach((index,instance) => {
+        matrix.makeScale(radii[index],radii[index],radii[index]);
+        matrix.setPosition(points[index]);
+        mesh.setMatrixAt(instance,matrix);
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.computeBoundingSphere();
+    }
+
+    const rods = [];
+    const adjacency = points.map(() => []);
+    for(const [first,second] of geometry.bonds){
+      adjacency[first].push(second);
+      adjacency[second].push(first);
+    }
+
+    for(const [first,second,order] of geometry.bonds){
+      const start = points[first];
+      const end = points[second];
+      const direction = end.clone().sub(start);
+      const length = direction.length();
+      if(length < .00001) continue;
+      direction.normalize();
+
+      let offsetDirection = null;
+      for(const neighbor of adjacency[first]){
+        if(neighbor === second) continue;
+        const offset = points[neighbor].clone().sub(start);
+        offset.addScaledVector(direction,-offset.dot(direction));
+        if(offset.lengthSq() > 1e-6){
+          offsetDirection = offset.normalize();
+          break;
+        }
+      }
+      if(!offsetDirection){
+        offsetDirection = new THREE.Vector3().crossVectors(direction,new THREE.Vector3(0,0,1));
+        if(offsetDirection.lengthSq() < .01){
+          offsetDirection.crossVectors(direction,new THREE.Vector3(0,1,0));
+        }
+        offsetDirection.normalize();
+      }
+
+      const multiple = order === 2 || order === 3;
+      const offsets = order === 2 ? [-.10,.10] : order === 3 ? [-.165,0,.165] : [0];
+      const radius = normalizer * (multiple ? .057 : .091);
+      const centerPoint = start.clone().lerp(end,.5);
+      for(const offset of offsets){
+        rods.push({
+          center:centerPoint.clone().addScaledVector(offsetDirection,offset*normalizer),
+          direction:direction.clone(),
+          radius,
+          length
+        });
+      }
+    }
+
+    if(rods.length){
+      const bonds = makeInstances(cylinder,bondMaterial,rods.length);
+      rods.forEach((rod,index) => {
+        quaternion.setFromUnitVectors(unitY,rod.direction);
+        scale.set(rod.radius,rod.length,rod.radius);
+        matrix.compose(rod.center,quaternion,scale);
+        bonds.setMatrixAt(index,matrix);
+      });
+      bonds.instanceMatrix.needsUpdate = true;
+      bonds.computeBoundingSphere();
+    }
+
+    const size = new THREE.Vector3();
+    const finalBox = new THREE.Box3();
+    points.forEach((point,index) => {
+      finalBox.expandByPoint(point.clone().addScalar(radii[index]));
+      finalBox.expandByPoint(point.clone().addScalar(-radii[index]));
+    });
+    finalBox.getSize(size);
+
+    model = {geometry,entry,points,radii,grouped,size,box:finalBox};
+    contact.position.y = finalBox.min.y-.25;
+    shadowReceiver.position.y = contact.position.y+.005;
+    contact.scale.set(Math.max(3.9,size.x*1.55),Math.max(2.8,size.z*1.5),1);
+    aura.scale.set(Math.max(6.8,size.x*1.85),Math.max(5.6,size.y*1.8),1);
+    transitionTime = quiet() ? -10000 : performance.now();
+    renderer.shadowMap.needsUpdate = true;
+    canvas.setAttribute('aria-label',
+      `${entry.name}. Drag or use arrow keys to turn. Plus and minus zoom. `+
+      `Use brackets to inspect atoms. Home resets the view.`
+    );
+    createLabels();
+    resize();
+    reset();
+    refreshLabelBoxes();
+    dirty = true;
+  }
+
+  function labelDefinitions(){
+    const items = [];
+    const symbols = [...model.grouped.keys()];
+    const priority = {O:0,N:1,C:2,S:3,F:4,Si:5,Mg:6,H:7};
+    symbols.sort((first,second) => priority[first]-priority[second]);
+
+    const candidates = symbols.slice(0,3);
+    const placements = ['lt','rt','bl'];
+    const used = new Set();
+
+    candidates.forEach((symbol,position) => {
+      const indices = model.grouped.get(symbol);
+      const targetX = position === 1 ? 1 : -1;
+      const targetY = position === 2 ? -1 : 1;
+      let index = indices[0];
+      let best = -Infinity;
+      for(const candidate of indices){
+        const point = model.points[candidate];
+        const score = targetX*point.x+targetY*point.y+point.z*.22;
+        if(score > best && !used.has(candidate)){
+          index = candidate;
+          best = score;
+        }
+      }
+      used.add(index);
+      items.push({
+        position:placements[position],
+        title:symbol,
+        subtitle:elements[symbol].name,
+        color:elements[symbol].ink,
+        index
+      });
+    });
+
+    if(items.length < 3 && model.geometry.bonds.length){
+      const preferred = model.geometry.bonds.find(bond => bond[2] === 3) ||
+        model.geometry.bonds.find(bond => bond[2] === 2) ||
+        model.geometry.bonds[0];
+      const order = orderNames[preferred[2]];
+      items.push({
+        position:items.length === 1 ? 'rt' : 'bl',
+        title:order[0].toUpperCase()+order.slice(1),
+        subtitle:'Bond',
+        color:'#b9cae7',
+        point:model.points[preferred[0]].clone().lerp(model.points[preferred[1]],.5)
+      });
+    }
+
+    items.push({
+      position:'br',
+      title:String(model.points.length),
+      subtitle:model.geometry.pattern ? 'Sample atoms' : 'Atoms',
+      color:'#75e4ed',
+      quantity:true
+    });
+    return items;
+  }
+
+  function createLabels(){
+    hud.replaceChildren();
+    leaders.replaceChildren();
+    labels = labelDefinitions().map(definition => {
+      const chip = make('div',`chip ${definition.position}`);
+      chip.style.setProperty('--accent',definition.color);
+      chip.append(make('b','',definition.title),make('small','',definition.subtitle));
+      hud.append(chip);
+      const path = document.createElementNS(svgNS,'path');
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke',definition.color);
+      path.setAttribute('stroke-opacity','.52');
+      path.setAttribute('stroke-width','1');
+      path.setAttribute('stroke-linecap','round');
+      path.setAttribute('stroke-linejoin','round');
+      const dot = document.createElementNS(svgNS,'circle');
+      dot.setAttribute('r','2');
+      dot.setAttribute('fill',definition.color);
+      dot.setAttribute('fill-opacity','.86');
+      leaders.append(path,dot);
+      return {definition,chip,path,dot};
+    });
+  }
+
+  function refreshLabelBoxes(){
+    const bounds = stage.getBoundingClientRect();
+    for(const item of labels){
+      const box = item.chip.getBoundingClientRect();
+      item.box = {
+        x:box.left-bounds.left-stage.clientLeft,
+        y:box.top-bounds.top-stage.clientTop,
+        width:box.width,
+        height:box.height
+      };
+    }
+  }
+
+  function positionLabels(){
+    if(!model) return;
+    scene.updateMatrixWorld(true);
+    camera.updateMatrixWorld(true);
+    for(const item of labels){
+      const {definition,box,path,dot} = item;
+      if(!box) continue;
+      if(definition.quantity){
+        path.setAttribute('visibility','hidden');
+        dot.setAttribute('visibility','hidden');
+        continue;
+      }
+      const point = definition.point || model.points[definition.index];
+      worldPosition.copy(point).applyMatrix4(assembly.matrixWorld);
+      projected.copy(worldPosition).project(camera);
+      const targetX = (projected.x*.5+.5)*width;
+      const targetY = (-projected.y*.5+.5)*height;
+      const centerX = box.x+box.width*.5;
+      const centerY = box.y+box.height*.5;
+      const dx = targetX-centerX;
+      const dy = targetY-centerY;
+      const length = Math.hypot(dx,dy);
+      const extent = Math.max(Math.abs(dx)/(box.width*.5),Math.abs(dy)/(box.height*.5));
+
+      if(extent < 1.04 || projected.z > 1 || projected.z < -1 ||
+        targetX < 0 || targetX > width || targetY < 0 || targetY > height){
+        path.setAttribute('visibility','hidden');
+        dot.setAttribute('visibility','hidden');
+        continue;
+      }
+
+      const startX = centerX+dx/extent;
+      const startY = centerY+dy/extent;
+      temporary.copy(worldPosition).applyMatrix4(camera.matrixWorldInverse);
+      const pixelsPerUnit = height/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*Math.max(.1,-temporary.z));
+      const radius = definition.index === undefined ? .024 : model.radii[definition.index];
+      const trim = Math.min(radius*pixelsPerUnit*.94,Math.max(0,length-length/extent-4));
+      const endX = targetX-dx/length*trim;
+      const endY = targetY-dy/length*trim;
+      const horizontal = Math.abs(dx/box.width) > Math.abs(dy/box.height);
+      const elbowX = horizontal ? startX+Math.sign(dx)*8 : startX;
+      const elbowY = horizontal ? startY : startY+Math.sign(dy)*8;
+
+      const blocked = labels.some(other => {
+        if(other === item || !other.box) return false;
+        for(let step=1;step<12;step++){
+          const fraction = step/12;
+          const x = elbowX+(endX-elbowX)*fraction;
+          const y = elbowY+(endY-elbowY)*fraction;
+          const bounds = other.box;
+          if(x > bounds.x-3 && x < bounds.x+bounds.width+3 &&
+            y > bounds.y-3 && y < bounds.y+bounds.height+3) return true;
+        }
+        return false;
+      });
+
+      if(blocked || Math.hypot(endX-startX,endY-startY) < 5){
+        path.setAttribute('visibility','hidden');
+        dot.setAttribute('visibility','hidden');
+        continue;
+      }
+
+      path.setAttribute('visibility','visible');
+      dot.setAttribute('visibility','visible');
+      path.setAttribute('d',
+        `M${startX.toFixed(1)} ${startY.toFixed(1)} L${elbowX.toFixed(1)} ${elbowY.toFixed(1)} L${endX.toFixed(1)} ${endY.toFixed(1)}`
+      );
+      dot.setAttribute('cx',endX.toFixed(1));
+      dot.setAttribute('cy',endY.toFixed(1));
+    }
+  }
+
+  function fit(resetView=false){
+    if(!model || !width || !height) return;
+    const aspect = width/height;
+    const phone = width<440;
+    const availableWidth = Math.max(.5,(width-(phone ? 40 : 68))/width);
+    const availableHeight = Math.max(.38,(height-(phone ? 205 : 224))/height);
+    const horizontal = Math.max(model.size.x+.22,model.size.z*.58);
+    const vertical = Math.max(model.size.y+.32,model.size.z*.48,2.15);
+    const frustum = Math.max(vertical/availableHeight,horizontal/(aspect*availableWidth));
+    const previous = fittedDistance;
+    const factor = resetView ? 1 : clamp(camera.position.length()/previous,.58,1.75);
+    fittedDistance = frustum/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5)))+model.size.z*.42;
+    fittedDistance = Math.max(fittedDistance,6.25);
+    camera.aspect = aspect;
+    camera.near = .05;
+    camera.far = Math.max(100,fittedDistance*6);
+    controls.minDistance = Math.max(3.5,fittedDistance*.58);
+    controls.maxDistance = fittedDistance*1.75;
+
+    if(resetView){
+      controls.target.set(0,0,0);
+      camera.position.set(0,.065,1).normalize().multiplyScalar(fittedDistance);
+    }else{
+      camera.position.normalize().multiplyScalar(fittedDistance*factor);
+    }
+    camera.updateProjectionMatrix();
+    camera.lookAt(controls.target);
+    controls.update();
+    dirty = true;
+  }
+
+  function resize(){
+    const nextWidth = stage.clientWidth;
+    const nextHeight = stage.clientHeight;
+    if(!nextWidth || !nextHeight) return;
+    if(nextWidth === width && nextHeight === height) return;
+    width = nextWidth;
+    height = nextHeight;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(width,height,false);
+    leaders.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    fit();
+    refreshLabelBoxes();
+    dirty = true;
+  }
+
+  function reset(){
+    if(!model) return;
+    const damping = controls.enableDamping;
+    controls.enableDamping = false;
+    controls.update();
+    controls.enableDamping = damping;
+    selectedAtom = -1;
+    selectionShell.visible = false;
+    idleYaw = 0;
+    idlePitch = 0;
+    root.rotation.set(0,0,0);
+    lastInteraction = performance.now();
+    fit(true);
+    renderer.shadowMap.needsUpdate = true;
+    dirty = true;
+  }
+
+  function chooseAtom(index){
+    if(!model || !model.points[index]) return;
+    selectedAtom = index;
+    selectionShell.position.copy(model.points[index]);
+    selectionShell.scale.setScalar(model.radii[index]*1.085);
+    selectionShell.visible = true;
+    inspectAtom(index);
+    dirty = true;
+  }
+
+  canvas.addEventListener('pointerdown',event => {
+    pointerCount++;
+    if(pointerCount === 1){
+      down = {x:event.clientX,y:event.clientY,id:event.pointerId,valid:true};
+    }else if(down){
+      down.valid = false;
+    }
+  });
+
+  canvas.addEventListener('pointermove',event => {
+    if(down && Math.hypot(event.clientX-down.x,event.clientY-down.y) > 6){
+      down.valid = false;
+    }
+  });
+
+  canvas.addEventListener('pointerup',event => {
+    pointerCount = Math.max(0,pointerCount-1);
+    if(!down || !down.valid || down.id !== event.pointerId || !model){
+      if(!pointerCount) down = null;
+      return;
+    }
+    const bounds = canvas.getBoundingClientRect();
+    pointer.set(
+      (event.clientX-bounds.left)/bounds.width*2-1,
+      -(event.clientY-bounds.top)/bounds.height*2+1
+    );
+    scene.updateMatrixWorld(true);
+    camera.updateMatrixWorld(true);
+    raycaster.setFromCamera(pointer,camera);
+    const hits = raycaster.intersectObjects(atomMeshes,false);
+    if(hits.length){
+      const hit = hits[0];
+      chooseAtom(hit.object.userData.atomIds[hit.instanceId]);
+    }
+    down = null;
+  });
+
+  canvas.addEventListener('pointercancel',() => {
+    pointerCount = 0;
+    down = null;
+  });
+
+  canvas.addEventListener('keydown',event => {
+    if(!model) return;
+    const offset = camera.position.clone().sub(controls.target);
+    spherical.setFromVector3(offset);
+    switch(event.key){
+      case 'ArrowLeft':spherical.theta-=.13;break;
+      case 'ArrowRight':spherical.theta+=.13;break;
+      case 'ArrowUp':spherical.phi-=.13;break;
+      case 'ArrowDown':spherical.phi+=.13;break;
+      case '+':
+      case '=':spherical.radius*=.9;break;
+      case '-':
+      case '_':spherical.radius*=1.1;break;
+      case '[':
+        event.preventDefault();
+        chooseAtom(selectedAtom < 0 ? model.points.length-1 :
+          (selectedAtom-1+model.points.length)%model.points.length);
+        return;
+      case ']':
+        event.preventDefault();
+        chooseAtom((selectedAtom+1)%model.points.length);
+        return;
+      case 'Home':
+        event.preventDefault();
+        reset();
+        resetInspection();
+        return;
+      default:return;
+    }
+    event.preventDefault();
+    spherical.phi = clamp(spherical.phi,.04,Math.PI-.04);
+    spherical.radius = clamp(spherical.radius,controls.minDistance,controls.maxDistance);
+    camera.position.copy(controls.target).add(offset.setFromSpherical(spherical));
+    camera.lookAt(controls.target);
+    controls.update();
+    lastInteraction = performance.now();
+    dirty = true;
+  });
+
+  controls.addEventListener('start',() => {
+    interacting = true;
+    lastInteraction = performance.now();
+    dirty = true;
+  });
+  controls.addEventListener('change',() => {dirty = true});
+  controls.addEventListener('end',() => {
+    interacting = false;
+    lastInteraction = performance.now();
+    dirty = true;
+  });
+
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(stage);
+  const visibilityObserver = new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    if(visible){
+      lastTime = performance.now();
+      dirty = true;
+    }
+  },{rootMargin:'180px'});
+  visibilityObserver.observe(stage);
+
+  motionQuery.addEventListener('change',() => {
+    controls.enableDamping = !quiet();
+    if(quiet()){
+      root.rotation.set(0,0,0);
+      assembly.scale.setScalar(1);
+      idleYaw = 0;
+      idlePitch = 0;
+    }
+    dirty = true;
+  });
+
+  canvas.addEventListener('webglcontextlost',event => {
+    event.preventDefault();
+    lost = true;
+    showViewerFailure();
+  });
+
+  canvas.addEventListener('webglcontextrestored',() => {
+    lost = false;
+    graphicsUnavailable = false;
+    byId('fallback').hidden = true;
+    hud.hidden = false;
+    leaders.style.display = '';
+    byId('reset').disabled = false;
+    byId('stage-foot').hidden = false;
+    byId('inspector').hidden = false;
+    renderer.shadowMap.needsUpdate = true;
+    dirty = true;
+  });
+
+  document.addEventListener('visibilitychange',() => {
+    lastTime = performance.now();
+    dirty = true;
+  });
+
+  function animate(now){
+    const delta = Math.min(.05,Math.max(0,(now-lastTime)/1000));
+    lastTime = now;
+    if(model && visible && !document.hidden && !lost && width && height){
+      controls.update();
+      if(!quiet()){
+        elapsed += delta;
+        if(!interacting && now-lastInteraction > 3000){
+          const easing = 1-Math.exp(-delta*1.5);
+          idleYaw += (.14*Math.sin(elapsed*.24)-idleYaw)*easing;
+          idlePitch += (.045*Math.sin(elapsed*.31+.6)-idlePitch)*easing;
+          root.rotation.y = idleYaw;
+          root.rotation.x = idlePitch;
+          dirty = true;
+        }
+        const progress = clamp((now-transitionTime)/520,0,1);
+        if(progress < 1){
+          const eased = 1-Math.pow(1-progress,3);
+          assembly.scale.setScalar(.92+.08*eased+.009*Math.sin(Math.PI*eased));
+          dirty = true;
+        }else if(assembly.scale.x !== 1){
+          assembly.scale.setScalar(1);
+          dirty = true;
+        }
+      }
+
+      if(dirty){
+        aura.quaternion.copy(camera.quaternion);
+        aura.position.copy(camera.position).normalize().multiplyScalar(-3.1);
+        const cameraHeight = Math.abs(camera.position.y)/camera.position.length();
+        contact.material.uniforms.strength.value = .37*(1-clamp(cameraHeight*.9,0,.85));
+        contact.visible = camera.position.y > -.5;
+        shadowReceiver.visible = camera.position.y > -.5;
+        renderer.render(scene,camera);
+        positionLabels();
+        dirty = false;
+        window.__ready = true;
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+
+  graphics = {load,clear,reset};
+  resize();
+  if(currentModel?.geometry) load(currentModel.geometry,activeEntry);
+  requestAnimationFrame(animate);
+}
+
+async function initialize(){
+  window.__ready = false;
+  try{
+    const data = await import('./04-molecules/molecules-data.js');
+    const {CATEGORIES,MOLECULES} = data;
+    if(!Array.isArray(CATEGORIES) || !Array.isArray(MOLECULES) || !MOLECULES.length){
+      throw new Error('Catalog unavailable');
+    }
+    categories = CATEGORIES;
+    molecules = MOLECULES;
+    categories.forEach(category => categoryMap.set(String(category.id),category));
+    molecules.forEach((entry,index) => moleculeIndex.set(entry.id,index));
+
+    try{
+      const {GEOMETRIES} = await import('./04-molecules/geometries.js');
+      geometries = GEOMETRIES || {};
+    }catch{
+      geometries = {};
+    }
+
+    const requested = new URLSearchParams(location.search).get('molecule');
+    activeEntry = molecules.find(entry => String(entry.id) === requested) ||
+      molecules.find(entry => normalized(entry.name) === 'water' && presentation(entry).geometry) ||
+      molecules.find(entry => effectiveMode(entry) === 'ballstick' && presentation(entry).geometry) ||
+      molecules[0];
+
+    buildCatalog();
+    renderGroups();
+    selectEntry(activeEntry);
+    try{
+      await startViewer();
+    }catch{
+      showViewerFailure();
+      window.__ready = true;
+    }
+  }catch{
+    byId('catalog-status').textContent = 'The catalog could not be opened.';
+    byId('loading').replaceChildren(
+      make('div','eyebrow','Inside the Atom'),
+      make('h3','','Catalog unavailable'),
+      make('p','','This lesson uses the existing catalog beside it. Open the page from the lab’s local web server with its data modules in place.')
+    );
+    byId('search').disabled = true;
+    for(const button of document.querySelectorAll('[data-filter]')) button.disabled = true;
+    byId('groups').append(make('p','','The group descriptions are available with the catalog data.'));
+    window.__ready = true;
+  }
+}
+
+initialize();
 </script>
 
-  <footer class="sts-foot"><a href="https://seethesystems.com/labs/">See the Systems</a></footer>
 </body>
 </html>
