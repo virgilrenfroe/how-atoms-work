@@ -1036,6 +1036,7 @@
 </style>
 <link rel="stylesheet" href="../assets/theme.css" />
   <link rel="stylesheet" href="../assets/sts-system.css" />
+  <link rel="stylesheet" href="../assets/atom-modes.css" />
   <link rel="stylesheet" href="../assets/applied-callout.css" />
   <link rel="stylesheet" href="../assets/applied-callout-atoms.css" />
 </head>
@@ -1156,7 +1157,31 @@
         </div>
         <div id="err" role="status"></div>
       </div>
+      <div class="atom-modes" id="atomModes" hidden>
+        <div class="mode-row" role="group" aria-label="How to draw the atom">
+          <span class="mode-kick">View</span>
+          <button type="button" class="mode-btn on" data-mode="bohr" aria-pressed="true">Bohr rings</button>
+          <button type="button" class="mode-btn" data-mode="cloud" aria-pressed="false">Probability cloud</button>
+          <button type="button" class="mode-btn" data-mode="phase" aria-pressed="false">Phase &amp; lattice</button>
+          <button type="button" class="mode-btn" data-mode="magnet" aria-pressed="false">Magnetism</button>
+        </div>
+        <div class="mode-controls">
+          <label class="mode-slider" id="tempCtl" hidden><span>Temperature</span><input type="range" id="tempRange" min="0" max="1000" value="80" aria-label="Temperature"><output id="tempOut" for="tempRange"></output></label>
+          <label class="mode-slider" id="fieldCtl" hidden><span>Magnet strength</span><input type="range" id="fieldRange" min="0" max="100" value="60" aria-label="Magnet strength"><output id="fieldOut" for="fieldRange"></output></label>
+          <button type="button" class="mode-flip" id="polarityBtn" aria-pressed="false" hidden>Flip N ↔ S</button>
+        </div>
+        <p class="mode-note" id="modeNote" aria-live="polite"></p>
+      </div>
       <div class="atlas-dock" id="atlasDock" hidden></div>
+      <section class="material-card" id="materialCard" hidden aria-labelledby="materialHeading">
+        <div class="material-canvas" id="materialCanvas" aria-hidden="true"></div>
+        <div class="material-copy">
+          <p class="kicker">What it looks like</p>
+          <h2 id="materialHeading">—</h2>
+          <p id="materialText"></p>
+          <p class="material-note" id="materialNote" hidden></p>
+        </div>
+      </section>
       <section class="real-world" id="realWorld" hidden aria-labelledby="realWorldHeading">
         <h2 id="realWorldHeading">In the real world</h2>
         <p id="realWorldText"></p>
@@ -1244,12 +1269,15 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ELEMENTS, MASS_SOURCE } from '../assets/periodic-table-data.js';
 import { REAL_WORLD } from '../assets/element-real-world.js';
+import { createAtomModes, createMaterialSample } from '../assets/atom-modes.js';
 
 const VOID = 0x0a0f3d;
 const PROTON_COLOR = 0xff6b3d;
 const NEUTRON_COLOR = 0x6c84a8;
 const ELECTRON_COLOR = 0x5fd6c6;
-const RING_COLOR = 0x5d4a6c;
+const RING_COLOR = 0x9d8cc0;
+// Bohr rings: readable thin lines on phone and desktop. Never a filled band.
+const RING_OPACITY = 0.46;
 const UP_COLOR = 0xffd166;
 const DOWN_COLOR = 0xa78bfa;
 const BOSON_COLOR = 0x7ec8ff;
@@ -1602,8 +1630,8 @@ const ROOM_META = {
   atlas: ['04', 'atlas floor'],
 };
 const FLOOR_POSE = {
-  idle: { y: -1.82, op: 0.34, ring: 0.12, col: 0x5a3044, disc: 0x1a0c20, ringCol: 0xffb36b },
-  atom: { y: -1.42, op: 0.52, ring: 0.36, col: 0x7a4458, disc: 0x1c0e22, ringCol: 0xffb36b },
+  idle: { y: -1.82, op: 0.34, ring: 0.05, col: 0x5a3044, disc: 0x1a0c20, ringCol: 0xffb36b },
+  atom: { y: -1.42, op: 0.52, ring: 0, col: 0x7a4458, disc: 0x1c0e22, ringCol: 0xffb36b },
   nucleus: { y: -2.45, op: 0.14, ring: 0, col: 0x3a2834, disc: 0x120814, ringCol: 0xff6b3d },
   quark: { y: -2.7, op: 0.08, ring: 0, col: 0x322430, disc: 0x100610, ringCol: 0xffd166 },
   atlas: { y: -0.42, op: 0.72, ring: 0.9, col: 0x7ec8ff, disc: 0x101828, ringCol: 0x7ec8ff },
@@ -1681,6 +1709,9 @@ const pickState = { kind: 'p', slot: 0 };
 let atlasSel = 'pip';
 let atlasRoot = null;
 let makeSatin = null;
+/* Extra atom views (cloud, phase, magnetism) and the family material sample. */
+let atomModes = null;
+let materialSample = null;
 const LADDER = ['atom', 'nucleus', 'quark', 'atlas'];
 let eOpacity = 1;
 let nOpacity = 1;
@@ -1817,7 +1848,7 @@ function buildAtom(el) {
     let radius = baseOrbit + (n - 1) * (mergeHeavy ? 0.42 : 0.55);
     if (mergeHeavy && n >= 5) radius = baseOrbit + 3 * 0.42 + (n - 4) * 0.32;
 
-    const ringGeo = new THREE.TorusGeometry(radius, 0.008, 6, isMobile ? 48 : 96);
+    const ringGeo = new THREE.TorusGeometry(radius, isMobile ? 0.014 : 0.0105, 6, isMobile ? 64 : 128);
     const ringMat = new THREE.MeshBasicMaterial({
       color: RING_COLOR,
       transparent: true,
@@ -2046,11 +2077,14 @@ function applyVisibility() {
   if (!atomRoot) return;
   const ud = atomRoot.userData;
   const eMat = ud.electronMat;
+  // The Bohr drawing fades out while the probability cloud (or another view) is on.
+  const eMix = eOpacity * (atomModes ? atomModes.eK : 1);
+  const ringMix = atomModes ? atomModes.ringK : 1;
   if (eMat) {
-    eMat.opacity = eOpacity;
-    eMat.transparent = eOpacity < 0.99;
-    eMat.depthWrite = eOpacity > 0.5;
-    eMat.emissiveIntensity = (ud.eBaseEmissive || 0.42) * eOpacity;
+    eMat.opacity = eMix;
+    eMat.transparent = eMix < 0.99;
+    eMat.depthWrite = eMix > 0.5;
+    eMat.emissiveIntensity = (ud.eBaseEmissive || 0.42) * eMix;
   }
   const pMat = ud.protonMat;
   const nMat = ud.neutronMat;
@@ -2075,15 +2109,15 @@ function applyVisibility() {
   const showElectrons = eOpacity > 0.05;
   electronRings.forEach((ring) => {
     if (!ring.ring) return;
-    ring.ring.visible = showElectrons;
-    // B2: faint orbit rings only. Never a filled band.
-    ring.ringMat.opacity = 0.16 * Math.min(1, eOpacity + 0.15);
+    ring.ring.visible = showElectrons && ringMix > 0.01;
+    // B2: thin orbit rings only. Never a filled band.
+    ring.ringMat.opacity = RING_OPACITY * Math.min(1, eOpacity + 0.15) * ringMix;
     ring.ringMat.color.setHex(RING_COLOR);
   });
 
   if (ud.electrons && still) poseElectrons(t);
   if (ud.electrons) {
-    ud.electrons.visible = showElectrons
+    ud.electrons.visible = showElectrons && eMix > 0.03
       && stageState.stage !== 'quark'
       && stageState.stage !== 'atlas';
   }
@@ -2336,6 +2370,7 @@ function syncLadderUi() {
     btnNext.classList.toggle('door', st === 'quark');
   }
   syncRoomChrome();
+  if (atomModes) atomModes.syncStage(st);
   if (!atomHint) return;
   if (st === 'atom' && still) atomHint.textContent = 'Motion is paused so you can read the atom.';
   else if (st === 'atom') atomHint.textContent = 'atom structure · Next is the nucleus';
@@ -2646,6 +2681,7 @@ function updateFormula(el) {
   fName.textContent = el.name;
   syncSwitcher(el);
   showRealWorld(el);
+  if (materialSample) materialSample.setElement(el);
   const N = neutronsOf(el);
   const massStr = String(el.atomicMass);
   /* HUD always shows correct p / n / e (neutral: e = Z) */
@@ -2683,6 +2719,7 @@ function selectElement(z) {
     atlasSel = 'bp';
     camKey = 'atom';
     buildAtom(el);
+    if (atomModes) atomModes.setElement(el, atomRoot);
     resize();
     resetStageToAtom(true);
     if (still) holdStill();
@@ -2837,6 +2874,36 @@ try {
   console.warn(e);
 }
 
+if (renderer && scene) {
+  try {
+    atomModes = createAtomModes({
+      scene,
+      isMobile,
+      getAtomRoot: () => atomRoot,
+      getCamera: () => camera,
+      getRings: () => electronRings,
+      getSubshells: subshellFill,
+      getWorldRadius: () => (atomRoot ? (atomRoot.userData.outer || 1) * atomRoot.scale.x : 2.4),
+      still: () => still,
+      time: () => t,
+      hasGL: () => !!renderer,
+      onVisibility: () => applyVisibility(),
+      requestRender: () => { if (still) renderFrame(); },
+    });
+  } catch (e) {
+    console.warn(e);
+    atomModes = null;
+  }
+}
+if (!embed) {
+  try {
+    materialSample = createMaterialSample({ isMobile, still: () => still });
+  } catch (e) {
+    console.warn(e);
+    materialSample = null;
+  }
+}
+
 function applyPresetFrame() {
   if (!camera || !controls || camAnim.active || userFramed || currentZ == null) return;
   const c = camPreset(camKey);
@@ -2915,6 +2982,7 @@ function frame() {
   t += dt;
   tickCamAnim(now);
   pose(t);
+  if (atomModes) atomModes.tick(dt, t);
   applyRoomMotion(dt);
   if (controls) controls.update();
   const nudged = nudgeCamera();
@@ -2931,6 +2999,7 @@ function holdStill() {
     applyVisibility();
     poseElectrons(t);
   }
+  if (atomModes) atomModes.tick(1, t);
   if (controls) controls.update();
   applyRoomMotion(1);
   renderFrame();
@@ -3027,6 +3096,7 @@ let ptrDown = null;
 let lastTap = { t: 0, x: 0, y: 0 };
 function nucleusHitTest(clientX, clientY) {
   if (!renderer || !camera || !hitNucleus) return null;
+  if (atomModes && atomModes.blocksPick) return null;
   const rect = renderer.domElement.getBoundingClientRect();
   if (rect.width < 1 || rect.height < 1) return null;
   pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;

@@ -2,7 +2,7 @@
 # the build, so Railway will not deploy a wrong formula.
 FROM node:22-alpine AS check
 WORKDIR /src
-COPY package.json ./
+COPY package.json index.html README.md ./
 COPY tests ./tests
 COPY demos ./demos
 COPY assets ./assets
