@@ -3,6 +3,296 @@
 // ctx must provide: THREE, RoundedBoxGeometry, TAU, PI, vec, mix, ramp, random, gaussian, direction,
 //   physical, mesh, group, instances, place, contact, chips, $, families,
 //   element(), fieldStrength(), polarity(), compact(), setAnchors(list).
+// Astra's sample arrows (makeSampleArrows), inlined unchanged from run 01a28200.
+function makeSampleArrows(THREE, {
+  type,
+  sampleGroup,
+  compact = false,
+  reducedMotion = false
+}) {
+  const group = new THREE.Group();
+  group.name = "sample-magnetic-arrows";
+  group.renderOrder = 100;
+  sampleGroup.add(group);
+
+  const result = {
+    group,
+    drift: 0,
+    lineBend: 0,
+    update
+  };
+
+  const TAU = Math.PI * 2;
+  const up = new THREE.Vector3(0, 1, 0);
+  const direction = new THREE.Vector3();
+  const target = new THREE.Quaternion();
+  const arrows = [];
+
+  let seed = 719331;
+  let initialized = false;
+  let strength = 0;
+  let signedStrength = 0;
+
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+
+  function enamel(color) {
+    return new THREE.MeshPhysicalMaterial({
+      color,
+      metalness: 0.12,
+      roughness: 0.27,
+      clearcoat: 0.65,
+      clearcoatRoughness: 0.19,
+      sheen: 0.15,
+      sheenColor: new THREE.Color(color),
+      emissive: new THREE.Color(color),
+      emissiveIntensity: 0.12,
+      transparent: true,
+      opacity: 1,
+      depthTest: false,
+      depthWrite: false
+    });
+  }
+
+  const visible = ["ferro", "antiferro", "para"].includes(type);
+
+  if (visible) {
+    const porcelain = enamel(0xeef3ff);
+    const cyan = enamel(0x6fe3ee);
+    const coral = enamel(0xff8f8b);
+    const lavender = enamel(0xbca8f0);
+
+    const small = type === "para";
+    const scale = compact ? 1.22 : 1;
+
+    const length = (small ? 0.116 : 0.158) * scale;
+    const shaftRadius = (small ? 0.013 : 0.0175) * scale;
+    const headRadius = shaftRadius * 2.05;
+    const headLength = length * 0.36;
+    const shaftLength = length - headLength;
+
+    const shaftGeometry = new THREE.CylinderGeometry(
+      shaftRadius,
+      shaftRadius,
+      shaftLength,
+      16
+    );
+
+    const headGeometry = new THREE.ConeGeometry(
+      headRadius,
+      headLength,
+      20
+    );
+
+    const heelGeometry = new THREE.SphereGeometry(
+      shaftRadius,
+      16,
+      10
+    );
+
+    function part(parent, geometry, material, height, order) {
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.position.y = height;
+      mesh.renderOrder = order;
+      parent.add(mesh);
+    }
+
+    function addArrow(x, y, z, body, tip, angle, tilt) {
+      const arrow = new THREE.Group();
+      arrow.position.set(x, y, z);
+      arrow.renderOrder = 100;
+      group.add(arrow);
+
+      part(arrow, shaftGeometry, body, -headLength / 2, 101);
+      part(arrow, heelGeometry, body, -length / 2, 101);
+      part(arrow, headGeometry, tip, shaftLength / 2, 102);
+
+      const rest = new THREE.Vector3(
+        Math.cos(angle) * Math.cos(tilt),
+        Math.sin(angle) * Math.cos(tilt),
+        Math.sin(tilt)
+      ).normalize();
+
+      arrow.quaternion.setFromUnitVectors(up, rest);
+
+      arrows.push({
+        arrow,
+        rest,
+        phase: random() * TAU,
+        speed: 0.85 + random() * 0.45,
+        response: 0.88 + random() * 0.12,
+        turnSide: rest.y >= 0 ? 1 : -1
+      });
+    }
+
+    if (type === "antiferro") {
+      const spacing = compact ? 0.145 : 0.135;
+
+      for (let row = 0; row < 2; row++) {
+        for (let column = 0; column < 4; column++) {
+          const positive = (column + row) % 2 === 0;
+          const color = positive ? coral : cyan;
+
+          addArrow(
+            (column - 1.5) * spacing,
+            row === 0 ? 0.125 : -0.125,
+            row === 0 ? 0.035 : -0.035,
+            color,
+            color,
+            positive ? Math.PI / 2 : -Math.PI / 2,
+            0
+          );
+        }
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 160;
+
+      const context = canvas.getContext("2d");
+      context.fillStyle = "rgba(10,12,31,.90)";
+      context.strokeStyle = "rgba(188,168,240,.60)";
+      context.lineWidth = 3;
+      context.beginPath();
+      context.roundRect(5, 5, 502, 150, 38);
+      context.fill();
+      context.stroke();
+
+      context.fillStyle = "#eef3ff";
+      context.font = "64px Georgia, serif";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillText("net ≈ 0", 256, 82);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+
+      const label = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: texture,
+          transparent: true,
+          depthTest: false,
+          depthWrite: false,
+          toneMapped: false
+        })
+      );
+
+      const labelWidth = compact ? 0.88 : 0.67;
+      label.scale.set(labelWidth, labelWidth * 160 / 512, 1);
+      label.position.set(0, -0.52, 0.08);
+      label.renderOrder = 105;
+      label.name = "antiferromagnetic-net-zero";
+      group.add(label);
+    } else {
+      const positions = [
+        [-0.172,  0.180,  0.038],
+        [ 0.014,  0.191, -0.062],
+        [ 0.186,  0.157,  0.042],
+        [-0.112,  0.009, -0.036],
+        [ 0.112, -0.005,  0.068],
+        [-0.182, -0.172,  0.046],
+        [ 0.002, -0.187, -0.064],
+        [ 0.180, -0.165,  0.032]
+      ];
+
+      positions.forEach(([x, y, z], index) => {
+        const angle = index * 2.39996323 + random() * 0.48;
+        const tilt = (random() - 0.5) * 0.92;
+
+        addArrow(
+          x, y, z,
+          small ? lavender : porcelain,
+          cyan,
+          angle,
+          tilt
+        );
+      });
+    }
+  }
+
+  function update(fieldStrength0to1, polaritySign, t = 0, dt = 0) {
+    const field = THREE.MathUtils.clamp(
+      Number.isFinite(fieldStrength0to1) ? fieldStrength0to1 : 0,
+      0,
+      1
+    );
+
+    const sign = polaritySign < 0 ? -1 : 1;
+    const step = Math.max(0, Math.min(dt, 0.1));
+    const settle = reducedMotion || !initialized;
+    const follow = settle ? 1 : 1 - Math.exp(-step * 6.5);
+
+    strength += (field - strength) * follow;
+    signedStrength += (field * sign - signedStrength) * follow;
+
+    result.drift =
+      type === "para" ? 0.042 * signedStrength :
+      type === "dia" ? -0.03 * signedStrength :
+      0;
+
+    result.lineBend = type === "para" ? 0.72 * strength : 0;
+
+    if (type !== "ferro" && type !== "para") {
+      initialized = true;
+      return;
+    }
+
+    const ferro = type === "ferro";
+
+    for (const item of arrows) {
+      const { arrow, rest, phase, speed, response, turnSide } = item;
+
+      const alignment = ferro
+        ? THREE.MathUtils.smoothstep(strength, 0, response)
+        : strength * (0.46 + response * 0.12);
+
+      const wobble = reducedMotion || ferro
+        ? 0
+        : 0.105 * Math.sin(t * speed * 1.65 + phase);
+
+      const secondary = reducedMotion || ferro
+        ? 0
+        : 0.072 * Math.cos(t * speed * 1.21 + phase);
+
+      const fieldDirection = strength > 0.00001
+        ? THREE.MathUtils.clamp(signedStrength / strength, -1, 1)
+        : sign;
+
+      const swing = Math.sqrt(
+        Math.max(0, 1 - fieldDirection * fieldDirection)
+      );
+
+      direction.set(
+        rest.x * (1 - alignment) + alignment * fieldDirection,
+        rest.y * (1 - alignment) + alignment * swing * turnSide + wobble,
+        rest.z * (1 - alignment) + secondary
+      );
+
+      if (direction.lengthSq() < 0.000001) {
+        direction.set(0, turnSide, 0);
+      }
+
+      direction.normalize();
+      target.setFromUnitVectors(up, direction);
+
+      if (settle) {
+        arrow.quaternion.copy(target);
+      } else {
+        arrow.quaternion.slerp(
+          target,
+          1 - Math.exp(-step * (ferro ? 10 : 7) * speed)
+        );
+      }
+    }
+
+    initialized = true;
+  }
+
+  return result;
+}
+
 export function createMagnetism(ctx){
 const {THREE,RoundedBoxGeometry,TAU,PI,vec,mix,random,direction,physical,mesh,group,instances,place,contact,chips,$}=ctx;
 function makeMagnet(parent){
@@ -189,18 +479,9 @@ function makeMagnet(parent){
    *  Bigger, brighter arrows. Rows alternate (parity from iy) so the
    *  antiferromagnetic pattern is unmistakable. Rendered above the
    *  glass (renderOrder 6) so they are never buried in haze.            */
-  const domPts=[];
-  for(let ix=0;ix<4;ix++)for(let iy=0;iy<3;iy++)for(let iz=0;iz<2;iz++){
-    domPts.push({
-      p:vec((ix/3-.5)*.44,(iy/2-.5)*.38,(iz-.5)*.28),
-      disorder:direction(),
-      parity:iy%2
-    });
-  }
-  const domMat=physical(0xd8c9ff,.20,.32,{clearcoat:.4,emissive:new THREE.Color(0xd8c9ff),emissiveIntensity:.6});
-  const domShaft=instances(sampleRoot,new THREE.BoxGeometry(.030,.14,.030),domMat,domPts.length);
-  const domHead =instances(sampleRoot,new THREE.ConeGeometry(.058,.105,6),domMat,domPts.length);
-  domShaft.renderOrder=6; domHead.renderOrder=6;
+  /* Astra's sample arrows replace the old pale domain arrows. */
+  const arrows=makeSampleArrows(THREE,{type:mode,sampleGroup:sampleRoot,compact:ctx.compact(),
+    reducedMotion:typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches});
 
   /* ---------------------- field lines ---------------------- */
   const lineMat=new THREE.ShaderMaterial({
@@ -253,7 +534,7 @@ function makeMagnet(parent){
           const pinch=Math.exp(-(x*x)/(0.62*0.62));
           let rad=R*Math.pow(Math.sin(PI*t),0.85);
           if(mode==="ferro")      rad*=(1-0.80*pinch);
-          else if(mode==="para")  rad*=(1-0.70*pinch);   /* clearly bends inward, still < ferro */
+          else if(mode==="para")  rad*=(1-0.72*pinch);   /* Astra lineBend 0.72 at full field (was 0.70) */   /* clearly bends inward, still < ferro */
           else if(mode==="dia")   rad*=(1+0.92*pinch);
           else if(mode==="antiferro") rad*=0.42*(1-0.22*pinch);
           pts.push(vec(x,Math.cos(phi)*rad,Math.sin(phi)*rad));
@@ -395,8 +676,11 @@ function makeMagnet(parent){
     arrowMat.opacity=(mode==="unknown")?0:clamp(f*1.1,0,1);
     arrowBatch.visible=(mode!=="unknown"&&f>0.01);
 
+    /* interior arrows (Astra) */
+    arrows.update(f,ctx.polarity(),pose?0:time,pose?0:step);
+
     /* sample drift */
-    const targetX=-dirSign*driftOf*f;
+    const targetX=(mode==="para"||mode==="dia")?-arrows.drift:-dirSign*driftOf*f;
     sampleX+=(targetX-sampleX)*(pose?1:1-Math.exp(-step*4.5));
     sampleRoot.position.x=sampleX;
 
@@ -410,30 +694,6 @@ function makeMagnet(parent){
     glowMatR.opacity=Math.min(.95,endGlow);
     glowCyan.visible=glowCoral.visible=endGlow>0.01;
 
-    /* interior domains / spins */
-    const alignAmt = (mode==="antiferro")
-      ? 0.82+0.14*clamp(f,0,1)                    /* intrinsic ordered lattice */
-      : alignMax*clamp(f*1.25,0,1);                /* ferro disordered at 0%, para weak */
-    const sc = (mode==="antiferro")?1.30:(mode==="ferro"?1.18:1.0);
-    for(let i=0;i<domPts.length;i++){
-      const d=domPts[i];
-      let tx=0;
-      if(mode==="antiferro") tx=dirSign*(d.parity?-1:1);
-      else if(mode==="ferro"||mode==="para") tx=dirSign;
-      else if(mode==="dia") tx=-dirSign;
-      target.set(tx,0,0);
-      align.copy(d.disorder).lerp(target,alignAmt);
-      if(align.lengthSq()<1e-6) align.copy(up); else align.normalize();
-      q.setFromUnitVectors(up,align);
-      place(domShaft,i,d.p,sc,q);
-      tmpA.copy(d.p).addScaledVector(align,.075*sc);
-      place(domHead,i,tmpA,sc,q);
-    }
-    domShaft.instanceMatrix.needsUpdate=true;
-    domHead.instanceMatrix.needsUpdate=true;
-    domMat.emissiveIntensity = (mode==="antiferro")
-      ? 1.15
-      : 0.45+0.75*clamp(f*1.3,0,1);
 
     /* iron filings */
     if(filingBatch.visible){
