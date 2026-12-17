@@ -1,234 +1,498 @@
-<!DOCTYPE html>
-<html lang="en" data-lab="atoms">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="How atoms bond: ionic, covalent, and polar covalent bonds in 3D. An intro chemistry lesson for students and teachers." />
-<link rel="canonical" href="https://seethesystems.com/how-atoms-work/demos/02-bonds.html" />
-<meta property="og:title" content="How Atoms Bond · Inside the Atom" />
-<meta property="og:description" content="Atoms hold together by moving or sharing their outer electrons. Ionic, covalent, and polar covalent bonds for intro chemistry." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://seethesystems.com/how-atoms-work/demos/02-bonds.html" />
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="How Atoms Bond · Inside the Atom" />
-<meta name="twitter:description" content="Atoms hold together by moving or sharing their outer electrons. Ionic, covalent, and polar covalent bonds for intro chemistry." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<title>How Atoms Bond · Ionic, covalent, polar · Inside the Atom</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1222">
+<meta name="mc-kind" content="agent-page">
+<title>How atoms bond · Inside the Atom</title>
 <style>
-  :root {
-    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-    --font-sans: "Instrument Sans", system-ui, sans-serif;
-    --font-mono: "Space Mono", ui-monospace, monospace;
-    --void: #0a0f3d;
-    --void-2: #1d0c23;
-    --pearl: #efe6f2;
-    --mute: rgba(239, 230, 242, 0.66);
-    --line: rgba(239, 230, 242, 0.18);
-    --proton: #ff6b3d;
-    --neutron: #6c84a8;
-    --electron: #5fd6c6;
-    --na: #ab5cf2;
-    --cl: #1ff01f;
-    --o: #ff2a2a;
-    --h: #ffffff;
-    --c: #6b6b72;
-    --n: #4f6bff;
-    --pad: clamp(18px, 4.4vw, 72px);
-  }
-  * { box-sizing: border-box; }
-  html { background: var(--void); }
-  body {
-    margin: 0; background: var(--void); color: var(--pearl);
-    font-family: var(--font-sans); font-size: 18px; line-height: 1.55;
-    -webkit-text-size-adjust: 100%;
-  }
-  a { color: inherit; }
-  sub, sup { line-height: 0; }
-
-  /* masthead */
-  .mast {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    padding: 18px var(--pad); border-bottom: 1px solid var(--line);
-    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
-  }
-  .mast .home { text-decoration: none; font-weight: 700; }
-  .mast nav { display: flex; gap: 18px; flex-wrap: wrap; }
-  .mast nav a { text-decoration: none; color: var(--mute); }
-  .mast nav a:hover, .mast nav a:focus-visible { color: var(--pearl); }
-
-  /* hero */
-  .hero {
-    display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    gap: clamp(20px, 4vw, 60px); align-items: end;
-    padding: clamp(40px, 8vw, 120px) var(--pad) clamp(36px, 6vw, 90px);
-  }
-  .kicker {
-    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--proton); margin: 0 0 14px;
-  }
-  h1 {
-    font-family: var(--font-display); font-weight: 800;
-    font-size: clamp(64px, 12.4vw, 220px); line-height: 0.84; letter-spacing: -0.045em;
-    margin: 0;
-  }
-  h1 .hot { color: var(--proton); display: block; padding-left: 0.9em; }
-  .lede { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; margin: 0 0 18px; max-width: 30ch; }
-  .toc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .toc li { border-bottom: 1px solid var(--line); }
-  .toc a { display: flex; gap: 14px; padding: 10px 0; text-decoration: none; font-weight: 600; }
-  .toc a span { font-family: var(--font-mono); color: var(--mute); font-weight: 400; min-width: 2ch; }
-  .toc a:hover, .toc a:focus-visible { color: var(--electron); }
-
-  /* why */
-  .why {
-    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
-    gap: clamp(20px, 4vw, 60px); padding: clamp(40px, 6vw, 90px) var(--pad);
-    border-top: 1px solid var(--line);
-  }
-  .why h2 { grid-column: 1 / span 2; }
-  .why .body { grid-column: 2 / span 1; }
-  .why .shells { grid-column: 3; align-self: start; }
-  h2 {
-    font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em;
-    font-size: clamp(40px, 6.2vw, 104px); line-height: 0.9; margin: 0 0 24px;
-  }
-  .body p { margin: 0 0 16px; max-width: 58ch; }
-  .shells { font-family: var(--font-mono); font-size: 14px; }
-  .shells div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
-  .shells div b { font-weight: 700; }
-  .shells .full { color: var(--electron); }
-
-  /* chapters */
-  .chapter {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(22px, 3.6vw, 60px); align-items: start;
-    padding: clamp(40px, 6vw, 96px) var(--pad); border-top: 1px solid var(--line);
-  }
-  .chapter.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .chapter.flip .copy { order: 2; }
-  .num {
-    font-family: var(--font-display); font-weight: 800; line-height: 0.8; letter-spacing: -0.06em;
-    font-size: clamp(88px, 13vw, 220px); margin: 0 0 6px;
-    color: transparent; -webkit-text-stroke: 2px var(--proton);
-  }
-  .chapter h2 { font-size: clamp(38px, 4.6vw, 80px); }
-  .copy p { margin: 0 0 14px; max-width: 54ch; }
-  .copy .small { font-size: 15px; color: var(--mute); }
-  .steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 18px; }
-  .steps button {
-    font: 700 13px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--pearl); background: transparent; border: 1.5px solid var(--pearl);
-    padding: 12px 14px; border-radius: 999px; cursor: pointer; min-height: 44px;
-  }
-  .steps button[aria-pressed="true"] { background: var(--electron); border-color: var(--electron); color: var(--void); }
-  .steps button:focus-visible { outline: 3px solid var(--proton); outline-offset: 2px; }
-  .say { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.45; min-height: 4.4em; }
-  .read {
-    width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 13px; margin: 8px 0 18px;
-  }
-  .read th, .read td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .read th { font-weight: 400; color: var(--mute); }
-  .read td b { font-weight: 700; }
-  .chip { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
-
-  /* stage */
-  .stage-col { min-width: 0; position: sticky; top: 16px; }
-  .stage {
-    position: relative; height: clamp(440px, 76vh, 780px); min-width: 0;
-    background: var(--void-2); border: 1px solid var(--line); overflow: hidden;
-  }
-  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .stage .lbl {
-    position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
-    font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--pearl);
-    transform: translate(-50%, -50%); text-shadow: 0 1px 6px rgba(10, 15, 61, 0.9);
-  }
-  .stage .lbl.big { font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 30px); font-weight: 800; letter-spacing: -0.02em; }
-  .stage .lbl.pos { color: #ffd2c2; }
-  .stage .lbl.neg { color: #bff6ef; }
-  .stage .lbl.atom { font-size: 13px; color: var(--void); background: rgba(239, 230, 242, 0.88); padding: 1px 6px; border-radius: 4px; text-shadow: none; }
-  .stage .lbl.dim { color: var(--mute); font-weight: 400; font-size: 12px; }
-  .stage .tick { position: absolute; width: 18px; height: 18px; border: 0 solid var(--pearl); opacity: 0.6; pointer-events: none; }
-  .stage .tick.a { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
-  .stage .tick.b { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
-  .caption { font-family: var(--font-mono); font-size: 12px; color: var(--mute); margin: 10px 0 0; line-height: 1.5; }
-  .key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--font-mono); font-size: 12px; margin: 10px 0 0; }
-
-  /* electronegativity */
-  .en { margin: 10px 0 20px; }
-  .en .row { display: grid; grid-template-columns: 3.4ch minmax(0, 1fr) 4.4ch; gap: 10px; align-items: center; font-family: var(--font-mono); font-size: 13px; padding: 4px 0; }
-  .en .bar { height: 12px; background: rgba(239, 230, 242, 0.08); position: relative; }
-  .en .bar i { position: absolute; inset: 0 auto 0 0; display: block; }
-  .diffs { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 13px; margin: 6px 0 16px; }
-  .diffs td, .diffs th { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; }
-  .diffs th { color: var(--mute); font-weight: 400; }
-
-  /* real world */
-  .real { background: var(--proton); color: var(--void); padding: clamp(48px, 7vw, 110px) var(--pad); }
-  .real .kicker { color: var(--void); }
-  .real h2 { font-size: clamp(52px, 9vw, 160px); margin-bottom: clamp(24px, 4vw, 56px); }
-  .uses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 5vw, 80px); }
-  .uses li { border-top: 2px solid var(--void); padding: 16px 0 22px; }
-  .uses .who { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 6px; }
-  .uses .what { font-family: var(--font-display); font-weight: 700; font-size: clamp(21px, 1.9vw, 28px); line-height: 1.18; letter-spacing: -0.01em; }
-  .uses .bond { font-family: var(--font-mono); font-size: 12px; display: block; margin-top: 8px; }
-
-  /* check */
-  .check { padding: clamp(40px, 6vw, 96px) var(--pad); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 4vw, 60px); }
-  details { border-top: 1px solid var(--line); padding: 14px 0; }
-  details:last-child { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; font-weight: 600; font-size: 19px; }
-  details p { margin: 10px 0 0; color: var(--mute); max-width: 60ch; }
-  .sources { padding: 28px var(--pad) 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute); }
-  .sources h3 { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pearl); margin: 0 0 10px; }
-  .sources ul { margin: 0; padding-left: 18px; }
-  .sources li { margin: 4px 0; overflow-wrap: anywhere; }
-
-  @media (max-width: 1100px) {
-    .why { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
-    .why h2 { grid-column: 1 / -1; }
-    .why .body { grid-column: 1; }
-    .why .shells { grid-column: 2; }
-  }
-  @media (max-width: 860px) {
-    body { font-size: 17px; }
-    .hero, .why, .chapter, .chapter.flip, .check { grid-template-columns: minmax(0, 1fr); }
-    .why h2, .why .body, .why .shells { grid-column: 1; }
-    .chapter.flip .copy { order: 0; }
-    .stage-col { position: static; }
-    .stage { height: clamp(360px, 62vh, 540px); }
-    .uses { grid-template-columns: minmax(0, 1fr); }
-    h1 .hot { padding-left: 0.5em; }
-    .say { min-height: 0; }
-  }
+:root{
+  color-scheme:dark;
+  --night:#0b1222;
+  --paper:#edf1fa;
+  --muted:#a4b2ca;
+  --cyan:#75e4ed;
+  --lavender:#a78bfa;
+  --coral:#ff938e;
+  --edge:rgba(174,199,244,.16);
+  --glass:linear-gradient(145deg,rgba(27,40,67,.8),rgba(13,22,43,.75));
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 70% 0%,#182342,transparent 58%) fixed,var(--night);
+  color:var(--paper);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+button,a,summary{-webkit-tap-highlight-color:transparent}
+button,a{font:inherit}
+button{cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}
+::selection{background:#75e4ed40;color:white}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.serif{
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+  line-height:1.12;
+}
+h1{font-size:clamp(46px,6.7vw,88px);letter-spacing:-.052em}
+h2{font-size:clamp(32px,4vw,49px);letter-spacing:-.038em}
+h3{font-size:clamp(23px,2.5vw,31px);letter-spacing:-.025em}
+p{color:var(--muted)}
+strong{color:var(--paper);font-weight:550}
+em{font-style:normal;color:var(--lavender)}
+.wrap{width:min(1160px,calc(100% - 80px));margin:auto}
+.eyebrow{
+  font-size:10px;
+  font-weight:650;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--cyan);
+  line-height:1.6;
+}
+.glass{
+  background:var(--glass);
+  border:1px solid var(--edge);
+  border-radius:var(--radius);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 20px 55px #0207152b,inset 0 1px 0 #ffffff08;
+}
+.top{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  padding:28px 0 20px;
+}
+.back,.nav a,.control{
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:500;
+  border:1px solid var(--edge);
+  background:#182641;
+  border-radius:11px;
+  padding:10px 16px;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.back{border-radius:30px;background:#182641a0;gap:10px}
+.back span{font-size:19px;line-height:1;color:var(--cyan)}
+.brand{display:flex;align-items:center;gap:11px;color:#d8e0f3;font-size:14px}
+.dot{
+  width:8px;height:8px;display:inline-block;border-radius:50%;
+  background:var(--lavender);box-shadow:0 0 15px #a78bfaad;
+  flex-shrink:0;
+}
+.nav{display:flex;flex-wrap:wrap;gap:7px}
+.nav a{
+  padding:8px 13px;
+  min-height:44px;
+  border-radius:30px;
+  font-size:12px;
+  color:var(--muted);
+  background:#13213a8c;
+}
+.control:hover,.nav a:hover,.back:hover{border-color:#75e4ed66;color:var(--paper)}
+.control[aria-pressed=true],.nav [aria-current=page]{
+  color:var(--cyan);
+  border-color:#75e4ed80;
+  background:#75e4ed10;
+  box-shadow:inset 0 1px #75e4ed14;
+}
+.hero{padding:76px 0 52px}
+.hero h1{margin:11px 0 21px}
+.hero h1 em{font-style:italic}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.55;max-width:690px}
+.why{padding:31px 34px 34px}
+.why-body{display:grid;grid-template-columns:.75fr 1.7fr;gap:36px;align-items:start}
+.why h2{font-size:34px}
+.why p{max-width:760px}
+.shells{
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:9px;
+  margin-top:27px;
+}
+.shell{
+  padding:15px 12px;
+  background:linear-gradient(150deg,#26375475,#101c3270);
+  border:1px solid var(--edge);
+  border-radius:13px;
+  min-width:0;
+  position:relative;
+}
+.shell b{display:block;font:400 27px Georgia,serif;color:var(--paper)}
+.shell span{display:block;font-size:13px;color:var(--muted);margin-top:7px;font-variant-numeric:tabular-nums}
+.shell.full{border-color:#75e4ed3d;background:#75e4ed08}
+.shell.full b{color:var(--cyan)}
+.shell small{
+  position:absolute;right:11px;top:16px;
+  color:var(--cyan);font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+}
+.lesson{margin-top:86px}
+.section-head{display:flex;align-items:flex-start;gap:22px;margin-bottom:26px}
+.number{
+  font:400 24px Georgia,serif;
+  color:var(--lavender);
+  padding-top:1px;
+  min-width:34px;
+}
+.section-head h2{margin-top:8px}
+.section-head p{max-width:740px;margin-top:15px}
+.lesson-box{padding:15px}
+.workbench{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:0;
+  align-items:stretch;
+}
+.stage-column,.copy{min-width:0}
+.stage{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid var(--edge);
+  border-radius:17px;
+  background:radial-gradient(ellipse at 50% 46%,#192d4b 0%,#11213b 49%,#0a1224 100%);
+  min-height:470px;
+  height:100%;
+  box-shadow:inset 0 0 55px #03081735;
+}
+.stage::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 50%,#050b1a30);
+}
+.stage canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  touch-action:none;
+  cursor:grab;
+  z-index:1;
+}
+.stage canvas:active{cursor:grabbing}
+.stage canvas:focus-visible{outline-offset:-5px}
+.stage-top{
+  position:absolute;
+  top:17px;left:18px;right:17px;
+  display:flex;align-items:center;justify-content:space-between;
+  z-index:5;pointer-events:none;
+}
+.stage-name{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#b2c6e6}
+.reset{
+  pointer-events:auto;
+  background:#101c32c9;
+  min-height:44px;padding:8px 13px;
+  border-radius:11px;gap:7px;font-size:12px;
+  backdrop-filter:blur(14px);
+}
+.reset svg{width:15px;height:15px;stroke:var(--cyan)}
+.leaders{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.hud{position:absolute;inset:0;pointer-events:none;z-index:3}
+.chip{
+  position:absolute;
+  padding:12px 14px;
+  border:1px solid #aec7f437;
+  border-radius:13px;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  background:#101c32c9;
+  box-shadow:0 6px 20px #03091a32,inset 0 1px #ffffff08;
+  font-size:12px;
+  line-height:1.25;
+  color:var(--paper);
+  white-space:nowrap;
+}
+.chip b{
+  display:block;
+  font:400 21px Georgia,serif;
+  color:var(--accent,var(--paper));
+}
+.chip small{display:block;color:#b7c5de;font-size:11px;margin-top:4px}
+.chip.compact{font-size:12px;color:var(--accent,var(--cyan));font-weight:500}
+.chip.lt{left:18px;top:73px}
+.chip.rt{right:18px;top:73px}
+.chip.bc{left:50%;transform:translateX(-50%);bottom:55px}
+.chip.bl{left:18px;bottom:56px}
+.chip.br{right:18px;bottom:56px}
+.chip.tc{left:50%;transform:translateX(-50%);top:68px}
+.stage-foot{
+  position:absolute;
+  bottom:15px;
+  left:12px;right:12px;
+  z-index:4;
+  text-align:center;
+  font-size:11px;
+  color:#a9bbd6;
+  pointer-events:none;
+  letter-spacing:.01em;
+}
+.legend{
+  display:flex;flex-wrap:wrap;gap:7px 17px;
+  margin:15px 5px 3px;color:var(--muted);
+  font-size:12px;
+}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{
+  width:10px;height:10px;
+  border-radius:50%;background:var(--swatch);
+  box-shadow:inset 2px 2px 3px #fff5,0 0 8px color-mix(in srgb,var(--swatch) 30%,transparent);
+  display:inline-block;
+}
+.swatch.ring{background:transparent;border:1px solid var(--swatch);box-shadow:none}
+.copy{padding:18px 22px 17px 31px}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 25px}
+.controls .control{flex:1;padding:9px 11px;white-space:nowrap}
+.controls .index{font-size:10px;color:var(--muted);margin-right:6px}
+.controls [aria-pressed=true] .index{color:var(--cyan)}
+.copy h3{margin:0 0 13px}
+.copy p{font-size:15px}
+.explanation{min-height:104px}
+.data{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+  margin-top:22px;
+  color:#dce5f5;
+  font-variant-numeric:tabular-nums;
+}
+.data th,.data td{padding:10px 5px;text-align:right;border-bottom:1px solid #aec7f41a}
+.data th:first-child,.data td:first-child{text-align:left;padding-left:0;color:var(--muted)}
+.data th:last-child,.data td:last-child{padding-right:0}
+.data th{font-size:12px;font-weight:500}
+.data thead th:not(:first-child){color:var(--paper);font:400 20px Georgia,serif}
+.data tr:last-child td{border-bottom:0}
+.data .positive{color:var(--cyan)}
+.data .negative{color:var(--coral)}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:24px}
+.readout{
+  background:#0c172b65;
+  border:1px solid var(--edge);
+  border-radius:13px;
+  padding:15px;
+}
+.readout span{display:block;font-size:11px;color:var(--muted)}
+.readout strong{display:block;font:400 25px Georgia,serif;margin-top:7px;color:var(--paper)}
+.readout small{font-size:14px;color:var(--cyan)}
+.note{
+  font-size:13px!important;line-height:1.6;
+  margin-top:21px;
+  padding-top:17px;border-top:1px solid var(--edge);
+}
+.after{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:40px;
+  padding:26px 20px 0;
+}
+.after p{font-size:15px}
+.after aside{font-size:13px;color:var(--muted);border-left:1px solid #a78bfa60;padding-left:18px}
+.after aside b{display:block;color:var(--lavender);font-weight:500;margin-bottom:4px}
+.cov-controls .control{font:400 20px Georgia,serif}
+#cov-stage,#water-stage{min-height:445px}
+#cov-description{min-height:126px}
+.measure{display:flex;gap:12px;align-items:center;margin:20px 0 0}
+.measure .serif{font-size:26px;color:var(--cyan)}
+.measure p{font-size:13px}
+.electronegativity{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.subpanel{padding:27px 29px}
+.subpanel h3{font-size:25px;margin-bottom:10px}
+.subpanel p{font-size:14px}
+.bars{display:grid;gap:13px;margin-top:23px}
+.bar-row{display:grid;grid-template-columns:27px 1fr 42px;align-items:center;gap:13px;font-size:13px}
+.bar-row b{font:400 19px Georgia,serif}
+.bar-row output{text-align:right;color:#cfdcf0;font-variant-numeric:tabular-nums}
+.track{
+  height:11px;border-radius:12px;overflow:hidden;
+  background:#0a1429b3;border:1px solid #aec7f41a;
+  box-shadow:inset 0 2px 4px #040a193d;
+}
+.track i{
+  display:block;height:100%;width:var(--value);
+  border-radius:12px;
+  background:linear-gradient(90deg,#6f9fce,var(--bar,#75e4ed));
+  box-shadow:inset 0 1px 0 #ffffff66;
+}
+.guide{margin-top:13px}
+.guide th,.guide td{text-align:left!important}
+.guide th{font-family:inherit!important;font-size:12px!important;color:var(--muted)!important}
+.guide td:nth-child(2){font-variant-numeric:tabular-nums;color:var(--cyan)}
+.guide td:last-child{text-align:right!important}
+.guide td:first-child{font:400 19px Georgia,serif;color:var(--paper)}
+.world{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+}
+.world article{padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.world h3{font-size:24px}
+.world p{font-size:14px}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  border:1px solid color-mix(in srgb,var(--tag) 30%,transparent);
+  background:color-mix(in srgb,var(--tag) 7%,transparent);
+  color:var(--tag);
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:11px;
+  margin-top:auto;
+}
+.ionic{--tag:var(--lavender)}
+.covalent{--tag:var(--cyan)}
+.polar{--tag:var(--coral)}
+.world article:last-child{grid-column:span 1}
+.quiz{margin-top:76px;padding:31px 34px}
+.quiz h2{font-size:38px;margin:7px 0 24px}
+details{border-top:1px solid var(--edge)}
+summary{
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;
+  list-style:none;
+  padding:19px 0;
+  font-size:16px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";
+  flex-shrink:0;
+  width:29px;height:29px;
+  border-radius:50%;border:1px solid var(--edge);
+  display:grid;place-items:center;
+  color:var(--cyan);font:400 21px Georgia,serif;
+}
+details[open] summary::after{content:"−"}
+details[open] summary{color:var(--cyan)}
+details p{padding:0 40px 22px 0;max-width:850px;font-size:15px}
+footer{padding:30px 0 65px;color:var(--muted);font-size:12px;line-height:1.8}
+footer b{color:var(--paper);font-weight:500}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1050px){
+  .wrap{width:calc(100% - 48px)}
+  .workbench{grid-template-columns:1.25fr 1fr}
+  .copy{padding:15px 13px 15px 22px}
+  .controls .control{padding:9px 9px}
+  .controls .index{display:none}
+  .shells{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:800px){
+  .workbench{grid-template-columns:1fr}
+  .stage{height:450px;min-height:0}
+  #cov-stage,#water-stage{min-height:0}
+  .copy{padding:26px 12px 12px}
+  .controls .index{display:inline}
+  .explanation,#cov-description{min-height:0}
+  .after{grid-template-columns:1fr;gap:18px;padding:23px 9px 0}
+  .why-body{grid-template-columns:1fr;gap:14px}
+  .electronegativity{grid-template-columns:1fr}
+  .world{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:55px 0 40px}
+  .lesson{margin-top:65px}
+}
+@media(max-width:540px){
+  :root{--radius:17px}
+  body{font-size:15px}
+  .wrap{width:calc(100% - 32px)}
+  .top{gap:13px;justify-content:space-between;padding:18px 0 15px}
+  .back{font-size:12px;padding:9px 12px;gap:6px}
+  .brand{font-size:12px;gap:7px}
+  .nav{gap:6px}
+  .nav a{font-size:11px;padding:7px 10px;min-height:44px}
+  .hero{padding:46px 0 34px}
+  .hero h1{font-size:clamp(40px,11.5vw,55px);margin:9px 0 15px}
+  .lead{font-size:17px}
+  .why{padding:22px 18px}
+  .why h2{font-size:29px}
+  .shells{gap:7px;margin-top:20px}
+  .shell{padding:12px 8px}
+  .shell b{font-size:22px}
+  .shell span{font-size:11px}
+  .shell small{position:static;display:block;margin-top:4px;font-size:8px}
+  .lesson{margin-top:58px}
+  .section-head{gap:11px;margin-bottom:19px}
+  .number{font-size:20px;min-width:25px}
+  .section-head h2{font-size:31px;line-height:1.15}
+  .section-head p{font-size:15px;margin-top:12px}
+  .lesson-box{padding:8px}
+  .stage{height:390px;border-radius:13px}
+  .stage-top{left:12px;top:12px;right:12px}
+  .stage-name{font-size:9px;letter-spacing:.12em}
+  .reset{padding:8px 11px}
+  .chip{padding:12px;font-size:11px}
+  .chip b{font-size:18px}
+  .chip small{font-size:10px}
+  .chip.lt{left:10px;top:64px}
+  .chip.rt{right:10px;top:64px}
+  .chip.tc{top:62px}
+  .chip.bl{left:10px;bottom:51px}
+  .chip.br{right:10px;bottom:51px}
+  .chip.bc{bottom:51px}
+  .stage-foot{font-size:10px;bottom:13px}
+  .legend{gap:6px 12px;font-size:11px;margin:13px 5px 2px}
+  .copy{padding:23px 10px 13px}
+  .controls{gap:6px;margin-bottom:22px}
+  .controls .control{padding:8px 6px;font-size:12px}
+  .controls .index{display:none}
+  .cov-controls .control{font-size:19px}
+  .copy h3{font-size:26px}
+  .copy p{font-size:14px}
+  .readout{padding:13px}
+  .readout strong{font-size:23px}
+  .world{grid-template-columns:1fr;gap:11px}
+  .world article{padding:21px}
+  .subpanel{padding:22px 19px}
+  .quiz{margin-top:58px;padding:23px 19px}
+  .quiz h2{font-size:32px}
+  summary{font-size:15px}
+  details p{padding-right:12px;font-size:14px}
+  footer{padding:25px 0 40px}
+}
+@media(max-width:355px){
+  .wrap{width:calc(100% - 24px)}
+  .top{flex-wrap:wrap}
+  .shells{grid-template-columns:repeat(2,1fr)}
+  .stage{height:365px}
+  .chip{padding:10px}
+  .controls .control{font-size:11px}
+  .cov-controls .control{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+html.still *,html.still{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 </style>
 <script type="importmap">
 {
-  "imports": {
-    "three": "../assets/vendor/three/build/three.module.js",
-    "three/addons/": "../assets/vendor/three/examples/jsm/"
+  "imports":{
+    "three":"../assets/vendor/three/build/three.module.js",
+    "three/addons/":"../assets/vendor/three/examples/jsm/"
   }
 }
 </script>
-<link rel="stylesheet" href="../assets/theme.css" />
-  <link rel="stylesheet" href="../assets/sts-system.css" />
-  <link rel="stylesheet" href="../assets/applied-callout.css" />
-  <link rel="stylesheet" href="../assets/applied-callout-atoms.css" />
 </head>
 <body>
-
-  <nav class="sts-nav">
-    <!-- hall-link: later change href to https://seethesystems.com/labs/ -->
-    <a class="sts-hub" href="../">Back to Inside the Atom</a>
-    <span class="sts-nav-name">Inside the Atom</span>
-  </nav>
-<header class="mast">
-  <a class="home" href="../">Inside the Atom</a>
-  <nav aria-label="Lessons">
-    <a href="../">Periodic table</a>
-    <a href="01-atoms.html">Atom builder</a>
+<div class="wrap">
+<header>
+  <div class="top">
+    <a class="back glass" href="../"><span aria-hidden="true">←</span> Back to Inside the Atom</a>
+    <div class="brand"><i class="dot"></i>Inside the Atom</div>
+  </div>
+  <nav class="nav" aria-label="Inside the Atom lessons">
+    <a href="../index.html#elementViewerHost">Atom builder</a>
     <a href="02-bonds.html" aria-current="page">How atoms bond</a>
     <a href="03-shape.html">How molecules shape</a>
     <a href="04-molecules.html">115 molecules</a>
@@ -239,176 +503,1402 @@
 </header>
 
 <main>
-<section class="hero">
-  <div>
-    <p class="kicker">Chemical bonds</p>
-    <h1>How atoms <span class="hot">bond</span></h1>
-  </div>
-  <div>
-    <p class="lede">Atoms hold together by moving or sharing their outer electrons. There are three main ways to do it.</p>
-    <ol class="toc">
-      <li><a href="#ionic"><span>01</span>Ionic: one atom gives, one takes</a></li>
-      <li><a href="#covalent"><span>02</span>Covalent: atoms share pairs</a></li>
-      <li><a href="#polar"><span>03</span>Polar covalent: unequal sharing</a></li>
-      <li><a href="#real-world"><span>04</span>In the real world</a></li>
-    </ol>
-  </div>
-</section>
+  <section class="hero">
+    <div class="eyebrow">Chemical bonds</div>
+    <h1>How atoms <em>bond</em></h1>
+    <p class="lead">Atoms hold together by moving or sharing their outer electrons. There are three main ways to do it.</p>
+  </section>
 
-<section class="why" aria-labelledby="why-h">
-  <h2 id="why-h">Why bond at all?</h2>
-  <div class="body">
-    <p>Electrons sit in shells around the nucleus. The outer shell is the one that matters for bonding.</p>
-    <p>Atoms with a full outer shell are very stable. Neon (2, 8) and argon (2, 8, 8) already have one, so they almost never bond. For the atoms in this lesson, a full outer shell means 8 electrons, or 2 for hydrogen.</p>
-    <p>Most other atoms can reach a lower-energy, more stable arrangement by bonding. They do it in one of two ways: one atom <strong>transfers</strong> electrons to another, or two atoms <strong>share</strong> electrons.</p>
-  </div>
-  <div class="shells" aria-label="Electrons in each shell">
-    <div><b>H</b><span>1</span></div>
-    <div><b>C</b><span>2, 4</span></div>
-    <div><b>N</b><span>2, 5</span></div>
-    <div><b>O</b><span>2, 6</span></div>
-    <div class="full"><b>Ne</b><span>2, 8 full</span></div>
-    <div><b>Na</b><span>2, 8, 1</span></div>
-    <div><b>Cl</b><span>2, 8, 7</span></div>
-    <div class="full"><b>Ar</b><span>2, 8, 8 full</span></div>
-  </div>
-</section>
-
-<section class="chapter" id="ionic" aria-labelledby="ionic-h">
-  <div class="copy">
-    <p class="num" aria-hidden="true">01</p>
-    <p class="kicker">Ionic bond · Na + Cl</p>
-    <h2 id="ionic-h">One atom gives, one takes</h2>
-    <p>Sodium has one electron in its outer shell. Chlorine has seven, one short of eight. When they meet, sodium’s outer electron moves to chlorine.</p>
-    <div class="steps" role="group" aria-label="Ionic bond steps" data-steps="ionic">
-      <button type="button" data-step="0" aria-pressed="true">1 · Atoms</button>
-      <button type="button" data-step="1" aria-pressed="false">2 · Transfer</button>
-      <button type="button" data-step="2" aria-pressed="false">3 · Ions</button>
-      <button type="button" data-step="3" aria-pressed="false">4 · Crystal</button>
+  <section class="glass why" aria-labelledby="why-title">
+    <div class="why-body">
+      <h2 id="why-title">Why bond at all?</h2>
+      <p>Electrons sit in shells. The <strong>outer shell</strong> is the one that matters most for bonding. Atoms with a full outer shell are very stable: neon (2, 8) and argon (2, 8, 8) almost never bond. For the atoms here, a full outer shell usually means <strong>8 electrons</strong>, or <strong>2 for hydrogen</strong>. Other atoms can fill their shells by transferring or sharing electrons.</p>
     </div>
-    <p class="say" id="ionic-say" aria-live="polite"></p>
-    <table class="read" id="ionic-read" aria-label="Sodium and chlorine counts"></table>
-    <p class="small">Pulling an electron off sodium costs energy, and chlorine gives back only part of it when it takes the electron. The rest comes from the ions packing into a crystal: opposite charges pull hard on each other. That pull is the ionic bond.</p>
-  </div>
-  <div class="stage-col">
-    <div class="stage" data-scene="ionic" role="img" aria-label="3D model: a sodium atom passes its outer electron to a chlorine atom, then sodium and chloride ions in a salt crystal."><span class="tick a"></span><span class="tick b"></span></div>
-    <div class="key" aria-hidden="true">
-      <span><i class="chip" style="background:var(--proton)"></i>proton</span>
-      <span><i class="chip" style="background:var(--neutron)"></i>neutron</span>
-      <span><i class="chip" style="background:var(--electron)"></i>electron</span>
-      <span><i class="chip" style="background:var(--na)"></i>Na⁺</span>
-      <span><i class="chip" style="background:var(--cl)"></i>Cl⁻</span>
+    <div class="shells" aria-label="Electrons in each shell, from innermost to outermost">
+      <div class="shell"><b>H</b><span>1</span></div>
+      <div class="shell"><b>C</b><span>2, 4</span></div>
+      <div class="shell"><b>N</b><span>2, 5</span></div>
+      <div class="shell"><b>O</b><span>2, 6</span></div>
+      <div class="shell full"><b>Ne</b><span>2, 8</span><small>Full</small></div>
+      <div class="shell"><b>Na</b><span>2, 8, 1</span></div>
+      <div class="shell"><b>Cl</b><span>2, 8, 7</span></div>
+      <div class="shell full"><b>Ar</b><span>2, 8, 8</span><small>Full</small></div>
     </div>
-    <p class="caption" id="ionic-cap">Shells are drawn as flat rings. Real electrons do not move in neat circles.</p>
-  </div>
-</section>
+  </section>
 
-<section class="chapter flip" id="covalent" aria-labelledby="cov-h">
-  <div class="copy">
-    <p class="num" aria-hidden="true">02</p>
-    <p class="kicker">Covalent bond · shared pairs</p>
-    <h2 id="cov-h">Atoms share pairs</h2>
-    <p>When neither atom can pull an electron away from the other, they share. Each shared pair is one bond. The pair counts toward the outer shell of both atoms at once.</p>
-    <div class="steps" role="group" aria-label="Choose a molecule" data-steps="covalent">
-      <button type="button" data-step="H2" aria-pressed="true">H₂</button>
-      <button type="button" data-step="CH4" aria-pressed="false">CH₄</button>
-      <button type="button" data-step="O2" aria-pressed="false">O₂</button>
-      <button type="button" data-step="N2" aria-pressed="false">N₂</button>
+  <section class="lesson" aria-labelledby="ionic-title">
+    <div class="section-head">
+      <span class="number">01</span>
+      <div>
+        <div class="eyebrow">Ionic bond · Na + Cl</div>
+        <h2 id="ionic-title">One atom gives, one takes</h2>
+        <p>Sodium has one outer electron. Chlorine has seven. Watch what happens when sodium's outer electron moves to chlorine.</p>
+      </div>
     </div>
-    <p class="say" id="cov-say" aria-live="polite"></p>
-    <table class="read" id="cov-read" aria-label="Molecule facts"></table>
-  </div>
-  <div class="stage-col">
-    <div class="stage" data-scene="covalent" role="img" aria-label="3D model of the chosen molecule with its shared electron pairs."><span class="tick a"></span><span class="tick b"></span></div>
-    <div class="key" aria-hidden="true">
-      <span><i class="chip" style="background:var(--h)"></i>H</span>
-      <span><i class="chip" style="background:var(--c)"></i>C</span>
-      <span><i class="chip" style="background:var(--n)"></i>N</span>
-      <span><i class="chip" style="background:var(--o)"></i>O</span>
-      <span><i class="chip" style="background:var(--electron)"></i>shared electrons</span>
+    <div class="glass lesson-box">
+      <div class="workbench">
+        <div class="stage-column">
+          <figure class="stage" id="ionic-stage" aria-label="Interactive sodium and chlorine model">
+            <div class="stage-top">
+              <span class="stage-name" id="ionic-stage-name">Na + Cl · Neutral atoms</span>
+              <button class="control reset" type="button" aria-label="Reset ionic model view">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 6M4 4v7h7"/></svg>Reset
+              </button>
+            </div>
+            <svg class="leaders" aria-hidden="true"></svg>
+            <div class="hud" aria-hidden="true"></div>
+            <figcaption class="stage-foot">Drag to orbit · Pinch or scroll to zoom</figcaption>
+          </figure>
+        </div>
+        <div class="copy">
+          <div class="controls" id="ionic-controls" role="group" aria-label="Ionic bond steps">
+            <button class="control" type="button" aria-pressed="true"><span class="index">1</span>Atoms</button>
+            <button class="control" type="button" aria-pressed="false"><span class="index">2</span>Transfer</button>
+            <button class="control" type="button" aria-pressed="false"><span class="index">3</span>Ions</button>
+            <button class="control" type="button" aria-pressed="false"><span class="index">4</span>Crystal</button>
+          </div>
+          <div aria-live="polite">
+            <h3 id="ionic-heading">Two neutral atoms</h3>
+            <p class="explanation" id="ionic-description">A sodium atom and a chlorine atom. Both are neutral: each has as many electrons as protons.</p>
+          </div>
+          <table class="data" id="ionic-table">
+            <thead><tr><th>Particle count</th><th id="na-name">Na</th><th id="cl-name">Cl</th></tr></thead>
+            <tbody>
+              <tr><td>Protons</td><td>11</td><td>17</td></tr>
+              <tr><td>Electrons</td><td id="na-electrons">11</td><td id="cl-electrons">17</td></tr>
+              <tr><td>Shells</td><td id="na-shells">2, 8, 1</td><td id="cl-shells">2, 8, 7</td></tr>
+              <tr><td>Charge</td><td id="na-charge">0</td><td id="cl-charge">0</td></tr>
+            </tbody>
+          </table>
+          <div id="crystal-data" hidden>
+            <div class="readouts">
+              <div class="readout"><span>Unit cell edge</span><strong>5.640 <small>Å</small></strong></div>
+              <div class="readout"><span>Na⁺–Cl⁻ distance</span><strong>2.820 <small>Å</small></strong></div>
+              <div class="readout"><span>Na⁺ radius</span><strong>1.02 <small>Å</small></strong></div>
+              <div class="readout"><span>Cl⁻ radius</span><strong>1.81 <small>Å</small></strong></div>
+            </div>
+            <p class="note">Na⁺ : Cl⁻ = <strong>1 : 1</strong> in the crystal. Each interior ion has <strong>6</strong> nearest neighbors of the opposite charge.</p>
+          </div>
+        </div>
+      </div>
+      <div class="legend" id="ionic-legend"></div>
     </div>
-    <p class="caption">Teal dots show only the shared electrons. Each pair circles its bond. Unshared pairs are not drawn.</p>
-  </div>
-</section>
-
-<section class="chapter" id="polar" aria-labelledby="polar-h">
-  <div class="copy">
-    <p class="num" aria-hidden="true">03</p>
-    <p class="kicker">Polar covalent bond · H₂O</p>
-    <h2 id="polar-h">Sharing, but not equally</h2>
-    <p><strong>Electronegativity</strong> is how strongly an atom pulls on shared electrons. When two different atoms share, the stronger puller holds the pair closer.</p>
-    <div class="en" aria-label="Pauling electronegativity">
-      <div class="row"><b>Na</b><span class="bar"><i style="width:23.25%;background:var(--na)"></i></span><span>0.93</span></div>
-      <div class="row"><b>H</b><span class="bar"><i style="width:55%;background:var(--h)"></i></span><span>2.20</span></div>
-      <div class="row"><b>C</b><span class="bar"><i style="width:63.75%;background:#8a8a92"></i></span><span>2.55</span></div>
-      <div class="row"><b>N</b><span class="bar"><i style="width:76%;background:var(--n)"></i></span><span>3.04</span></div>
-      <div class="row"><b>Cl</b><span class="bar"><i style="width:79%;background:var(--cl)"></i></span><span>3.16</span></div>
-      <div class="row"><b>O</b><span class="bar"><i style="width:86%;background:var(--o)"></i></span><span>3.44</span></div>
+    <div class="after">
+      <p>Pulling an electron off sodium costs energy, and chlorine gives back only part of it when it takes the electron. The rest comes from the ions packing into a crystal: opposite charges pull hard on each other. <strong>That pull is the ionic bond.</strong></p>
+      <aside><b>About the model</b>Shells are drawn as flat rings. Real electrons do not move in neat circles. The atom and electron sizes are illustrative; the crystal uses ionic radii.</aside>
     </div>
-    <p>In water, oxygen (3.44) pulls harder than hydrogen (2.20). The shared pairs sit closer to oxygen. Oxygen gets a small negative charge, <b>δ−</b>, and each hydrogen gets a small positive charge, <b>δ+</b>.</p>
-    <p>Water is bent, so both δ+ ends are on one side. The whole molecule has a positive side and a negative side. Chemists call it <strong>polar</strong>.</p>
-    <table class="diffs" aria-label="Electronegativity differences">
-      <tr><th>Bond</th><th>Difference</th><th>Sharing</th></tr>
-      <tr><td>H–H</td><td>0.00</td><td>equal</td></tr>
-      <tr><td>C–H</td><td>0.35</td><td>almost equal</td></tr>
-      <tr><td>O–H</td><td>1.24</td><td>unequal (polar)</td></tr>
-      <tr><td>Na–Cl</td><td>2.23</td><td>transferred (ionic)</td></tr>
-    </table>
-    <p class="small">A rough guide, not a hard line: a difference below about 0.4 is nearly equal sharing, about 0.4 to 1.7 is polar, and above about 1.7 is usually ionic.</p>
-  </div>
-  <div class="stage-col">
-    <div class="stage" data-scene="polar" role="img" aria-label="3D model of a water molecule with partial charges: delta minus on oxygen, delta plus on each hydrogen."><span class="tick a"></span><span class="tick b"></span></div>
-    <div class="key" aria-hidden="true">
-      <span><i class="chip" style="background:var(--o)"></i>O · 3.44</span>
-      <span><i class="chip" style="background:var(--h)"></i>H · 2.20</span>
-      <span><i class="chip" style="background:var(--electron)"></i>shared electrons</span>
+  </section>
+
+  <section class="lesson" aria-labelledby="cov-title">
+    <div class="section-head">
+      <span class="number">02</span>
+      <div>
+        <div class="eyebrow">Covalent bond</div>
+        <h2 id="cov-title">Atoms share pairs</h2>
+        <p>When neither atom can pull an electron away, they can share instead. Each shared pair is one bond and counts toward both atoms' outer shells.</p>
+      </div>
     </div>
-    <p class="caption">O–H bond 0.958 Å, H–O–H angle 104.5° (measured in the gas phase). The shared pairs are drawn nearer to oxygen. Oxygen’s two unshared pairs are not drawn.</p>
-  </div>
-</section>
+    <div class="glass lesson-box">
+      <div class="workbench">
+        <div class="stage-column">
+          <figure class="stage" id="cov-stage" aria-label="Interactive covalent molecule and shared electron model">
+            <div class="stage-top">
+              <span class="stage-name" id="cov-stage-name">H₂ · Hydrogen</span>
+              <button class="control reset" type="button" aria-label="Reset molecule view">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 6M4 4v7h7"/></svg>Reset
+              </button>
+            </div>
+            <svg class="leaders" aria-hidden="true"></svg>
+            <div class="hud" aria-hidden="true"></div>
+            <figcaption class="stage-foot">Drag to orbit · Pinch or scroll to zoom</figcaption>
+          </figure>
+        </div>
+        <div class="copy">
+          <div class="controls cov-controls" id="cov-controls" role="group" aria-label="Choose a molecule">
+            <button class="control" type="button" aria-pressed="true">H₂</button>
+            <button class="control" type="button" aria-pressed="false">CH₄</button>
+            <button class="control" type="button" aria-pressed="false">O₂</button>
+            <button class="control" type="button" aria-pressed="false">N₂</button>
+          </div>
+          <div aria-live="polite">
+            <h3 id="cov-heading">Hydrogen · Single bond</h3>
+            <p id="cov-description">Each hydrogen brings one electron. They share them as one pair, a single bond. Now each hydrogen counts 2 electrons, a full first shell like helium.</p>
+          </div>
+          <div class="readouts">
+            <div class="readout"><span id="cov-length-label">H–H length</span><strong id="cov-length">0.741 <small>Å</small></strong></div>
+            <div class="readout"><span>Shared pairs</span><strong id="cov-pairs">1</strong></div>
+          </div>
+          <div id="cov-angle" class="measure" hidden><span class="serif">109.5°</span><p>H–C–H bond angle</p></div>
+          <p class="note">Each pair of glowing cyan beads represents two shared electrons. Unshared pairs are not drawn. Electron positions are schematic, not fixed locations.</p>
+        </div>
+      </div>
+      <div class="legend" id="cov-legend"></div>
+    </div>
+  </section>
 
-<section class="real" id="real-world" aria-labelledby="real-h">
-  <p class="kicker">04 · Where you meet these bonds</p>
-  <h2 id="real-h">In the real world</h2>
-  <ul class="uses">
-    <li><span class="who">Highway maintenance crews</span><span class="what">Table salt is sodium chloride. In winter, crews spread rock salt on roads because salt dissolved in water lowers the temperature at which it freezes.</span><span class="bond">Ionic · NaCl</span></li>
-    <li><span class="who">Nurses</span><span class="what">Nurses hang bags of normal saline as IV drips. Normal saline is 0.9% sodium chloride in water, used to replace body fluid.</span><span class="bond">Ionic · Na⁺ and Cl⁻ in water</span></li>
-    <li><span class="who">Athletes and coaches</span><span class="what">Sports drinks contain electrolytes such as sodium and potassium ions, to help replace what the body loses in sweat.</span><span class="bond">Ionic · dissolved ions</span></li>
-    <li><span class="who">Water treatment operators</span><span class="what">Because water is polar, it dissolves salts and many minerals. Water treatment operators test drinking water for what is dissolved in it and treat it to make it safe.</span><span class="bond">Polar covalent · H₂O</span></li>
-    <li><span class="who">HVAC technicians and gas utility workers</span><span class="what">Natural gas is mostly methane. HVAC techs install and repair gas furnaces, and utility workers keep the gas lines safe. Methane has no smell, so utilities add an odorant so people can notice a leak.</span><span class="bond">Covalent · CH₄</span></li>
-    <li><span class="who">Farmers</span><span class="what">Air is mostly nitrogen, but the triple bond in N₂ is so strong that plants cannot use it directly. Factories break it with high heat and pressure to make ammonia, and farmers spread nitrogen fertilizer made from it.</span><span class="bond">Covalent · N≡N</span></li>
-    <li><span class="who">Respiratory therapists</span><span class="what">Respiratory therapists give patients extra oxygen from tanks and oxygen concentrators when their lungs need help.</span><span class="bond">Covalent · O₂</span></li>
-  </ul>
-</section>
+  <section class="lesson" aria-labelledby="water-title">
+    <div class="section-head">
+      <span class="number">03</span>
+      <div>
+        <div class="eyebrow">Polar covalent · H₂O</div>
+        <h2 id="water-title">Sharing, but not equally</h2>
+        <p><strong>Electronegativity</strong> is how strongly an atom pulls on shared electrons. In water, oxygen pulls harder than hydrogen does.</p>
+      </div>
+    </div>
+    <div class="glass lesson-box">
+      <div class="workbench">
+        <div class="stage-column">
+          <figure class="stage" id="water-stage" aria-label="Interactive bent water molecule showing partial charges">
+            <div class="stage-top">
+              <span class="stage-name">H₂O · Water</span>
+              <button class="control reset" type="button" aria-label="Reset water molecule view">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 6M4 4v7h7"/></svg>Reset
+              </button>
+            </div>
+            <svg class="leaders" aria-hidden="true"></svg>
+            <div class="hud" aria-hidden="true"></div>
+            <figcaption class="stage-foot">Drag to orbit · Pinch or scroll to zoom</figcaption>
+          </figure>
+        </div>
+        <div class="copy">
+          <div class="eyebrow" style="margin:4px 0 13px">Uneven electron density</div>
+          <h3>One molecule, two ends</h3>
+          <p>The shared pairs sit closer to oxygen. That gives oxygen a small negative charge, <strong style="color:var(--coral)">δ−</strong>, and each hydrogen a small positive charge, <strong style="color:var(--cyan)">δ+</strong>.</p>
+          <p style="margin-top:15px">Water is bent, so both positive ends are on one side. Their pulls do not cancel. The whole molecule is <strong>polar</strong>, even though its total charge is zero.</p>
+          <div class="readouts">
+            <div class="readout"><span>O–H length</span><strong>0.958 <small>Å</small></strong></div>
+            <div class="readout"><span>H–O–H angle</span><strong>104.5°</strong></div>
+          </div>
+          <p class="note">The Greek letter δ means a partial charge. No whole electron has been transferred.</p>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch" style="--swatch:#ff938e"></i>Oxygen · δ−</span>
+        <span><i class="swatch" style="--swatch:#edf1fa"></i>Hydrogen · δ+</span>
+        <span><i class="swatch" style="--swatch:#75e4ed"></i>Shared electrons</span>
+      </div>
+    </div>
+    <div class="electronegativity">
+      <article class="glass subpanel">
+        <h3>How hard atoms pull</h3>
+        <p>Electronegativity on the Pauling scale. A longer bar means a stronger pull.</p>
+        <div class="bars" aria-label="Pauling electronegativity values">
+          <div class="bar-row"><b>Na</b><div class="track"><i style="--value:23.25%;--bar:#a78bfa"></i></div><output>0.93</output></div>
+          <div class="bar-row"><b>H</b><div class="track"><i style="--value:55%"></i></div><output>2.20</output></div>
+          <div class="bar-row"><b>C</b><div class="track"><i style="--value:63.75%"></i></div><output>2.55</output></div>
+          <div class="bar-row"><b>N</b><div class="track"><i style="--value:76%"></i></div><output>3.04</output></div>
+          <div class="bar-row"><b>Cl</b><div class="track"><i style="--value:79%"></i></div><output>3.16</output></div>
+          <div class="bar-row"><b>O</b><div class="track"><i style="--value:86%;--bar:#ff938e"></i></div><output>3.44</output></div>
+        </div>
+      </article>
+      <article class="glass subpanel">
+        <h3>How unequal is the pull?</h3>
+        <p>Subtract the smaller value from the larger one.</p>
+        <table class="data guide">
+          <thead><tr><th>Bond</th><th>Difference</th><th style="text-align:right!important">Sharing</th></tr></thead>
+          <tbody>
+            <tr><td>H–H</td><td>0.00</td><td>Equal</td></tr>
+            <tr><td>C–H</td><td>0.35</td><td>Almost equal</td></tr>
+            <tr><td>O–H</td><td>1.24</td><td>Polar</td></tr>
+            <tr><td>Na–Cl</td><td>2.23</td><td>Ionic</td></tr>
+          </tbody>
+        </table>
+        <p class="note"><strong>A rough guide, not a hard line:</strong> below about 0.4 nearly equal sharing, about 0.4 to 1.7 polar, above about 1.7 usually ionic.</p>
+      </article>
+    </div>
+  </section>
 
-<section class="check" aria-labelledby="check-h">
-  <div>
-    <p class="kicker">For the classroom</p>
-    <h2 id="check-h">Check yourself</h2>
-  </div>
-  <div>
-    <details><summary>Why does sodium become Na⁺ and not Na²⁺?</summary><p>Losing one electron leaves sodium with 2, 8, a full outer shell like neon. Taking a second electron would mean breaking into that full shell, which costs far more energy.</p></details>
-    <details><summary>Chloride has 18 electrons. How many protons does it have?</summary><p>Still 17. Gaining an electron changes the charge, not the element. 17 protons and 18 electrons give a charge of −1.</p></details>
-    <details><summary>How many shared pairs hold N₂ together?</summary><p>Three. That is a triple bond, N≡N. Each nitrogen also keeps one unshared pair, so each counts 8 outer electrons.</p></details>
-    <details><summary>Which bond is more polar, C–H or O–H?</summary><p>O–H. The electronegativity difference is 3.44 − 2.20 = 1.24, compared with 2.55 − 2.20 = 0.35 for C–H.</p></details>
-    <details><summary>Methane has four C–H bonds. Why is the molecule not polar?</summary><p>C–H bonds are only slightly uneven, and the four of them point to the corners of a tetrahedron. Their small pulls cancel out, so methane has no positive side and negative side.</p></details>
-  </div>
-</section>
+  <section class="lesson" aria-labelledby="world-title">
+    <div class="section-head">
+      <span class="number">04</span>
+      <div>
+        <div class="eyebrow">Chemistry at work</div>
+        <h2 id="world-title">In the real world</h2>
+      </div>
+    </div>
+    <div class="world">
+      <article class="glass">
+        <h3>Keeping roads clear</h3>
+        <p>Highway maintenance crews spread rock salt. Dissolved salt lowers water's freezing point, helping ice melt.</p>
+        <span class="tag ionic">Ionic · NaCl</span>
+      </article>
+      <article class="glass">
+        <h3>Normal saline</h3>
+        <p>Nurses hang normal saline IV drips. The solution contains 0.9% NaCl, dissolved into sodium and chloride ions.</p>
+        <span class="tag ionic">Ionic · Na⁺ and Cl⁻ in water</span>
+      </article>
+      <article class="glass">
+        <h3>Replacing electrolytes</h3>
+        <p>Athletes and coaches use sports drinks to replace sodium and potassium ions lost in sweat.</p>
+        <span class="tag ionic">Ionic · Dissolved ions</span>
+      </article>
+      <article class="glass">
+        <h3>Drinking water</h3>
+        <p>Water treatment operators test and treat drinking water. Polar water dissolves many salts and minerals.</p>
+        <span class="tag polar">Polar covalent · H₂O</span>
+      </article>
+      <article class="glass">
+        <h3>Heating a home</h3>
+        <p>HVAC technicians and gas utility workers handle natural gas, mostly methane. Utilities add an odorant so leaks are noticed.</p>
+        <span class="tag covalent">Covalent · CH₄</span>
+      </article>
+      <article class="glass">
+        <h3>Growing food</h3>
+        <p>Farmers use nitrogen fertilizer made from N₂. Plants cannot break that strong triple bond on their own.</p>
+        <span class="tag covalent">Covalent · N≡N</span>
+      </article>
+      <article class="glass">
+        <h3>Helping people breathe</h3>
+        <p>Respiratory therapists give patients extra oxygen. Each oxygen molecule contains two atoms joined by a double bond.</p>
+        <span class="tag covalent">Covalent · O₂</span>
+      </article>
+    </div>
+  </section>
 
-<section class="sources" aria-labelledby="src-h">
-  <h3 id="src-h">Where the numbers come from</h3>
-  <ul>
-    <li>3D shapes of CH₄, O₂, N₂ and H₂O: PubChem 3D conformers (CID 297, 977, 947, 962). H₂ has no PubChem 3D conformer, so it is drawn at its measured length.</li>
-    <li>Measured bond lengths and angles: NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), experimental data.</li>
-    <li>Salt crystal: rock-salt structure, space group Fm-3m, a = 5.640 Å (Handbook of Mineralogy, halite; Wyckoff, Crystal Structures).</li>
-    <li>Ion sizes: Shannon (1976) ionic radii, Na⁺ 1.02 Å and Cl⁻ 1.81 Å.</li>
-    <li>Electronegativity: Pauling scale values.</li>
-  </ul>
-</section>
+  <section class="glass quiz" aria-labelledby="quiz-title">
+    <div class="eyebrow">Five questions</div>
+    <h2 id="quiz-title">Check yourself</h2>
+    <details>
+      <summary>Why Na⁺ and not Na²⁺?</summary>
+      <p>Losing one electron leaves sodium with 2, 8, like neon. Removing a second electron would break into that full shell and costs far more energy.</p>
+    </details>
+    <details>
+      <summary>Chloride has 18 electrons. How many protons?</summary>
+      <p>Still 17. Gaining an electron does not change the nucleus. With 17 positive protons and 18 negative electrons, the charge is −1.</p>
+    </details>
+    <details>
+      <summary>How many shared pairs hold N₂ together?</summary>
+      <p>Three shared pairs make a triple bond. Each nitrogen also keeps one unshared pair, so each counts 8 outer electrons.</p>
+    </details>
+    <details>
+      <summary>Which bond is more polar, C–H or O–H?</summary>
+      <p>O–H. Its electronegativity difference is 1.24, compared with only 0.35 for C–H.</p>
+    </details>
+    <details>
+      <summary>Why is methane not polar?</summary>
+      <p>Its four C–H bonds are only slightly uneven and point toward the corners of a tetrahedron. The pulls cancel, leaving no overall molecular dipole.</p>
+    </details>
+  </section>
 </main>
+<footer><b>Sources</b> · PubChem 3D conformers; NIST CCCBDB; halite a = 5.640 Å; Shannon (1976) radii; Pauling electronegativity.</footer>
+</div>
 
-<script type="module" src="./02-bonds.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-  <footer class="sts-foot"><a href="https://seethesystems.com/labs/">See the Systems</a></footer>
+const byId = id => document.getElementById(id);
+const vec = (x=0,y=0,z=0) => new THREE.Vector3(x,y,z);
+const tau = Math.PI*2;
+const clamp = THREE.MathUtils.clamp;
+const mix = THREE.MathUtils.lerp;
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+const still = new URLSearchParams(location.search).get('still')==='1';
+const quiet = () => still || motionQuery.matches;
+if(still) document.documentElement.classList.add('still');
+
+const colors = {
+  paper:0xedf1fa,
+  cyan:0x75e4ed,
+  lavender:0xa78bfa,
+  coral:0xff938e,
+  steel:0xa8bcd5,
+  carbon:0x536483,
+  nitrogen:0x758eea,
+  chlorine:0x67d7df,
+  sodium:0xaa92f7
+};
+
+function ease(value){
+  const amount=clamp(value,0,1);
+  return amount*amount*amount*(amount*(amount*6-15)+10);
+}
+
+const sphereGeometry = new THREE.SphereGeometry(1,56,36);
+const beadGeometry = new THREE.SphereGeometry(1,24,16);
+const rodGeometry = new THREE.CylinderGeometry(1,1,1,28,1);
+const planeGeometry = new THREE.PlaneGeometry(1,1);
+
+function surface(tint,options={}){
+  return new THREE.MeshPhysicalMaterial({
+    color:tint,
+    metalness:.055,
+    roughness:.255,
+    clearcoat:.85,
+    clearcoatRoughness:.15,
+    sheen:.18,
+    sheenRoughness:.51,
+    sheenColor:new THREE.Color(0xd8e6ff),
+    envMapIntensity:.8,
+    ...options
+  });
+}
+
+const materials={
+  H:surface(colors.paper,{roughness:.23,clearcoat:.9}),
+  C:surface(colors.carbon,{metalness:.21,roughness:.26}),
+  O:surface(colors.coral,{emissive:0x71252f,emissiveIntensity:.12}),
+  N:surface(colors.nitrogen,{clearcoat:.92}),
+  Na:surface(colors.sodium,{emissive:0x3c246c,emissiveIntensity:.08}),
+  Cl:surface(colors.chlorine,{emissive:0x15575d,emissiveIntensity:.07}),
+  proton:surface(0xf18b8e),
+  neutron:surface(0xd0d7eb),
+  electron:surface(0x9af6fb,{
+    emissive:0x51deed,
+    emissiveIntensity:.66,
+    clearcoat:1,
+    roughness:.15
+  }),
+  bond:surface(0xb2c8dd,{
+    roughness:.24,
+    metalness:.36,
+    clearcoat:.8
+  }),
+  shell:surface(0x9cb9e5,{
+    transparent:true,
+    opacity:.34,
+    depthWrite:false,
+    emissive:0x6a8bb6,
+    emissiveIntensity:.12,
+    roughness:.38
+  }),
+  outer:surface(colors.lavender,{
+    transparent:true,
+    opacity:.65,
+    depthWrite:false,
+    emissive:0x593c96,
+    emissiveIntensity:.4
+  })
+};
+
+function ball(parent,position,radius,material,small=false){
+  const mesh=new THREE.Mesh(small?beadGeometry:sphereGeometry,material);
+  mesh.position.copy(position);
+  mesh.scale.setScalar(radius);
+  parent.add(mesh);
+  return mesh;
+}
+
+function rod(parent,start,end,radius,material=materials.bond){
+  const direction=vec().subVectors(end,start);
+  const length=direction.length();
+  const mesh=new THREE.Mesh(rodGeometry,material);
+  mesh.scale.set(radius,length,radius);
+  mesh.position.lerpVectors(start,end,.5);
+  mesh.quaternion.setFromUnitVectors(vec(0,1,0),direction.normalize());
+  parent.add(mesh);
+  return mesh;
+}
+
+function halo(parent,position,size,tint,strength){
+  const material=new THREE.ShaderMaterial({
+    transparent:true,
+    depthWrite:false,
+    blending:THREE.AdditiveBlending,
+    uniforms:{
+      tint:{value:new THREE.Color(tint)},
+      strength:{value:strength},
+      diameter:{value:size}
+    },
+    vertexShader:`
+      uniform float diameter;
+      varying vec2 vUv;
+      void main(){
+        vUv=uv;
+        vec4 center=modelViewMatrix*vec4(0.,0.,0.,1.);
+        float scaleFactor=length(modelMatrix[0].xyz);
+        center.xy+=position.xy*diameter*scaleFactor;
+        gl_Position=projectionMatrix*center;
+      }`,
+    fragmentShader:`
+      varying vec2 vUv;
+      uniform vec3 tint;
+      uniform float strength;
+      void main(){
+        vec2 p=vUv*2.-1.;
+        float d=dot(p,p);
+        float falloff=exp(-4.5*d)*(1.-smoothstep(.62,1.,d));
+        gl_FragColor=vec4(tint,strength*falloff);
+        #include <colorspace_fragment>
+      }`
+  });
+  const mesh=new THREE.Mesh(planeGeometry,material);
+  mesh.position.copy(position);
+  mesh.frustumCulled=false;
+  parent.add(mesh);
+  return mesh;
+}
+
+function rim(parent,position,radius,tint,opacity=.35){
+  const material=new THREE.ShaderMaterial({
+    transparent:true,
+    depthWrite:false,
+    blending:THREE.AdditiveBlending,
+    uniforms:{
+      tint:{value:new THREE.Color(tint)},
+      opacity:{value:opacity}
+    },
+    vertexShader:`
+      varying vec3 vNormal;
+      varying vec3 vEye;
+      void main(){
+        vec4 view=modelViewMatrix*vec4(position,1.);
+        vNormal=normalMatrix*normal;
+        vEye=-view.xyz;
+        gl_Position=projectionMatrix*view;
+      }`,
+    fragmentShader:`
+      uniform vec3 tint;
+      uniform float opacity;
+      varying vec3 vNormal;
+      varying vec3 vEye;
+      void main(){
+        float edge=1.-max(0.,dot(normalize(vNormal),normalize(vEye)));
+        float glow=pow(edge,2.5)*.75+pow(edge,10.)*.22;
+        gl_FragColor=vec4(tint,opacity*glow);
+        #include <colorspace_fragment>
+      }`
+  });
+  return ball(parent,position,radius,material);
+}
+
+function electron(parent,position,radius=.075,bright=true){
+  const group=new THREE.Group();
+  group.position.copy(position);
+  parent.add(group);
+  ball(group,vec(),radius,materials.electron,true);
+  if(bright) halo(group,vec(),radius*6.5,colors.cyan,.38);
+  return group;
+}
+
+function shadow(parent,position,width,depth,opacity=.38){
+  const material=new THREE.ShaderMaterial({
+    transparent:true,
+    depthWrite:false,
+    uniforms:{opacity:{value:opacity}},
+    vertexShader:`
+      varying vec2 vUv;
+      void main(){
+        vUv=uv;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader:`
+      varying vec2 vUv;
+      uniform float opacity;
+      void main(){
+        vec2 p=2.*vUv-1.;
+        float d=dot(p,p);
+        gl_FragColor=vec4(.005,.012,.035,opacity*exp(-3.8*d)*(1.-smoothstep(.65,1.,d)));
+      }`
+  });
+  const mesh=new THREE.Mesh(planeGeometry,material);
+  mesh.rotation.x=-Math.PI/2;
+  mesh.scale.set(width,depth,1);
+  mesh.position.copy(position);
+  parent.add(mesh);
+  return mesh;
+}
+
+function environment(renderer){
+  const studio=new THREE.Scene();
+  studio.background=new THREE.Color(0x141e36);
+  function panel(position,width,height,tint,energy){
+    const material=new THREE.MeshBasicMaterial({
+      color:new THREE.Color(tint).multiplyScalar(energy),
+      side:THREE.DoubleSide
+    });
+    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,height),material);
+    mesh.position.copy(position);
+    mesh.lookAt(0,0,0);
+    studio.add(mesh);
+  }
+  panel(vec(-4,5,3),4.8,3.4,0xf4f5ff,4.3);
+  panel(vec(4,2,-3),2.5,5.8,0xbfaafa,3.3);
+  panel(vec(-3,-1,-4),2.6,4.3,0x75e4ed,2);
+  panel(vec(2,-4,3),3.8,1.2,0xe6efff,1.5);
+  panel(vec(1,5,-2),4.5,.45,0xffffff,4.4);
+  const pmrem=new THREE.PMREMGenerator(renderer);
+  const target=pmrem.fromScene(studio,.045,.1,30);
+  pmrem.dispose();
+  studio.children.forEach(mesh=>{
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+  });
+  return target;
+}
+
+function addLighting(scene){
+  function directional(tint,intensity,position){
+    const light=new THREE.DirectionalLight(tint,intensity);
+    light.position.copy(position);
+    scene.add(light);
+  }
+  directional(0xf1f4ff,2.15,vec(-4,6,5));
+  directional(0xbdabff,2.05,vec(4,2,-4));
+  directional(0x75e4ed,.77,vec(-4,-2,1));
+  scene.add(new THREE.HemisphereLight(0xe5efff,0x172442,.61));
+}
+
+function legend(id,items){
+  byId(id).replaceChildren(...items.map(([name,tint,ring])=>{
+    const item=document.createElement('span');
+    const marker=document.createElement('i');
+    marker.className='swatch'+(ring?' ring':'');
+    marker.style.setProperty('--swatch',tint);
+    item.append(marker,document.createTextNode(name));
+    return item;
+  }));
+}
+
+const svgNamespace='http://www.w3.org/2000/svg';
+const stages=[];
+
+class Stage{
+  constructor(id,label){
+    this.host=byId(id);
+    this.hud=this.host.querySelector('.hud');
+    this.svg=this.host.querySelector('.leaders');
+    this.renderer=new THREE.WebGLRenderer({
+      alpha:true,
+      antialias:true,
+      powerPreference:'high-performance'
+    });
+    const renderer=this.renderer;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.02;
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.setClearColor(0x000000,0);
+    const canvas=renderer.domElement;
+    canvas.tabIndex=0;
+    canvas.setAttribute('aria-label',label+'. Drag to orbit, use arrow keys to rotate, plus or minus to zoom, Home to reset.');
+    this.host.prepend(canvas);
+    this.scene=new THREE.Scene();
+    this.environment=environment(renderer);
+    this.scene.environment=this.environment.texture;
+    addLighting(this.scene);
+    this.camera=new THREE.PerspectiveCamera(34,1,.05,120);
+    this.camera.position.set(0,1,10);
+    this.controls=new OrbitControls(this.camera,canvas);
+    this.controls.enablePan=false;
+    this.controls.enableDamping=!quiet();
+    this.controls.dampingFactor=.09;
+    this.controls.rotateSpeed=.62;
+    this.controls.zoomSpeed=.66;
+    this.controls.minPolarAngle=.13;
+    this.controls.maxPolarAngle=Math.PI-.13;
+    this.controls.target.set(0,0,0);
+    this.root=new THREE.Group();
+    this.scene.add(this.root);
+    this.labels=[];
+    this.width=1;
+    this.height=1;
+    this.visible=true;
+    this.dirty=true;
+    this.userActive=false;
+    this.lastTouch=-100;
+    this.time=0;
+    this.baseRotation=vec();
+    this.fitWidth=7;
+    this.fitHeight=4;
+    this.distance=10;
+    this.initialDirection=vec(0,.085,1).normalize();
+    this.controls.addEventListener('start',()=>{
+      this.userActive=true;
+      this.lastTouch=performance.now();
+    });
+    this.controls.addEventListener('end',()=>{
+      this.userActive=false;
+      this.lastTouch=performance.now();
+    });
+    this.controls.addEventListener('change',()=>{this.dirty=true});
+    this.host.querySelector('.reset').addEventListener('click',()=>this.reset());
+    canvas.addEventListener('keydown',event=>{
+      const direction=this.camera.position.clone().sub(this.controls.target);
+      const spherical=new THREE.Spherical().setFromVector3(direction);
+      if(event.key==='ArrowLeft') spherical.theta-=.12;
+      else if(event.key==='ArrowRight') spherical.theta+=.12;
+      else if(event.key==='ArrowUp') spherical.phi-=.12;
+      else if(event.key==='ArrowDown') spherical.phi+=.12;
+      else if(event.key==='+'||event.key==='=') spherical.radius*=.9;
+      else if(event.key==='-') spherical.radius*=1.1;
+      else if(event.key==='Home'){
+        event.preventDefault();
+        this.reset();
+        return;
+      }else return;
+      event.preventDefault();
+      spherical.makeSafe();
+      this.camera.position.setFromSpherical(spherical).add(this.controls.target);
+      this.lastTouch=performance.now();
+      this.controls.update();
+      this.dirty=true;
+    });
+    this.resize();
+    this.observer=new ResizeObserver(()=>this.resize());
+    this.observer.observe(this.host);
+    stages.push(this);
+  }
+  resize(){
+    const width=Math.max(1,this.host.clientWidth);
+    const height=Math.max(1,this.host.clientHeight);
+    const oldDistance=this.distance;
+    const zoom=this.camera.position.length()/oldDistance;
+    const direction=this.camera.position.clone().normalize();
+    this.width=width;
+    this.height=height;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setSize(width,height,false);
+    this.camera.aspect=width/height;
+    this.camera.updateProjectionMatrix();
+    this.svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    this.calculateDistance();
+    this.camera.position.copy(direction).multiplyScalar(this.distance*clamp(zoom,.65,1.45));
+    this.controls.update();
+    this.dirty=true;
+  }
+  calculateDistance(){
+    const tangent=Math.tan(THREE.MathUtils.degToRad(this.camera.fov*.5));
+    const usableHeight=Math.max(.39,(this.height-170)/this.height);
+    this.distance=Math.max(
+      this.fitWidth/(2*tangent*this.camera.aspect*.89),
+      this.fitHeight/(2*tangent*usableHeight)
+    );
+    this.controls.minDistance=this.distance*.56;
+    this.controls.maxDistance=this.distance*1.85;
+  }
+  frame(width,height,direction=vec(0,.085,1)){
+    this.fitWidth=width;
+    this.fitHeight=height;
+    this.initialDirection.copy(direction).normalize();
+    this.calculateDistance();
+    this.reset();
+  }
+  reset(){
+    this.controls.enableDamping=false;
+    this.controls.target.set(0,0,0);
+    this.camera.position.copy(this.initialDirection).multiplyScalar(this.distance);
+    this.camera.lookAt(0,0,0);
+    this.controls.update();
+    this.controls.enableDamping=!quiet();
+    this.lastTouch=performance.now();
+    this.root.rotation.set(this.baseRotation.x,this.baseRotation.y,this.baseRotation.z);
+    this.dirty=true;
+  }
+  setLabels(specs){
+    this.hud.replaceChildren();
+    this.svg.replaceChildren();
+    this.labels=specs.map(spec=>{
+      const chip=document.createElement('div');
+      chip.className='chip '+spec.position+(spec.compact?' compact':'');
+      chip.style.setProperty('--accent',spec.tint||'#edf1fa');
+      if(spec.compact){
+        chip.textContent=spec.title;
+      }else{
+        const title=document.createElement('b');
+        title.textContent=spec.title;
+        chip.append(title);
+        if(spec.subtitle){
+          const sub=document.createElement('small');
+          sub.textContent=spec.subtitle;
+          chip.append(sub);
+        }
+      }
+      this.hud.append(chip);
+      const line=document.createElementNS(svgNamespace,'path');
+      line.setAttribute('fill','none');
+      line.setAttribute('stroke',spec.tint||'#b8c9e6');
+      line.setAttribute('stroke-opacity','.62');
+      line.setAttribute('stroke-width','1');
+      line.setAttribute('stroke-linecap','round');
+      const endpoint=document.createElementNS(svgNamespace,'circle');
+      endpoint.setAttribute('r','2.1');
+      endpoint.setAttribute('fill',spec.tint||'#c9d8ef');
+      this.svg.append(line,endpoint);
+      return {...spec,chip,line,endpoint,projected:vec()};
+    });
+    this.dirty=true;
+  }
+  positionLabels(){
+    for(const label of this.labels){
+      const point=label.projected;
+      if(typeof label.anchor==='function') label.anchor(point);
+      else label.anchor.getWorldPosition(point);
+      point.project(this.camera);
+      let endX=(point.x*.5+.5)*this.width;
+      let endY=(.5-point.y*.5)*this.height;
+      const chip=label.chip;
+      const width=chip.offsetWidth;
+      const height=chip.offsetHeight;
+      const left=chip.offsetLeft-(label.position.endsWith('c')?width*.5:0);
+      const top=chip.offsetTop;
+      const above=label.position[0]==='t'||label.position==='lt'||label.position==='rt';
+      const startX=clamp(endX,left+12,left+width-12);
+      const startY=above?top+height:top;
+      const dx=endX-startX;
+      const dy=endY-startY;
+      const distance=Math.hypot(dx,dy);
+      const trim=Math.min(label.trim||0,distance*.36);
+      if(distance>.01){
+        endX-=dx/distance*trim;
+        endY-=dy/distance*trim;
+      }
+      const hidden=point.z>1||point.z< -1||endX<0||endX>this.width||
+        endY<0||endY>this.height||distance<6||
+        (above?endY<startY-4:endY>startY+4);
+      label.line.style.display=hidden?'none':'';
+      label.endpoint.style.display=hidden?'none':'';
+      if(hidden) continue;
+      const bendY=startY+(above?1:-1)*Math.min(15,Math.abs(endY-startY)*.4);
+      label.line.setAttribute('d',`M${startX},${startY} L${startX},${bendY} L${endX},${endY}`);
+      label.endpoint.setAttribute('cx',endX);
+      label.endpoint.setAttribute('cy',endY);
+    }
+  }
+  render(now,delta){
+    if(!this.visible&&!this.dirty) return;
+    if(!quiet()&&this.visible) this.time+=delta;
+    const idle=!quiet()&&!this.userActive&&now-this.lastTouch>1600;
+    if(idle){
+      const envelope=ease((now-this.lastTouch-1600)/1400);
+      const phase=this.time*.36;
+      this.root.rotation.set(
+        this.baseRotation.x+.035*Math.sin(phase*.73)*envelope,
+        this.baseRotation.y+.095*Math.sin(phase)*envelope,
+        this.baseRotation.z+.015*Math.cos(phase*.8)*envelope
+      );
+      this.dirty=true;
+    }
+    if(this.updateModel) this.updateModel(now,delta);
+    if(this.controls.enableDamping) this.controls.update();
+    if(!this.dirty) return;
+    this.camera.updateMatrixWorld();
+    this.scene.updateMatrixWorld(true);
+    this.renderer.render(this.scene,this.camera);
+    this.positionLabels();
+    this.dirty=false;
+  }
+}
+
+const ionic=new Stage('ionic-stage','Sodium and chlorine electron shells');
+const covalent=new Stage('cov-stage','Covalent molecule');
+const water=new Stage('water-stage','Water molecule with partial charges');
+
+const visibilityObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    const stage=stages.find(item=>item.host===entry.target);
+    if(stage){
+      stage.visible=entry.isIntersecting;
+      if(stage.visible) stage.dirty=true;
+    }
+  }
+},{rootMargin:'120px'});
+stages.forEach(stage=>visibilityObserver.observe(stage.host));
+
+function press(group,index){
+  [...byId(group).querySelectorAll('button')].forEach((button,position)=>{
+    button.setAttribute('aria-pressed',String(position===index));
+  });
+}
+
+function nucleus(parent,protons,neutrons,radius){
+  const group=new THREE.Group();
+  parent.add(group);
+  const count=protons+neutrons;
+  const points=[];
+  const spacing=.175;
+  for(let layer=-3;layer<=3;layer++){
+    for(let row=-3;row<=3;row++){
+      for(let column=-3;column<=3;column++){
+        const odd=Math.abs(layer)%2;
+        const point=vec(
+          (column+row*.5+odd*.5)*spacing,
+          (row*Math.sqrt(3)/2+odd*Math.sqrt(3)/6)*spacing,
+          layer*spacing*Math.sqrt(2/3)
+        );
+        points.push(point);
+      }
+    }
+  }
+  points.sort((first,second)=>first.lengthSq()-second.lengthSq());
+  let used=0;
+  const selected=points.slice(0,count);
+  const maxRadius=Math.max(...selected.map(point=>point.length()))+.09;
+  group.scale.setScalar(radius/maxRadius);
+  for(let index=0;index<count;index++){
+    const proton=Math.floor((index+1)*protons/count)>used;
+    if(proton) used++;
+    ball(group,selected[index],.093,proton?materials.proton:materials.neutron,true);
+  }
+  group.rotation.set(.31,.45,-.22);
+  return group;
+}
+
+const ionicAtoms=new THREE.Group();
+const ionicCrystal=new THREE.Group();
+ionic.root.add(ionicAtoms,ionicCrystal);
+
+const sodiumCenter=vec(-1.96,0,0);
+const chlorineCenter=vec(1.96,0,0);
+const orbitalRadii=[.60,1.01,1.46];
+
+function shellAtom(position,isSodium){
+  const group=new THREE.Group();
+  group.position.copy(position);
+  ionicAtoms.add(group);
+  const center=nucleus(group,isSodium?11:17,isSodium?12:18,.365);
+  const tint=isSodium?colors.sodium:colors.chlorine;
+  halo(group,vec(),1.45,tint,.16);
+  const shellGroups=[];
+  const electrons=[];
+  const counts=isSodium?[2,8,0]:[2,8,7];
+  for(let shell=0;shell<3;shell++){
+    const shellGroup=new THREE.Group();
+    group.add(shellGroup);
+    shellGroups.push(shellGroup);
+    const radius=orbitalRadii[shell];
+    const material=(shell===2?materials.outer:materials.shell).clone();
+    if(shell===2&&!isSodium){
+      material.color.setHex(colors.cyan);
+      material.emissive.setHex(0x256a78);
+    }
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.012,8,112),material);
+    shellGroup.add(ring);
+    shellGroup.userData.ring=ring;
+    for(let index=0;index<counts[shell];index++){
+      let angle;
+      if(shell===2) angle=Math.PI+(index+1)*tau/8;
+      else if(shell===1) angle=tau*index/8+.26+(isSodium?.2:0);
+      else angle=index*Math.PI+.82;
+      const point=vec(Math.cos(angle)*radius,Math.sin(angle)*radius,0);
+      const bead=electron(shellGroup,point,shell===2?.079:.064,shell===2);
+      electrons.push(bead);
+    }
+  }
+  shadow(group,vec(0,-1.72,-.08),3.15,1.6,.35);
+  return {group,center,shellGroups,electrons};
+}
+
+const sodium=shellAtom(sodiumCenter,true);
+const chlorine=shellAtom(chlorineCenter,false);
+const departing=electron(ionicAtoms,vec(),.098,true);
+const movingLight=new THREE.PointLight(colors.cyan,.27,1.9,2);
+departing.add(movingLight);
+
+const transferPath=new THREE.QuadraticBezierCurve3(
+  vec(-.50,0,0),vec(0,.62,.34),vec(.50,0,0)
+);
+const pathMaterial=new THREE.MeshBasicMaterial({
+  color:colors.cyan,transparent:true,opacity:.25,depthWrite:false
+});
+const pathMesh=new THREE.Mesh(
+  new THREE.TubeGeometry(transferPath,40,.011,6,false),pathMaterial
+);
+ionicAtoms.add(pathMesh);
+
+const sodiumIon=ball(ionicAtoms,sodiumCenter,.72,materials.Na);
+const chlorideIon=ball(ionicAtoms,chlorineCenter,1.278,materials.Cl);
+const sodiumRim=rim(ionicAtoms,sodiumCenter,.735,colors.lavender,.41);
+const chlorideRim=rim(ionicAtoms,chlorineCenter,1.30,colors.cyan,.40);
+const sodiumGlow=halo(ionicAtoms,sodiumCenter,3.2,colors.lavender,.18);
+const chlorideGlow=halo(ionicAtoms,chlorineCenter,5.1,colors.cyan,.16);
+const ionParts=[sodiumIon,chlorideIon,sodiumRim,chlorideRim,sodiumGlow,chlorideGlow];
+
+const latticeSpacing=2.820;
+const latticeScale=.72;
+const latticeRoot=new THREE.Group();
+ionicCrystal.add(latticeRoot);
+latticeRoot.scale.setScalar(latticeScale);
+latticeRoot.rotation.set(.24,-.52,.04);
+const naLocations=[];
+const clLocations=[];
+const latticeAnchors=[];
+for(let x=0;x<4;x++){
+  for(let y=0;y<4;y++){
+    for(let z=0;z<4;z++){
+      const isNa=(x+y+z)%2===0;
+      const point=vec(x-1.5,y-1.5,z-1.5).multiplyScalar(latticeSpacing);
+      (isNa?naLocations:clLocations).push(point);
+      if(x===1&&y===2&&z===3||x===2&&y===2&&z===3){
+        const anchor=new THREE.Object3D();
+        anchor.position.copy(point);
+        latticeRoot.add(anchor);
+        latticeAnchors[isNa?0:1]=anchor;
+      }
+    }
+  }
+}
+
+function latticeInstances(locations,radius,material){
+  const mesh=new THREE.InstancedMesh(sphereGeometry,material,locations.length);
+  const object=new THREE.Object3D();
+  locations.forEach((point,index)=>{
+    object.position.copy(point);
+    object.scale.setScalar(radius);
+    object.updateMatrix();
+    mesh.setMatrixAt(index,object.matrix);
+  });
+  mesh.instanceMatrix.needsUpdate=true;
+  latticeRoot.add(mesh);
+  return mesh;
+}
+latticeInstances(naLocations,1.02,materials.Na);
+latticeInstances(clLocations,1.81,materials.Cl);
+
+const cellMin=vec(-.5,-.5,-.5).multiplyScalar(latticeSpacing);
+const cellSize=5.640;
+const cellMaterial=new THREE.MeshBasicMaterial({
+  color:0xd2e9ff,transparent:true,opacity:.22,depthWrite:false
+});
+for(let axis=0;axis<3;axis++){
+  for(let first=0;first<2;first++){
+    for(let second=0;second<2;second++){
+      const start=cellMin.clone();
+      start.setComponent((axis+1)%3,start.getComponent((axis+1)%3)+first*cellSize);
+      start.setComponent((axis+2)%3,start.getComponent((axis+2)%3)+second*cellSize);
+      const end=start.clone();
+      end.setComponent(axis,end.getComponent(axis)+cellSize);
+      rod(latticeRoot,start,end,.025,cellMaterial);
+    }
+  }
+}
+const coordinationAnchor=new THREE.Object3D();
+coordinationAnchor.position.set(.5*latticeSpacing,-.5*latticeSpacing,.5*latticeSpacing);
+latticeRoot.add(coordinationAnchor);
+shadow(ionicCrystal,vec(0,-4.6,0),13,9,.5);
+
+const ionicSteps=[
+  {
+    title:'Two neutral atoms',
+    name:'Na + Cl · Neutral atoms',
+    text:'A sodium atom and a chlorine atom. Both are neutral: each has as many electrons as protons.'
+  },
+  {
+    title:'One electron moves',
+    name:'Na → Cl · Electron transfer',
+    text:"Sodium's single outer electron moves across to chlorine's outer shell."
+  },
+  {
+    title:'Opposite charges attract',
+    name:'Na⁺ + Cl⁻ · Ions',
+    text:'Now both have full outer shells. Sodium is a sodium ion, Na⁺, with the same electrons as neon. Chlorine is a chloride ion, Cl⁻, with the same electrons as argon.'
+  },
+  {
+    title:'A crystal, not a pair',
+    name:'NaCl · Rock-salt lattice',
+    text:'Real salt is not single pairs. Ions stack in a cube pattern. Each Na⁺ has six Cl⁻ as its nearest neighbors, and each Cl⁻ has six Na⁺.'
+  }
+];
+
+let ionicIndex=0;
+let transferStart=0;
+let transferProgress=0;
+let transferFinished=false;
+const targetElectron=vec();
+const startElectron=vec();
+const movingPosition=vec();
+
+function electronPosition(progress){
+  const amount=ease(progress);
+  const shrink=ease((progress-.57)/.43);
+  sodium.shellGroups[2].scale.setScalar(1-.27*shrink);
+  sodium.shellGroups[2].userData.ring.material.opacity=.65*(1-shrink);
+  const grow=1+.08*shrink;
+  chlorine.group.scale.setScalar(grow);
+  startElectron.set(sodiumCenter.x+1.46,0,0);
+  targetElectron.set(chlorineCenter.x-1.46*grow,0,0);
+  movingPosition.lerpVectors(startElectron,targetElectron,amount);
+  movingPosition.y=.31*Math.sin(Math.PI*amount);
+  movingPosition.z=.17*Math.sin(Math.PI*amount);
+  departing.position.copy(movingPosition);
+  departing.scale.setScalar(1+.19*Math.sin(Math.PI*amount));
+  movingLight.intensity=.16+.25*Math.sin(Math.PI*amount);
+  pathMesh.visible=ionicIndex===1&&progress<.99;
+  pathMaterial.opacity=.23*(1-shrink);
+}
+
+function countTable(index,finished=false){
+  const ions=index>=2||finished;
+  const transfer=index===1&&!finished;
+  byId('na-name').textContent=ions?'Na⁺':'Na';
+  byId('cl-name').textContent=ions?'Cl⁻':'Cl';
+  byId('na-electrons').textContent=transfer?'11 → 10':ions?'10':'11';
+  byId('cl-electrons').textContent=transfer?'17 → 18':ions?'18':'17';
+  byId('na-shells').textContent=ions?'2, 8':'2, 8, 1';
+  byId('cl-shells').textContent=ions?'2, 8, 8':'2, 8, 7';
+  byId('na-charge').textContent=transfer?'0 → +1':ions?'+1':'0';
+  byId('cl-charge').textContent=transfer?'0 → −1':ions?'−1':'0';
+  byId('na-charge').className=transfer||ions?'positive':'';
+  byId('cl-charge').className=transfer||ions?'negative':'';
+}
+
+function shellLabels(ions=false){
+  ionic.setLabels([
+    {position:'lt',title:ions?'Na⁺':'Na',subtitle:ions?'10 e⁻ · +1':'11 e⁻ · Neutral',tint:'#c5afff',anchor:sodium.center,trim:20},
+    {position:'rt',title:ions?'Cl⁻':'Cl',subtitle:ions?'18 e⁻ · −1':'17 e⁻ · Neutral',tint:'#75e4ed',anchor:chlorine.center,trim:20},
+    {position:'bc',title:ionicIndex===1?(ions?'Electron received':'Moving electron'):'One outer electron',compact:true,tint:'#75e4ed',anchor:departing,trim:4}
+  ]);
+}
+
+function setIonic(index){
+  ionicIndex=index;
+  press('ionic-controls',index);
+  const step=ionicSteps[index];
+  byId('ionic-heading').textContent=step.title;
+  byId('ionic-description').textContent=step.text;
+  byId('ionic-stage-name').textContent=step.name;
+  byId('ionic-table').hidden=index===3;
+  byId('crystal-data').hidden=index!==3;
+  ionicAtoms.visible=index!==3;
+  ionicCrystal.visible=index===3;
+  sodium.group.visible=index<2;
+  chlorine.group.visible=index<2;
+  departing.visible=index<2;
+  ionParts.forEach(part=>part.visible=index===2);
+  transferStart=performance.now();
+  transferFinished=index===1&&quiet();
+  transferProgress=index===0?0:transferFinished||index>=2?1:0;
+  electronPosition(transferProgress);
+  countTable(index,transferFinished);
+  ionic.baseRotation.set(0,0,0);
+  if(index<2){
+    ionic.frame(7.5,3.65,vec(0,.075,1));
+    shellLabels(transferFinished);
+    legend('ionic-legend',[
+      ['Proton','#ff938e'],['Neutron','#d0d7eb'],['Electron','#75e4ed'],
+      ['Electron shell','#a3bde6',true],['Outer shell','#a78bfa',true]
+    ]);
+  }else if(index===2){
+    ionic.frame(7.25,3.45,vec(0,.10,1));
+    ionic.setLabels([
+      {position:'lt',title:'Na⁺',subtitle:'Sodium · +1',tint:'#c5afff',anchor:sodiumIon,trim:28},
+      {position:'rt',title:'Cl⁻',subtitle:'Chloride · −1',tint:'#75e4ed',anchor:chlorideIon,trim:42},
+      {position:'bc',title:'Opposite charges attract',compact:true,tint:'#edf1fa',anchor:point=>point.set(0,0,0)}
+    ]);
+    legend('ionic-legend',[
+      ['Sodium ion · Na⁺','#a78bfa'],['Chloride ion · Cl⁻','#75e4ed']
+    ]);
+  }else{
+    ionic.frame(13.7,12.4,vec(0,.085,1));
+    ionic.setLabels([
+      {position:'lt',title:'Na⁺',subtitle:'1.02 Å',tint:'#c5afff',anchor:latticeAnchors[0],trim:14},
+      {position:'rt',title:'Cl⁻',subtitle:'1.81 Å',tint:'#75e4ed',anchor:latticeAnchors[1],trim:22},
+      {position:'bc',title:'6 nearest neighbors',compact:true,tint:'#edf1fa',anchor:coordinationAnchor,trim:10}
+    ]);
+    legend('ionic-legend',[
+      ['Sodium ion · Na⁺','#a78bfa'],['Chloride ion · Cl⁻','#75e4ed'],
+      ['Cubic unit cell','#d2e9ff',true]
+    ]);
+  }
+  ionic.dirty=true;
+}
+
+ionic.updateModel=now=>{
+  if(ionicIndex===1&&!transferFinished){
+    transferProgress=quiet()?1:clamp((now-transferStart-200)/1850,0,1);
+    electronPosition(transferProgress);
+    ionic.dirty=true;
+    if(transferProgress>=1){
+      transferFinished=true;
+      countTable(1,true);
+      shellLabels(true);
+    }
+  }
+};
+
+byId('ionic-controls').querySelectorAll('button').forEach((button,index)=>{
+  button.addEventListener('click',()=>setIonic(index));
+});
+
+const moleculeInformation=[
+  {
+    formula:'H₂',name:'Hydrogen',heading:'Hydrogen · Single bond',
+    text:'Each hydrogen brings one electron. They share them as one pair, a single bond. Now each hydrogen counts 2 electrons, a full first shell like helium.',
+    pairCount:1,length:'0.741',bond:'H–H',element:'H',radius:.84,order:1
+  },
+  {
+    formula:'CH₄',name:'Methane',heading:'Methane · Four bonds',
+    text:'Carbon has 4 outer electrons and needs 4 more. It shares one pair with each of four hydrogens. The four bonds spread out into a tetrahedron, 109.5° apart.',
+    pairCount:4,length:'1.087',bond:'C–H',element:'C',radius:.74,order:1
+  },
+  {
+    formula:'O₂',name:'Oxygen',heading:'Oxygen · Double bond',
+    text:'Each oxygen has 6 outer electrons. They share two pairs, a double bond, so each oxygen counts 8. Real O₂ also has two unpaired electrons. That is why liquid oxygen sticks to a magnet.',
+    pairCount:2,length:'1.208',bond:'O=O',element:'O',radius:.91,order:2
+  },
+  {
+    formula:'N₂',name:'Nitrogen',heading:'Nitrogen · Triple bond',
+    text:'Each nitrogen has 5 outer electrons. They share three pairs, a triple bond, so each nitrogen counts 8. The triple bond is very strong, which is why nitrogen gas is so unreactive.',
+    pairCount:3,length:'1.098',bond:'N≡N',element:'N',radius:.88,order:3
+  }
+];
+
+const moleculeColors={H:'#edf1fa',C:'#aabbd5',O:'#ff938e',N:'#a2b2ff'};
+const moleculeModels=[];
+const pairGroups=[];
+
+function makeBond(parent,start,end,order,options={}){
+  const axis=vec().subVectors(end,start).normalize();
+  let side=vec().crossVectors(vec(0,0,1),axis);
+  if(side.lengthSq()<.01) side.crossVectors(vec(0,1,0),axis);
+  side.normalize();
+  const front=vec().crossVectors(axis,side).normalize();
+  const pairs=[];
+  const spacing=order===3?.32:.35;
+  for(let index=0;index<order;index++){
+    const amount=(index-(order-1)*.5)*spacing;
+    const offset=side.clone().multiplyScalar(amount);
+    const left=start.clone().add(offset);
+    const right=end.clone().add(offset);
+    const radius=options.radius||.103;
+    rod(parent,left,right,radius);
+    const center=left.clone().lerp(right,options.fraction??.5);
+    center.addScaledVector(front,radius*.91);
+    const pair=new THREE.Group();
+    pair.position.copy(center);
+    parent.add(pair);
+    const beadRadius=options.bead||.093;
+    const first=electron(pair,axis.clone().multiplyScalar(-beadRadius*1.23),beadRadius);
+    const second=electron(pair,axis.clone().multiplyScalar(beadRadius*1.23),beadRadius);
+    pairs.push(pair);
+    pairGroups.push({
+      group:pair,first,second,
+      origin:center.clone(),
+      direction:front.clone(),
+      phase:pairGroups.length*1.71
+    });
+  }
+  return pairs;
+}
+
+function makeDiatomic(info){
+  const group=new THREE.Group();
+  const spacing=info.element==='H'?1.27:1.39;
+  const left=vec(-spacing,0,0);
+  const right=vec(spacing,0,0);
+  const leftAtom=ball(group,left,info.radius,materials[info.element]);
+  const rightAtom=ball(group,right,info.radius,materials[info.element]);
+  const pairs=makeBond(group,left,right,info.order);
+  const pairAnchor=new THREE.Object3D();
+  pairAnchor.position.set(0,-.07,0);
+  group.add(pairAnchor);
+  const tint=info.element==='O'?colors.coral:info.element==='N'?colors.nitrogen:colors.cyan;
+  halo(group,left,info.radius*4.5,tint,.09);
+  halo(group,right,info.radius*4.5,tint,.09);
+  shadow(group,vec(-spacing,-1.2,0),3.2,2,.38);
+  shadow(group,vec(spacing,-1.2,0),3.2,2,.38);
+  const names={H:'Hydrogen',O:'Oxygen',N:'Nitrogen'};
+  const subtitle=names[info.element];
+  return {
+    group,pairs,width:5.45,height:3.15,
+    direction:vec(.08,.15,1),
+    labels:[
+      {position:'lt',title:info.element,subtitle,tint:moleculeColors[info.element],anchor:leftAtom,trim:35},
+      {position:'rt',title:info.element,subtitle,tint:moleculeColors[info.element],anchor:rightAtom,trim:35},
+      {position:'bc',title:info.order===1?'1 shared pair':`${info.order} shared pairs`,compact:true,tint:'#75e4ed',anchor:pairAnchor,trim:5}
+    ]
+  };
+}
+
+function makeMethane(){
+  const group=new THREE.Group();
+  const center=ball(group,vec(),.75,materials.C);
+  const vertices=[
+    vec(1,1,1),vec(-1,-1,1),vec(-1,1,-1),vec(1,-1,-1)
+  ];
+  const rotation=new THREE.Euler(.12,.29,-.19);
+  const hydrogens=[];
+  const pairs=[];
+  for(const vertex of vertices){
+    vertex.normalize().multiplyScalar(2.13).applyEuler(rotation);
+    const atom=ball(group,vertex,.47,materials.H);
+    hydrogens.push(atom);
+    pairs.push(...makeBond(group,vec(),vertex,1,{radius:.09,bead:.078,fraction:.56}));
+    halo(group,vertex,2.1,colors.cyan,.075);
+  }
+  shadow(group,vec(0,-2.05,0),5.5,3.3,.4);
+  return {
+    group,pairs,width:5.25,height:4.78,
+    direction:vec(.13,.11,1),
+    labels:[
+      {position:'lt',title:'C',subtitle:'Carbon',tint:'#c0cce3',anchor:center,trim:22},
+      {position:'rt',title:'H × 4',subtitle:'Hydrogen',tint:'#edf1fa',anchor:hydrogens[0],trim:14},
+      {position:'bc',title:'4 shared pairs',compact:true,tint:'#75e4ed',anchor:pairs[1],trim:5}
+    ]
+  };
+}
+
+moleculeInformation.forEach((info,index)=>{
+  const model=index===1?makeMethane():makeDiatomic(info);
+  model.group.visible=false;
+  covalent.root.add(model.group);
+  moleculeModels.push(model);
+});
+
+let covalentIndex=0;
+let moleculeStart=-10000;
+
+function setCovalent(index,animate=true){
+  covalentIndex=index;
+  moleculeStart=animate&&!quiet()?performance.now():-10000;
+  const info=moleculeInformation[index];
+  const model=moleculeModels[index];
+  press('cov-controls',index);
+  moleculeModels.forEach((item,position)=>{
+    item.group.visible=position===index;
+    item.group.scale.setScalar(1);
+  });
+  byId('cov-stage-name').textContent=info.formula+' · '+info.name;
+  byId('cov-heading').textContent=info.heading;
+  byId('cov-description').textContent=info.text;
+  byId('cov-length-label').textContent=info.bond+' length';
+  byId('cov-length').innerHTML=info.length+' <small>Å</small>';
+  byId('cov-pairs').textContent=String(info.pairCount);
+  byId('cov-angle').hidden=index!==1;
+  covalent.baseRotation.set(0,0,0);
+  covalent.frame(model.width,model.height,model.direction);
+  covalent.setLabels(model.labels);
+  const atomLegend=index===1?
+    [['Carbon','#788cad'],['Hydrogen','#edf1fa']]:
+    [[info.name,moleculeColors[info.element]]];
+  legend('cov-legend',[
+    ...atomLegend,['Shared electrons','#75e4ed'],['Bond','#a8bcd5']
+  ]);
+  covalent.dirty=true;
+}
+
+byId('cov-controls').querySelectorAll('button').forEach((button,index)=>{
+  button.addEventListener('click',()=>setCovalent(index));
+});
+
+function animatePairs(model,time){
+  for(const item of pairGroups){
+    if(!model.pairs.includes(item.group)) continue;
+    const offset=.015*Math.sin(time*1.3+item.phase);
+    item.group.position.copy(item.origin).addScaledVector(item.direction,offset);
+    const size=1+.025*Math.sin(time*1.55+item.phase);
+    item.first.scale.setScalar(size);
+    item.second.scale.setScalar(2-size);
+  }
+}
+
+covalent.updateModel=now=>{
+  const model=moleculeModels[covalentIndex];
+  const elapsed=(now-moleculeStart)/550;
+  if(elapsed<1&&!quiet()){
+    const amount=ease(elapsed);
+    model.group.scale.setScalar(.92+.08*amount+.018*Math.sin(Math.PI*amount));
+    covalent.dirty=true;
+  }else if(model.group.scale.x!==1){
+    model.group.scale.setScalar(1);
+    covalent.dirty=true;
+  }
+  if(!quiet()&&covalent.visible){
+    animatePairs(model,covalent.time);
+    covalent.dirty=true;
+  }
+};
+
+const waterModel=new THREE.Group();
+water.root.add(waterModel);
+const halfAngle=THREE.MathUtils.degToRad(104.5/2);
+const waterLength=2.32;
+const oxygenPosition=vec(0,.62,0);
+const leftHydrogen=vec(
+  -Math.sin(halfAngle)*waterLength,
+  .62-Math.cos(halfAngle)*waterLength,0
+);
+const rightHydrogen=vec(-leftHydrogen.x,leftHydrogen.y,0);
+
+const oxygen=ball(waterModel,oxygenPosition,.855,materials.O);
+const hydrogenLeft=ball(waterModel,leftHydrogen,.54,materials.H);
+const hydrogenRight=ball(waterModel,rightHydrogen,.54,materials.H);
+const waterPairs=[
+  ...makeBond(waterModel,oxygenPosition,leftHydrogen,1,{fraction:.45,radius:.105,bead:.083}),
+  ...makeBond(waterModel,oxygenPosition,rightHydrogen,1,{fraction:.45,radius:.105,bead:.083})
+];
+
+const waterGlow=halo(waterModel,oxygenPosition,4.9,colors.coral,.32);
+halo(waterModel,leftHydrogen,3.1,colors.cyan,.28);
+halo(waterModel,rightHydrogen,3.1,colors.cyan,.28);
+rim(waterModel,oxygenPosition,.88,colors.coral,.47);
+rim(waterModel,leftHydrogen,.555,colors.cyan,.58);
+rim(waterModel,rightHydrogen,.555,colors.cyan,.58);
+
+shadow(waterModel,vec(-1.4,-1.58,0),3.1,2,.38);
+shadow(waterModel,vec(1.4,-1.58,0),3.1,2,.38);
+shadow(waterModel,vec(0,-1.60,0),5.8,3.1,.18);
+
+const arcPoints=[];
+for(let index=0;index<=48;index++){
+  const angle=mix(-halfAngle,halfAngle,index/48);
+  arcPoints.push(vec(
+    Math.sin(angle)*1.57,
+    oxygenPosition.y-Math.cos(angle)*1.57,
+    -.12
+  ));
+}
+const angleCurve=new THREE.CatmullRomCurve3(arcPoints);
+const angleTube=new THREE.Mesh(
+  new THREE.TubeGeometry(angleCurve,48,.012,7,false),
+  new THREE.MeshBasicMaterial({
+    color:0xc5b7ff,
+    transparent:true,
+    opacity:.58,
+    depthWrite:false
+  })
+);
+waterModel.add(angleTube);
+
+const angleAnchor=new THREE.Object3D();
+angleAnchor.position.copy(arcPoints[24]);
+waterModel.add(angleAnchor);
+const waterPairAnchor=new THREE.Object3D();
+waterPairAnchor.position.copy(waterPairs[0].position);
+waterModel.add(waterPairAnchor);
+
+water.frame(5.9,3.95,vec(.055,.075,1));
+water.setLabels([
+  {position:'tc',title:'O · δ−',subtitle:'Oxygen',tint:'#ff938e',anchor:oxygen,trim:29},
+  {position:'bl',title:'H · δ+',subtitle:'Hydrogen',tint:'#75e4ed',anchor:hydrogenLeft,trim:20},
+  {position:'br',title:'H · δ+',subtitle:'Hydrogen',tint:'#75e4ed',anchor:hydrogenRight,trim:20},
+  {position:'bc',title:'104.5°',compact:true,tint:'#c5afff',anchor:angleAnchor,trim:4}
+]);
+
+water.updateModel=()=>{
+  if(quiet()||!water.visible) return;
+  animatePairs({pairs:waterPairs},water.time);
+  waterGlow.material.uniforms.strength.value=.30+.018*Math.sin(water.time*.87);
+  water.dirty=true;
+};
+
+setIonic(0);
+setCovalent(0,false);
+
+motionQuery.addEventListener('change',()=>{
+  stages.forEach(stage=>{
+    stage.controls.enableDamping=!quiet();
+    if(quiet()){
+      stage.root.rotation.set(stage.baseRotation.x,stage.baseRotation.y,stage.baseRotation.z);
+    }
+    stage.dirty=true;
+  });
+  if(quiet()&&ionicIndex===1) setIonic(1);
+});
+
+let previous=performance.now();
+let rendered=false;
+function renderFrame(now){
+  const delta=Math.min(.05,(now-previous)/1000);
+  previous=now;
+  for(const stage of stages) stage.render(now,delta);
+  if(!rendered){
+    rendered=true;
+    window.__ready=true;
+  }
+  requestAnimationFrame(renderFrame);
+}
+requestAnimationFrame(renderFrame);
+</script>
 </body>
 </html>
