@@ -9,7 +9,20 @@ Railway is a deploy preview only, not the public share link: https://how-atoms-w
 
 Static three.js lab. Open any element from hydrogen through oganesson and walk one ladder: Atom → Nucleus → Quark, then a door into a separate Standard Model atlas room. Shells and orbitals stay on the Atom readout. They are not extra zoom stages.
 
-The page is a split: the periodic table is one panel, the atom stage is the other. The WebGL view never sits under the tiles. Inside the stage, a floor grid drops away in the nucleus and rises on the atlas. Type is Bricolage Grotesque, Instrument Sans, and Space Mono. Counts, family colors, B2 electrons, satin nucleons, and the ladder are unchanged.
+The page stacks top to bottom. The periodic table sits on top at full width. Choosing an element opens its view full width below the table and scrolls down to it smoothly. "Back to table" scrolls back up and puts focus on the tile you came from. The atom view is never a side panel and never covers the tiles. Inside the stage, a floor grid drops away in the nucleus and rises on the atlas. Type is Bricolage Grotesque, Instrument Sans, and Space Mono. Counts, family colors, B2 electrons, satin nucleons, and the ladder are unchanged.
+
+### Views on the Atom stage
+
+A row of buttons under the stage switches how the atom is drawn. It shows only on the Atom stage; going to the nucleus puts it back on Bohr rings.
+
+- **Bohr rings** (default) — one thin ring per shell so you can count electrons next to the readout (Z, mass, p/n/e, the electron string, the shell summary). The rings are drawn brighter than before so they read on a phone, and they stay thin lines, never filled bands. The orange floor ring no longer shows on the Atom stage, so nothing cuts across the nucleus.
+- **Probability cloud** — dots sampled from the real s, p, d and f orbital shapes (real spherical harmonics). Inner electrons are faint thin shells; the outer electrons keep their lobes. One outer orbital is lit at a time ("Next orbital" steps through them), so heavy atoms such as uranium stay readable. Distances are squeezed to the Bohr radii so every shell fits. Drawn as instanced dots, not solid plastic orbital shapes.
+- **Phase & lattice** — a temperature slider. Atoms vibrate in the element's solid packing (bcc, fcc, hcp, diamond, or pairs for molecular solids), melt into a jumble from the edges in, and spread out as a gas past the boiling point. Melting and boiling points (kelvin, 1 atm) are listed for well-measured elements; others use a relative slider and say so.
+- **Magnetism** — iron-filing needles trace the field around a small block of the element, with a magnet-strength slider and a "Flip N ↔ S" button. Ferromagnets (Fe, Co, Ni, Gd) line up in domains and keep some alignment with the field off; paramagnets (O, Al, Pt, …) turn weakly toward the field; diamagnets (Cu, Au, Bi, C, …) push back weakly; Cr and Mn show alternating spins. Elements past Z 100 say "Not measured".
+
+Below the views, **What it looks like** shows a small 3D sample with the element's family finish (alkali metal, alkaline earth, transition metal, post-transition metal, metalloid, reactive nonmetal, halogen in a sealed vial, noble gas glowing in a tube, lanthanide, actinide), plus a note for elements with a famous look of their own (gold, copper, mercury, bismuth, sulfur, the noble-gas glow colors). Then the element's "In the real world" note.
+
+All of this respects `prefers-reduced-motion` and `?still=1`: the views hold a still pose and only redraw when you move a slider.
 
 The molecule gallery is the same kind of split. Categories and names stay in one column. The model or the teaching card stays in the other. Ethanol remains its own page and is linked from the atom-room header and from the history group.
 
@@ -21,6 +34,7 @@ Same layout as Seen Geometry:
 - `demos/NN-slug.html` — the seven lessons in teaching order: `01-atoms`, `02-bonds`, `03-shape`, `04-molecules`, `05-ethanol`, `06-reactions`, `07-acids`. Lesson code sits beside the page as `demos/NN-slug.js`; a `demos/NN-slug/` folder holds only that lesson's data (SDF files, generated geometry and the script that rebuilds it)
 - `applied/NN-slug.html` — See it applied pieces, one per lesson, same number and slug as the lesson
 - `assets/` — shared CSS and JS (`theme.css`, `sts-system.css`, `tilt.js`, element data) and `assets/vendor/three`
+- `assets/atom-modes.js`, `assets/atom-modes-data.js`, `assets/atom-modes.css` — the Atom-stage views (probability cloud, phase & lattice, magnetism) and the family material sample, shared by `index.html` and `demos/01-atoms.html`. The data file has no three.js in it, so `tests/atom-modes.test.mjs` checks it directly
 - `tests/*.test.mjs` — known-answer tests on `node:test`; `npm test` (or `npm run check`) must pass before a deploy
 - Old lesson URLs (`acids/`, `bonds/`, `molecules/`, `reactions/`, `shape/`, `ethanol.html`, `periodic-table-atoms.html`) are one-hop meta-refresh pages straight to the numbered lesson (these work on GitHub Pages too)
 
@@ -41,6 +55,7 @@ Same layout as Seen Geometry:
 - [`demos/04-molecules/molecules-data.js`](demos/04-molecules/molecules-data.js) — the hundred entries (id, name, formula, category, teaching sentence, structure mode).
 - [`demos/04-molecules/geometries.js`](demos/04-molecules/geometries.js) — coordinates for the ball-and-stick set.
 - [`tests/molecules.test.mjs`](tests/molecules.test.mjs) — checks each model’s formula against its atoms, and each atom’s valence.
+- [`tests/atom-modes.test.mjs`](tests/atom-modes.test.mjs) — checks the orbital sampling, lattice packings, phase points, magnetic classes, family finishes, and the page layout rules (table on top, element view full width below).
 - [`assets/periodic-table-data.js`](assets/periodic-table-data.js) — Z 1–118 (symbol, name, category, atomic mass, neutrons, period, group).
 - [`NOTES.md`](NOTES.md) — chemistry rules, ladder, ethanol geometry, molecule gallery, and craft notes.
 
