@@ -181,7 +181,8 @@ for (const word of ['revolutionary', 'cutting-edge', 'seamless', 'unlock', 'stun
 ok(!/new THREE\.Points\b/.test(read('assets/atom-modes.js')), 'cloud uses instanced dots, not decorative THREE.Points');
 
 /* ---------- pages: layout and wiring ---------- */
-for (const [page, pre] of [['index.html', './assets/'], ['demos/01-atoms.html', '../assets/']]) {
+// index.html now frames the Astra dark-glass element viewer (assets/element-viewer/), checked further down.
+for (const [page, pre] of [['demos/01-atoms.html', '../assets/']]) {
   const html = read(page);
   ok(html.includes('href="' + pre + 'atom-modes.css"'), page + ': links atom-modes.css');
   ok(html.includes("from '" + pre + "atom-modes.js'"), page + ': imports atom-modes.js');
@@ -215,4 +216,30 @@ ok(!readme.includes('The page is a split'), 'README no longer describes the old 
 ok(/periodic table sits on top at full width/.test(readme) && /full width below the table/.test(readme), 'README describes table on top, element view full width below');
 for (const w of ['Bohr rings', 'Probability cloud', 'Phase & lattice', 'Magnetism', 'What it looks like', 'prefers-reduced-motion']) {
   ok(readme.includes(w), 'README mentions ' + w);
+}
+
+/* ---------- index.html: the Astra dark-glass element viewer replaces the old viewer in place ---------- */
+{
+  const html = read('index.html');
+  const viewer = read('assets/element-viewer/element-viewer-dark-glass.html');
+  const host = html.indexOf('id="elementViewerHost"');
+  ok(host > 0 && html.includes('src="./assets/element-viewer/element-viewer-dark-glass.html"'), 'index.html: frames the element viewer');
+  ok(host < html.indexOf('id="why-elements"'), 'index.html: viewer sits above the guide sections');
+  ok(!html.includes("from './assets/atom-modes.js'"), 'index.html: old atom viewer script removed');
+  ok(!/<meta name="mc-/.test(viewer), 'viewer: no Mission Control meta tags');
+  ok(viewer.includes('<script src="element-data.js"><\/script>'), 'viewer: loads element-data.js');
+  for (const id of ['tablePanel', 'ptable', 'atomPanel', 'stage', 'atomModes', 'materialCard']) ok(viewer.includes('id="' + id + '"'), 'viewer: has #' + id);
+  for (const m of ['bohr', 'cloud', 'phase', 'magnet']) ok(viewer.includes('data-mode="' + m + '"'), 'viewer: has the ' + m + ' view');
+  for (const k of ['el', 'mode', 'autoplay', 'still']) ok(viewer.includes('params.get("' + k + '")'), 'viewer: reads ?' + k);
+  ok(html.includes("['el', 'z', 'mode', 'autoplay', 'still']"), 'index.html: passes ?el, ?z, ?mode, ?autoplay and ?still to the viewer');
+  ok(viewer.includes('id="back"'), 'viewer: has Back to table');
+  const data = read('assets/element-viewer/element-data.js');
+  const win = {};
+  new Function('window', data)(win);
+  ok(Array.isArray(win.ELEMENTS) && win.ELEMENTS.length === 118, 'element-data.js: 118 elements');
+  const bySym = Object.fromEntries((win.ELEMENTS || []).map((e) => [e.sym, e]));
+  const exceptions = { Cr: '[Ar] 3d5 4s1', Cu: '[Ar] 3d10 4s1', Nb: '[Kr] 4d4 5s1', Mo: '[Kr] 4d5 5s1', Ru: '[Kr] 4d7 5s1', Rh: '[Kr] 4d8 5s1', Pd: '[Kr] 4d10', Ag: '[Kr] 4d10 5s1', Pt: '[Xe] 4f14 5d9 6s1', Au: '[Xe] 4f14 5d10 6s1', La: '[Xe] 5d1 6s2', Ce: '[Xe] 4f1 5d1 6s2', Gd: '[Xe] 4f7 5d1 6s2', Ac: '[Rn] 6d1 7s2', Th: '[Rn] 6d2 7s2', Pa: '[Rn] 5f2 6d1 7s2', U: '[Rn] 5f3 6d1 7s2', Np: '[Rn] 5f4 6d1 7s2', Cm: '[Rn] 5f7 6d1 7s2', Lr: '[Rn] 5f14 7s2 7p1' };
+  for (const [sym, cfg] of Object.entries(exceptions)) ok(bySym[sym] && bySym[sym].config === cfg, 'element-data.js: ' + sym + ' configuration ' + cfg);
+  for (const e of win.ELEMENTS || []) ok(e.shells.reduce((a, b) => a + b, 0) === e.z, 'element-data.js: ' + e.sym + ' shells add up to Z');
+  ok(!/href="applied\//.test(html), 'index.html: no See it applied links');
 }

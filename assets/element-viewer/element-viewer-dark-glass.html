@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1222">
+<title>Inside the Atom — Element viewer</title>
+<script>
+const params=new URLSearchParams(location.search);
+if(params.get("autoplay")==="1") document.documentElement.classList.add("cinema");
+</script>
+<style>
+:root{
+ color-scheme:dark;
+ --ink:#edf1fa;--muted:#a4b2ca;--cyan:#75e4ed;--lav:#a78bfa;
+ --coral:#ff938e;--edge:rgba(174,199,244,.16);--glass:rgba(20,31,55,.73);
+ --accent:#75e4ed;
+}
+*{box-sizing:border-box}
+html{background:#0b1222;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:15px/1.5 system-ui,sans-serif;
+ background:radial-gradient(ellipse at 70% 0%,#182342 0%,transparent 58%),#0b1222}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:44px;border:1px solid var(--edge);border-radius:11px;
+ background:#182641;cursor:pointer;padding:9px 15px;transition:background .2s,border-color .2s}
+button:hover,select:hover{background:#223451;border-color:#6f88af}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+select{min-width:0;max-width:100%;text-overflow:ellipsis}
+option{background:#142039}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(35px,4.5vw,60px);line-height:1.12;letter-spacing:-1.5px}
+h2{font-size:clamp(28px,3vw,42px);line-height:1.15}
+h3{font-size:23px}
+small,.muted{color:var(--muted)}
+.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:650}
+main{max-width:1410px;margin:auto;padding:clamp(12px,3.2vw,48px)}
+.glass{background:linear-gradient(145deg,rgba(27,40,67,.8),rgba(13,22,43,.75));
+ border:1px solid var(--edge);border-radius:22px;box-shadow:0 18px 70px #03071638,inset 0 1px #ffffff08;
+ backdrop-filter:blur(18px)}
+#tablePanel,#atomPanel{scroll-margin-top:12px}
+#tablePanel{padding:clamp(14px,2.5vw,32px);margin-bottom:26px}
+.intro,.toolbar,.identity,.switcher,.row,.legend,.dataRow{display:flex;align-items:center;gap:12px}
+.intro{justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+.intro p{margin-top:8px;color:var(--muted)}
+#count{border:1px solid var(--edge);border-radius:30px;padding:9px 15px;color:var(--muted);font-size:13px}
+#ptable{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:5px;
+ grid-template-rows:repeat(7,minmax(52px,1fr)) 12px repeat(2,minmax(52px,1fr))}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-width:0;min-height:48px;border-radius:8px;padding:3px 1px;
+ color:var(--family);border:1px solid color-mix(in srgb,var(--family) 31%,transparent);
+ background:linear-gradient(145deg,color-mix(in srgb,var(--family) 17%,#101a30),#111c32)}
+.tile:hover,.tile[aria-pressed=true]{background:color-mix(in srgb,var(--family) 23%,#15233c);
+ border-color:var(--family);box-shadow:0 0 18px color-mix(in srgb,var(--family) 12%,transparent)}
+.tile b{font:normal clamp(17px,1.8vw,25px)/1.1 Georgia,serif}
+.tile small{font-size:10px;color:inherit;opacity:.82;align-self:flex-start;padding-left:5px;line-height:1.2}
+.tile span{display:block;font-size:9px;color:#c4cee0;max-width:100%;line-height:1.1;white-space:nowrap}
+.tile span.fit1{font-size:8px;letter-spacing:-.01em}
+.tile span.fit2{font-size:7px;letter-spacing:-.025em}
+.tile span.fit3{font-size:6.5px;letter-spacing:-.03em}
+.legend{gap:9px 20px;flex-wrap:wrap;margin-top:22px}
+.legend span{display:flex;align-items:center;gap:7px;font-size:12px;color:#bfcae0}
+.legend i,.pin{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--family);box-shadow:0 0 9px color-mix(in srgb,var(--family) 35%,transparent)}
+#fallback{margin-top:15px;font-size:13px;color:var(--muted)}
+#atomPanel{overflow:hidden}
+.toolbar{justify-content:space-between;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--edge)}
+.switcher{gap:6px}
+.switcher button{width:44px;padding:0;font-size:22px}
+.switcher select{width:205px}
+#back{color:#c6d4eb;background:transparent}
+.identity{padding:20px 24px;gap:18px;flex-wrap:wrap}
+#symbol{font:normal 54px/1 Georgia,serif;color:var(--accent);min-width:82px;text-align:center;
+ padding:12px;border-radius:16px;background:color-mix(in srgb,var(--accent) 8%,transparent);
+ border:1px solid color-mix(in srgb,var(--accent) 32%,transparent)}
+#family{color:var(--accent);text-transform:capitalize;font-size:13px}
+#meta{color:var(--muted);font-size:13px;margin-top:5px}
+.dataRow{margin-left:auto;flex-wrap:wrap;gap:12px 28px}
+.dataRow div{max-width:100%}
+.dataRow small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.dataRow strong{font:normal 17px Georgia,serif;overflow-wrap:anywhere}
+#viewport{position:relative;height:clamp(410px,54vh,650px);isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 46%,#192d4b 0%,#101c35 45%,#0a1224 85%);
+ border-block:1px solid var(--edge)}
+#stage{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+#stage:active{cursor:grabbing}
+#leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.chip{position:absolute;padding:12px 15px;background:#101c32c9;border:1px solid #b7d5ff26;
+ border-radius:13px;backdrop-filter:blur(14px);box-shadow:0 8px 24px #05091633;
+ pointer-events:none;min-width:112px}
+.chip small{display:block;font-size:11px;letter-spacing:.04em}
+.chip strong{display:block;font:normal 20px/1.35 Georgia,serif;color:var(--chip,#e8efff)}
+#chip0{left:4%;top:14%}
+#chip1{right:4%;top:21%}
+#chip2{left:4%;bottom:13%}
+#viewTools{position:absolute;right:16px;bottom:14px;display:flex;gap:6px}
+#viewTools button{background:#101c32be;backdrop-filter:blur(12px);font-size:13px;min-width:44px;padding:8px 12px}
+#hint{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);color:#91a5c3;font-size:12px;white-space:nowrap;pointer-events:none}
+#atomModes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px 20px 0}
+#atomModes button{background:transparent;white-space:normal;font-size:14px}
+#atomModes button[aria-pressed=true]{color:var(--cyan);border-color:#75e4ed82;background:#75e4ed12}
+#controls{padding:16px 22px 20px}
+#explanation{color:#bbc9df;max-width:85ch;font-size:14px}
+.controlRow{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:13px}
+.controlRow label{font-size:13px;color:var(--muted)}
+.controlRow output{font-variant-numeric:tabular-nums;color:var(--cyan);min-width:80px}
+input[type=range]{accent-color:var(--cyan);height:44px;min-width:100px;flex:1;cursor:pointer}
+#state{font-family:Georgia,serif;font-size:20px;text-transform:capitalize}
+#materialCard{margin:0 20px 20px;display:grid;grid-template-columns:minmax(170px,27%) 1fr;
+ align-items:center;gap:22px;overflow:hidden;border-radius:17px;background:#0d192dde;border:1px solid var(--edge)}
+#sample{display:block;width:100%;height:180px;background:radial-gradient(ellipse,#203251,#101a2e 77%)}
+.materialText{padding:20px 24px 20px 0;min-width:0}
+.materialText p{color:var(--muted);margin:6px 0 12px;font-size:14px}
+#facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:#c5d3ea}
+[hidden]{display:none!important}
+.cinema body,.cinema main,.cinema #atomPanel,.cinema #viewport{margin:0;padding:0;width:100%;height:100dvh;
+ max-width:none;border:none;border-radius:0;overflow:hidden}
+.cinema #tablePanel,.cinema #atomPanel>:not(#viewport),.cinema #viewport>:not(#stage){display:none}
+@media(max-width:1040px){
+ #ptable{gap:3px}
+ .tile span{display:none}
+ .dataRow{margin-left:0}
+}
+@media(max-width:920px){
+ #ptable{grid-template-columns:repeat(auto-fit,minmax(49px,1fr));grid-template-rows:none;gap:5px}
+ .tile{grid-column:auto!important;grid-row:auto!important;min-height:57px}
+ .tile.lanthStart,.tile.actStart{grid-column:1!important}
+ .tile b{font-size:22px}
+ .tile small{font-size:11px}
+ .tile span{display:none}
+ .seriesTitle{grid-column:1/-1;font:17px Georgia,serif;color:#bfcce3;padding:12px 0 3px}
+}
+@media(min-width:921px){.seriesTitle{display:none}}
+@media(max-width:680px){
+ main{padding:10px}
+ .glass{border-radius:17px}
+ #tablePanel{padding:14px;margin-bottom:16px}
+ .intro{margin-bottom:16px;gap:10px}
+ .intro p{font-size:13px}
+ .legend{gap:8px 14px}
+ .legend span{font-size:11px}
+ .toolbar{padding:10px;gap:8px}
+ .switcher{width:100%}
+ .switcher select{flex:1;width:0}
+ .identity{gap:12px;padding:15px}
+ #symbol{font-size:42px;min-width:65px;padding:10px}
+ .dataRow{gap:10px 18px;width:100%}
+ .dataRow strong{font-size:15px}
+ #viewport{height:clamp(405px,59svh,535px)}
+ .chip{padding:12px;min-width:0;max-width:32%;text-align:center}
+ .chip small{font-size:10px;white-space:normal}
+ .chip strong{font-size:16px;overflow-wrap:anywhere}
+ #chip0{top:10px;left:8px}
+ #chip1{top:10px;right:8px}
+ #chip2{top:10px;bottom:auto;left:50%;transform:translateX(-50%)}
+ #hint{left:12px;transform:none;bottom:23px;font-size:11px}
+ #viewTools{right:9px;bottom:9px}
+ #viewTools button{font-size:12px;padding:8px 10px}
+ #atomModes{grid-template-columns:1fr 1fr;padding:12px 10px 0;gap:6px}
+ #atomModes button{padding:8px;font-size:13px}
+ #controls{padding:13px}
+ .controlRow{gap:8px}
+ .controlRow input{order:5;flex-basis:100%}
+ #materialCard{margin:0 10px 10px;grid-template-columns:1fr;gap:0}
+ #sample{height:165px}
+ .materialText{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<section id="tablePanel" class="glass">
+ <div class="intro">
+  <div>
+   <div class="eyebrow">Inside the atom</div>
+   <h1>The elements</h1>
+   <p>Choose an element to look inside its atom.</p>
+  </div>
+  <div id="count"></div>
+ </div>
+ <div id="ptable" aria-label="Periodic table"></div>
+ <div class="legend" id="legend"></div>
+ <p id="fallback" hidden>Preview data: hydrogen, carbon and iron. The full table loads from element-data.js.</p>
+</section>
+<section id="atomPanel" class="glass">
+ <div class="toolbar">
+  <button id="back">↑ Back to table</button>
+  <div class="switcher">
+   <button id="prev" aria-label="Previous element">‹</button>
+   <select id="elementSelect" aria-label="Element"></select>
+   <button id="next" aria-label="Next element">›</button>
+  </div>
+ </div>
+ <div class="identity">
+  <div id="symbol"></div>
+  <div>
+   <div id="family"></div>
+   <h2 id="elementName"></h2>
+   <div id="meta"></div>
+  </div>
+  <div class="dataRow">
+   <div><small>Configuration</small><strong id="config"></strong></div>
+   <div><small>Electrons per shell</small><strong id="shells"></strong></div>
+  </div>
+ </div>
+ <div id="viewport">
+  <canvas id="stage" aria-label="Interactive three-dimensional atom. Drag to rotate and pinch or scroll to zoom."></canvas>
+  <svg id="leaders" aria-hidden="true">
+   <g fill="none" stroke-width="1">
+    <path/><path/><path/>
+   </g>
+   <g><circle r="2.5"/><circle r="2.5"/><circle r="2.5"/></g>
+  </svg>
+  <div id="chip0" class="chip"><small></small><strong></strong></div>
+  <div id="chip1" class="chip"><small></small><strong></strong></div>
+  <div id="chip2" class="chip"><small></small><strong></strong></div>
+  <div id="hint">Drag to orbit · Pinch to zoom</div>
+  <div id="viewTools">
+   <button id="pause">Pause</button>
+   <button id="reset" aria-label="Reset view">Reset</button>
+  </div>
+ </div>
+ <div id="atomModes" role="group" aria-label="Atom view">
+  <button data-mode="bohr" aria-pressed="true">Bohr rings</button>
+  <button data-mode="cloud" aria-pressed="false">Probability cloud</button>
+  <button data-mode="phase" aria-pressed="false">Phase &amp; lattice</button>
+  <button data-mode="magnet" aria-pressed="false">Magnetism</button>
+ </div>
+ <div id="controls">
+  <div id="temperatureControls" class="controlRow" hidden>
+   <label for="temperature">Temperature</label>
+   <input id="temperature" type="range" min="0" max="1" step=".0001">
+   <output id="kelvin" for="temperature"></output>
+   <span id="state"></span>
+  </div>
+  <div id="magnetControls" class="controlRow" hidden>
+   <label for="strength">Applied field</label>
+   <input id="strength" type="range" min="0" max="100" value="75">
+   <output id="fieldValue" for="strength">75%</output>
+   <button id="flip">Flip N ↔ S</button>
+  </div>
+  <p id="explanation" aria-live="polite"></p>
+ </div>
+ <section id="materialCard">
+  <canvas id="sample" aria-label="Modeled material sample"></canvas>
+  <div class="materialText">
+   <div class="eyebrow">Material study</div>
+   <h3>What it looks like</h3>
+   <p id="materialDescription"></p>
+   <div id="facts"></div>
+  </div>
+ </section>
+</section>
+</main>
+<script src="element-data.js"></script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+import {RoundedBoxGeometry} from "three/addons/geometries/RoundedBoxGeometry.js";
+import {createMagnetism} from "./magnetism.js";
+
+const $=id=>document.getElementById(id);
+const fallback=[
+ {z:1,sym:"H",name:"Hydrogen",cat:"nonmetal",mass:"1.008",period:1,group:1,config:"1s1",shells:[1],phase:"gas",mp:13.99,bp:20.271,packing:"molecular",magnetic:"dia",xpos:1,ypos:1},
+ {z:6,sym:"C",name:"Carbon",cat:"nonmetal",mass:"12.011",period:2,group:14,config:"[He] 2s2 2p2",shells:[2,4],phase:"solid",mp:null,bp:null,packing:"diamond",magnetic:"dia",xpos:14,ypos:2},
+ {z:26,sym:"Fe",name:"Iron",cat:"transition",mass:"55.845",period:4,group:8,config:"[Ar] 3d6 4s2",shells:[2,8,14,2],phase:"solid",mp:1811,bp:3134,packing:"bcc",magnetic:"ferro",xpos:8,ypos:4}
+];
+const elements=[...(window.ELEMENTS??fallback)].sort((first,second)=>first.z-second.z);
+const families={
+ "alkali":["#ff969e",.68,.29,"Soft, silvery metal"],
+ "alkaline earth":["#ffc2cf",.64,.34,"Pale, satin-finished metal"],
+ "transition":["#73dbe6",.86,.26,"Reflective, brushed metal"],
+ "post-transition":["#a4c8ff",.77,.38,"Soft, silvery metal"],
+ "metalloid":["#a78bfa",.45,.25,"Faceted, metallic-looking solid"],
+ "nonmetal":["#d4e6f4",.09,.39,"Nonmetallic material"],
+ "halogen":["#8bd4c5",.12,.23,"Molecular material"],
+ "noble":["#b8a3ff",.02,.15,"Monatomic gas"],
+ "lanthanide":["#e7a9e7",.78,.31,"Silvery rare-earth metal"],
+ "actinide":["#f48fb3",.74,.39,"Dense, metallic material"]
+};
+const categories=Object.keys(families);
+const modes=["bohr","cloud","phase","magnet"];
+const cinema=params.get("autoplay")==="1";
+const still=params.get("still")==="1";
+const motion=matchMedia("(prefers-reduced-motion: reduce)");
+const TAU=Math.PI*2,PI=Math.PI;
+const vec=(...values)=>new THREE.Vector3(...values);
+const clamp=(value,min=0,max=1)=>Math.max(min,Math.min(max,value));
+const mix=(start,end,amount)=>start+(end-start)*amount;
+const ease=value=>{value=clamp(value);return value*value*(3-2*value)};
+const ramp=(value,start,end)=>ease((value-start)/(end-start));
+const title=value=>value.charAt(0).toUpperCase()+value.slice(1);
+const format=value=>value==null?"Not available":`${Number(value).toLocaleString("en-US",{maximumFractionDigits:3})} K`;
+const chosen=(params.get("el")||"Fe").trim().toLowerCase();
+let current=elements.findIndex(item=>item.sym.toLowerCase()===chosen||String(item.z)===chosen);
+if(current<0)current=Math.max(0,elements.findIndex(item=>item.sym==="Fe"));
+let mode=modes.includes(params.get("mode"))?params.get("mode"):"bohr";
+let element=elements[current],paused=still||motion.matches;
+let clockTime=0,localTime=0,seed=1;
+function random(){
+ seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+ return seed/4294967296;
+}
+function gaussian(){
+ return Math.sqrt(-2*Math.log(Math.max(1e-8,random())))*Math.cos(TAU*random());
+}
+function direction(){
+ const height=random()*2-1,angle=TAU*random(),radius=Math.sqrt(1-height*height);
+ return vec(radius*Math.cos(angle),height,radius*Math.sin(angle));
+}
+function addText(parent,tag,text){
+ const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
+}
+const tiles=new Map();
+function buildTable(){
+ $("count").textContent=`${elements.length} elements`;
+ $("fallback").hidden=window.ELEMENTS!=null;
+ const ordered=[...elements].sort((first,second)=>
+  (first.ypos>=9?first.ypos:0)-(second.ypos>=9?second.ypos:0)||first.z-second.z);
+ let series=0;
+ for(const item of ordered){
+  if(item.ypos>=9&&series!==item.ypos){
+   series=item.ypos;
+   addText($("ptable"),"div",series===9?"Lanthanides":"Actinides").className="seriesTitle";
+  }
+  const tile=document.createElement("button");
+  tile.className="tile";
+  tile.style.gridColumn=item.xpos;
+  tile.style.gridRow=item.ypos;
+  tile.style.setProperty("--family",families[item.cat][0]);
+  tile.title=`${item.z} · ${item.name}`;
+  tile.setAttribute("aria-label",tile.title);
+  addText(tile,"small",item.z);addText(tile,"b",item.sym);addText(tile,"span",item.name);
+  tile.onclick=()=>selectElement(elements.indexOf(item),true);
+  fitTileName(tile);
+  $("ptable").append(tile);tiles.set(item.z,tile);
+ }
+ for(const item of elements){
+  const option=addText($("elementSelect"),"option",`${item.z} · ${item.name} (${item.sym})`);
+  option.value=item.z;
+ }
+ for(const category of categories){
+  const label=document.createElement("span");
+  label.style.setProperty("--family",families[category][0]);
+  label.append(document.createElement("i"),document.createTextNode(title(category)));
+  $("legend").append(label);
+ }
+}
+buildTable();
+
+const renderer=new THREE.WebGLRenderer({canvas:$("stage"),alpha:true,antialias:true,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.02;
+renderer.setClearColor(0x000000,0);
+const scene=new THREE.Scene(),sampleScene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(35,1,.05,80);
+const sampleCamera=new THREE.PerspectiveCamera(32,1,.05,50);
+const environment=new THREE.PMREMGenerator(renderer);
+const room=new RoomEnvironment();
+const environmentMap=environment.fromScene(room,.055).texture;
+room.dispose();environment.dispose();
+function studio(world){
+ world.environment=environmentMap;
+ world.add(new THREE.HemisphereLight(0xbcdfff,0x35446c,.8));
+ for(const [color,intensity,x,y,z] of [
+  [0xf2f5ff,2.5,4,7,5],[0x7fdce9,2.1,-6,3,-3],[0xb3a1ff,2.6,3,1,-5],
+  [0xc2d6ff,.55,-3,-2,3]]){
+  const light=new THREE.DirectionalLight(color,intensity);
+  light.position.set(x,y,z);world.add(light);
+ }
+}
+studio(scene);studio(sampleScene);
+const controls=new OrbitControls(camera,$("stage"));
+controls.enablePan=false;controls.enableDamping=!paused;controls.dampingFactor=.075;
+controls.rotateSpeed=.65;controls.zoomSpeed=.75;
+controls.minPolarAngle=.12;controls.maxPolarAngle=PI-.12;
+const model=new THREE.Group(),sampleModel=new THREE.Group();
+scene.add(model);sampleScene.add(sampleModel);
+const unitSphere=new THREE.SphereGeometry(1,28,20);
+const smallSphere=new THREE.SphereGeometry(1,16,12);
+const dummy=new THREE.Object3D();
+const preserved=new Set([unitSphere,smallSphere]);
+function physical(color,metalness=.1,roughness=.3,extra={}){
+ return new THREE.MeshPhysicalMaterial({color,metalness,roughness,clearcoat:.35,
+ clearcoatRoughness:.22,envMapIntensity:.77,...extra});
+}
+function mesh(parent,geometry,material){
+ const object=new THREE.Mesh(geometry,material);parent.add(object);return object;
+}
+function group(parent){
+ const collection=new THREE.Group();parent.add(collection);return collection;
+}
+function instances(parent,geometry,material,count){
+ const object=new THREE.InstancedMesh(geometry,material,count);
+ object.frustumCulled=false;object.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ parent.add(object);return object;
+}
+function place(batch,index,position,size,rotation){
+ dummy.position.copy(position);
+ if(typeof size==="number")dummy.scale.setScalar(size);else dummy.scale.copy(size);
+ if(rotation)dummy.quaternion.copy(rotation);else dummy.quaternion.identity();
+ dummy.updateMatrix();batch.setMatrixAt(index,dummy.matrix);
+}
+function clear(parent){
+ const resources=new Set();
+ parent.traverse(object=>{
+  if(object.geometry&&!preserved.has(object.geometry))resources.add(object.geometry);
+  if(object.material)resources.add(object.material);
+  if(object.isInstancedMesh)object.dispose();
+ });
+ resources.forEach(resource=>resource.dispose());
+ parent.clear();
+}
+function halo(parent,color,size,opacity){
+ const material=new THREE.ShaderMaterial({
+  uniforms:{tint:{value:new THREE.Color(color)},alpha:{value:opacity}},
+  vertexShader:`varying vec2 vUV;
+   void main(){
+    vUV=uv;
+    vec4 center=modelViewMatrix*vec4(0.,0.,0.,1.);
+    center.xy+=position.xy*vec2(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz));
+    gl_Position=projectionMatrix*center;
+   }`,
+  fragmentShader:`varying vec2 vUV;uniform vec3 tint;uniform float alpha;
+   void main(){
+    float d=length(vUV-.5)*2.;
+    float glow=exp(-d*d*5.)*(1.-smoothstep(.6,1.,d));
+    gl_FragColor=vec4(tint,glow*alpha);
+    #include <colorspace_fragment>
+   }`,
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false
+ });
+ const object=mesh(parent,new THREE.PlaneGeometry(1,1),material);
+ object.scale.setScalar(size);object.frustumCulled=false;return object;
+}
+function contact(parent,y,width,depth){
+ const material=new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,
+  vertexShader:`varying vec2 vUV;void main(){vUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 vUV;void main(){
+   float d=length(vUV-.5)*2.;
+   gl_FragColor=vec4(.008,.014,.045,.6*exp(-4.*d*d)*(1.-smoothstep(.75,1.,d)));
+  }`
+ });
+ const object=mesh(parent,new THREE.PlaneGeometry(width,depth),material);
+ object.rotation.x=-PI/2;object.position.y=y;return object;
+}
+const backgroundStars=(()=>{
+ const positions=[],colors=[];
+ for(let index=0;index<800;index++){
+  const point=direction().multiplyScalar(13+random()*12);
+  positions.push(...point.toArray());
+  const brightness=.09+random()*.19;
+  colors.push(brightness*.57,brightness*.77,brightness);
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+ geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
+ return new THREE.Points(geometry,new THREE.PointsMaterial({
+  vertexColors:true,size:.023,transparent:true,opacity:.58,depthWrite:false
+ }));
+})();
+scene.add(backgroundStars);
+
+const palette={proton:0xfa777c,neutron:0xb3b9e9,electron:0x65e7ee};
+const labels=["chip0","chip1","chip2"].map($);
+const paths=[...$("leaders").querySelectorAll("path")];
+const tips=[...$("leaders").querySelectorAll("circle")];
+let anchors=[],width=1,height=1,compact=false,baseDistance=10;
+let viewportDirty=true;
+function chips(entries){
+ entries.forEach(([label,value,color],index)=>{
+  const chip=labels[index];
+  chip.querySelector("small").textContent=label;
+  chip.querySelector("strong").textContent=value;
+  chip.style.setProperty("--chip",color);
+  paths[index].setAttribute("stroke",color);paths[index].setAttribute("opacity",".42");
+  tips[index].setAttribute("fill",color);
+ });
+ viewportDirty=true;
+}
+let chipBounds=[];
+function measureLabels(){
+ const box=$("viewport").getBoundingClientRect();
+ chipBounds=labels.map(chip=>{
+  const rect=chip.getBoundingClientRect();
+  return {x:rect.left-box.left,y:rect.top-box.top,w:rect.width,h:rect.height};
+ });
+ viewportDirty=false;
+}
+const projected=vec();
+function drawLeaders(){
+ if(cinema)return;
+ if(viewportDirty)measureLabels();
+ anchors.forEach((anchor,index)=>{
+  const box=chipBounds[index];
+  projected.copy(anchor).applyMatrix4(model.matrixWorld).project(camera);
+  const endX=clamp((projected.x+1)*width/2,4,width-4);
+  const endY=clamp((1-projected.y)*height/2,4,height-4);
+  const startX=compact?box.x+box.w/2:index===1?box.x:box.x+box.w;
+  const startY=compact?box.y+box.h:box.y+box.h/2;
+  const elbowX=compact?startX:startX+(index===1?-1:1)*Math.min(40,width*.045);
+  const elbowY=compact?startY+14:startY;
+  paths[index].setAttribute("d",`M${startX} ${startY}L${elbowX} ${elbowY}L${endX} ${endY}`);
+  tips[index].setAttribute("cx",endX);tips[index].setAttribute("cy",endY);
+ });
+}
+function resetCamera(){
+ const vertical=THREE.MathUtils.degToRad(camera.fov*.5);
+ baseDistance=3.05/Math.sin(vertical)/Math.min(1,camera.aspect*(compact?1.12:.84));
+ if(cinema){baseDistance=2.93/Math.sin(vertical)/Math.min(1,camera.aspect);
+  if(camera.aspect<1)baseDistance=Math.max(baseDistance*.56,2.02/Math.sin(vertical)*Math.max(1,.62/camera.aspect)*1.75)}
+ camera.position.set(.38,.19,1).normalize().multiplyScalar(baseDistance);
+ camera.near=.05;camera.far=Math.max(80,baseDistance*5);
+ controls.target.set(0,compact&&!cinema?.18:0,0);
+ controls.minDistance=baseDistance*.56;controls.maxDistance=baseDistance*2.1;
+ camera.updateProjectionMatrix();controls.update();
+}
+const sampleContext=$("sample").getContext("2d");
+let sampleTarget=null,samplePixels=null,sampleImage=null;
+function resize(){
+ const box=$("viewport").getBoundingClientRect();
+ width=Math.max(1,Math.round(box.width));height=Math.max(1,Math.round(box.height));
+ compact=width<680;
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+ renderer.setSize(width,height,false);camera.aspect=width/height;
+ resetCamera();viewportDirty=true;
+ if(!cinema){
+  const sampleBox=$("sample").getBoundingClientRect();
+  const ratio=Math.min(devicePixelRatio,1.6);
+  const sw=Math.max(1,Math.round(sampleBox.width*ratio));
+  const sh=Math.max(1,Math.round(sampleBox.height*ratio));
+  $("sample").width=sw;$("sample").height=sh;
+  sampleTarget?.dispose();
+  sampleTarget=new THREE.WebGLRenderTarget(sw,sh,{samples:2});
+  sampleTarget.texture.colorSpace=THREE.SRGBColorSpace;
+  samplePixels=new Uint8Array(sw*sh*4);sampleImage=sampleContext.createImageData(sw,sh);
+  sampleCamera.aspect=sw/sh;
+  sampleCamera.position.set(2.8,1.9,5.4).multiplyScalar(Math.max(1,1/sampleCamera.aspect));
+  sampleCamera.lookAt(0,0,0);sampleCamera.updateProjectionMatrix();
+  renderSample();
+ }
+}
+function renderSample(){
+ if(!sampleTarget||cinema)return;
+ const {width:sw,height:sh}=sampleTarget;
+ renderer.setRenderTarget(sampleTarget);renderer.clear();renderer.render(sampleScene,sampleCamera);
+ renderer.readRenderTargetPixels(sampleTarget,0,0,sw,sh,samplePixels);
+ renderer.setRenderTarget(null);
+ for(let row=0;row<sh;row++){
+  const offset=(sh-1-row)*sw*4;
+  sampleImage.data.set(samplePixels.subarray(offset,offset+sw*4),row*sw*4);
+ }
+ sampleContext.putImageData(sampleImage,0,0);
+}
+
+function isotope(){
+ const mass=Number.parseFloat(String(element.mass).replace(/[^\d.]/g,""));
+ return Math.max(element.z,Math.round(Number.isFinite(mass)?mass:element.z*2.4));
+}
+function nucleus(parent,radius){
+ const count=isotope(),protons=element.z;
+ const cluster=group(parent);
+ const bodies=instances(cluster,unitSphere,physical(0xffffff,.13,.29,{sheen:.24,sheenColor:new THREE.Color(0xb1caff)}),count);
+ const points=[];
+ const limit=Math.ceil(Math.cbrt(count)*1.3)+2;
+ for(let layer=-limit;layer<=limit;layer++){
+  for(let row=-limit;row<=limit;row++){
+   for(let column=-limit;column<=limit;column++){
+    if((layer+row+column)&1)continue;
+    const point=vec(column,row,layer);
+    points.push({point,order:point.lengthSq()+random()*.35});
+   }
+  }
+ }
+ points.sort((first,second)=>first.order-second.order);
+ const spread=points[count-1].point.length()+.78;
+ const scale=radius/spread;
+ let protonAnchor=vec(),neutronAnchor=vec(),protonScore=-Infinity,neutronScore=-Infinity;
+ const order=Array.from({length:count},(_,index)=>index<protons);
+ for(let index=count-1;index>0;index--){
+  const other=Math.floor(random()*(index+1));
+  [order[index],order[other]]=[order[other],order[index]];
+ }
+ for(let index=0;index<count;index++){
+  const point=points[index].point.clone().addScaledVector(direction(),.058).multiplyScalar(scale);
+  place(bodies,index,point,scale*(.745+random()*.043));
+  bodies.setColorAt(index,new THREE.Color(order[index]?palette.proton:palette.neutron));
+  const score=point.z+(order[index]?-point.x:point.x)*.7+point.y*.35;
+  if(order[index]&&score>protonScore){protonScore=score;protonAnchor=point}
+  if(!order[index]&&score>neutronScore){neutronScore=score;neutronAnchor=point}
+ }
+ bodies.instanceMatrix.needsUpdate=true;
+ halo(cluster,0xad95fa,radius*3.8,.14);
+ return {cluster,protonAnchor,neutronAnchor};
+}
+function ring(parent,radius,tilt,rotation,color,opacity){
+ const geometry=new THREE.TorusGeometry(radius,.009,8,160);
+ const material=physical(color,.25,.22,{transparent:true,opacity,depthWrite:false,
+ emissive:new THREE.Color(color),emissiveIntensity:.33});
+ const object=mesh(parent,geometry,material);
+ object.rotation.set(tilt,rotation,.12);
+ return object;
+}
+function makeBohr(parent){
+ const total=element.z,shellCount=element.shells.length;
+ const core=nucleus(parent,total===1?.29:Math.min(.76,.39+Math.cbrt(total)*.075));
+ const electronMat=physical(palette.electron,.2,.16,{
+  emissive:new THREE.Color(0x278d9e),emissiveIntensity:.88,clearcoat:.85});
+ const electrons=instances(parent,unitSphere,electronMat,total);
+ const orbits=[],electronPositions=[];
+ const electronGlow=instances(parent,new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({
+  vertexShader:`varying vec2 vUV;
+   void main(){
+    vUV=uv;
+    vec4 p=modelViewMatrix*instanceMatrix*vec4(0.,0.,0.,1.);
+    p.xy+=position.xy*length(instanceMatrix[0].xyz);
+    gl_Position=projectionMatrix*p;
+   }`,
+  fragmentShader:`varying vec2 vUV;
+   void main(){
+    float d=length(vUV-.5)*2.;
+    gl_FragColor=vec4(.16,.82,1.,.31*exp(-5.*d*d)*(1.-smoothstep(.7,1.,d)));
+   }`,
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
+ }),total);
+ element.shells.forEach((count,index)=>{
+  const fraction=shellCount===1?1:index/(shellCount-1);
+  const radius=shellCount===1?1.85:mix(1.03,2.53,fraction);
+  const tilt=.44+.20*Math.sin(index*1.7);
+  const rotation=.22*Math.cos(index*1.6)-.12;
+  const orbit=ring(parent,radius,tilt,rotation,index%2?0xaaa3fb:0x73cadf,.46);
+  const basis=orbit.quaternion.clone();
+  for(let slot=0;slot<count;slot++){
+   orbits.push({radius,basis,phase:TAU*slot/count+index*1.31+.28,
+    speed:(.77/(1+index*.34)),size:Math.min(.093,.083+(.012/(1+count)))});
+   electronPositions.push(vec());
+  }
+ });
+ const electronAnchor=vec();
+ anchors=[core.protonAnchor,core.neutronAnchor,electronAnchor];
+ chips([["Protons",element.z,"#ff9c97"],["Neutrons ≈",isotope()-element.z,"#c6baff"],
+  ["Electrons",element.z,"#76ecf2"]]);
+ $("explanation").textContent="Shells show how electrons are counted, not paths they follow. The nucleus is enlarged. Neutrons are estimated from the rounded atomic mass; isotopes differ.";
+ return time=>{
+  let best=-Infinity;
+  core.cluster.rotation.y=.18*Math.sin(time*.4);
+  orbits.forEach((orbit,index)=>{
+   const angle=orbit.phase+time*orbit.speed;
+   const point=electronPositions[index];
+   point.set(Math.cos(angle)*orbit.radius,Math.sin(angle)*orbit.radius,0).applyQuaternion(orbit.basis);
+   place(electrons,index,point,orbit.size);
+   place(electronGlow,index,point,orbit.size*5.4);
+   const score=-point.x-point.y+.25*point.z;
+   if(score>best){best=score;electronAnchor.copy(point)}
+  });
+  electrons.instanceMatrix.needsUpdate=electronGlow.instanceMatrix.needsUpdate=true;
+ };
+}
+
+function subshells(){
+ const superscript="⁰¹²³⁴⁵⁶⁷⁸⁹";
+ const config=element.config.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,char=>superscript.indexOf(char));
+ const parsed=[...config.matchAll(/(\d)\s*([spdf])\s*(\d+)/gi)].map(match=>({
+  n:+match[1],l:"spdf".indexOf(match[2].toLowerCase()),count:+match[3]
+ }));
+ if(parsed.length)return parsed.filter(item=>item.count>0);
+ const result=[];
+ element.shells.forEach((count,index)=>{
+  for(let degree=0;degree<=Math.min(3,index)&&count>0;degree++){
+   const fill=Math.min(count,2*(2*degree+1));count-=fill;
+   result.push({n:index+1,l:degree,count:fill});
+  }
+ });
+ return result;
+}
+function laguerre(order,alpha,value){
+ if(order===0)return 1;
+ let previous=1,current=1+alpha-value;
+ for(let index=2;index<=order;index++){
+  const next=((2*index-1+alpha-value)*current-(index-1+alpha)*previous)/index;
+  previous=current;current=next;
+ }
+ return current;
+}
+function radialSampler(n,l){
+ const bins=640,cdf=new Float64Array(bins);
+ const limit=5*n+19;
+ let total=0;
+ for(let index=0;index<bins;index++){
+  const radius=(index+.5)/bins*limit;
+  const polynomial=laguerre(n-l-1,2*l+1,radius);
+  total+=Math.exp(-radius)*Math.pow(radius,2*l+2)*polynomial*polynomial;
+  cdf[index]=total;
+ }
+ return ()=>{
+  const target=random()*total;
+  let low=0,high=bins-1;
+  while(low<high){
+   const middle=(low+high)>>1;
+   if(cdf[middle]<target)low=middle+1;else high=middle;
+  }
+  return (low+random())/bins*limit*n*.5;
+ };
+}
+function harmonic(degree,orbital,point){
+ const {x,y,z}=point;
+ if(degree===0)return 1;
+ if(degree===1)return [x,y,z][orbital];
+ if(degree===2)return [2*x*y,2*y*z,2*x*z,x*x-y*y,(3*z*z-1)/2][orbital];
+ return [z*(5*z*z-3)/2,x*(5*z*z-1)*.7,y*(5*z*z-1)*.7,
+  z*(x*x-y*y)*2.59,5.18*x*y*z,x*(x*x-3*y*y),y*(3*x*x-y*y)][orbital];
+}
+function angularSampler(degree,orbital){
+ let point,amplitude;
+ do{
+  point=direction();amplitude=harmonic(degree,orbital,point);
+ }while(random()>amplitude*amplitude);
+ return {point,sign:amplitude<0?-1:1};
+}
+function makeCloud(parent){
+ const levels=subshells();
+ const outer=Math.max(...levels.map(level=>level.n));
+ const active=levels.filter(level=>level.n===outer||level.l>=2&&level.n>=outer-2);
+ const visibleCount=active.reduce((sum,level)=>sum+level.count,0);
+ const core=nucleus(parent,.33);
+ for(let index=1;index<outer;index++){
+  const material=physical(0x8fadd6,.05,.25,{
+   transparent:true,opacity:.045,depthWrite:false,side:THREE.FrontSide});
+  const shell=mesh(parent,unitSphere,material);
+  shell.scale.setScalar(.35+index/outer*.94);
+  ring(parent,shell.scale.x,.5,.05,0x98b8e8,.13);
+ }
+ const count=compact?13000:21000;
+ const geometry=new THREE.InstancedBufferGeometry();
+ const plane=new THREE.PlaneGeometry(1,1);
+ geometry.index=plane.index;geometry.setAttribute("position",plane.attributes.position);
+ geometry.setAttribute("uv",plane.attributes.uv);geometry.instanceCount=count;
+ const positions=new Float32Array(count*3),tints=new Float32Array(count*3),sizes=new Float32Array(count);
+ const radial=active.map(level=>radialSampler(level.n,level.l));
+ const cloudColors=[0x83e4f1,0xa98cf5,0x72caef,0xe99dc9];
+ const cloudAnchor=vec(),outerAnchor=vec();
+ let farthest=0;
+ for(let index=0;index<count;index++){
+  let pick=random()*visibleCount,levelIndex=0;
+  while(levelIndex<active.length-1&&pick>=active[levelIndex].count){
+   pick-=active[levelIndex].count;levelIndex++;
+  }
+  const level=active[levelIndex],orbital=Math.floor(random()*level.count)%(2*level.l+1);
+  const {point,sign}=angularSampler(level.l,orbital);
+  const raw=radial[levelIndex]();
+  const radius=raw/(outer*outer)*1.02;
+  point.multiplyScalar(radius);
+  positions.set(point.toArray(),index*3);
+  const tint=new THREE.Color(cloudColors[level.l]);
+  if(sign<0)tint.lerp(new THREE.Color(0xc4b0ff),.33);
+  tint.multiplyScalar(.62+random()*.5);
+  tints.set(tint.toArray(),index*3);
+  sizes[index]=.014+random()*.024;
+  if(radius<2.4&&point.x>farthest){farthest=point.x;outerAnchor.copy(point)}
+  if(point.x<-.8&&point.y<-.8&&radius<1.8)cloudAnchor.copy(point);
+ }
+ geometry.setAttribute("offset",new THREE.InstancedBufferAttribute(positions,3));
+ geometry.setAttribute("tint",new THREE.InstancedBufferAttribute(tints,3));
+ geometry.setAttribute("diameter",new THREE.InstancedBufferAttribute(sizes,1));
+ const material=new THREE.ShaderMaterial({
+  vertexShader:`attribute vec3 offset;attribute vec3 tint;attribute float diameter;
+   varying vec2 vUV;varying vec3 vTint;varying float vFade;
+   void main(){
+    vUV=uv;vTint=tint;
+    vec4 p=modelViewMatrix*vec4(offset,1.);
+    p.xy+=position.xy*diameter*length(modelMatrix[0].xyz);
+    vFade=1.-smoothstep(2.35,3.6,length(offset));
+    gl_Position=projectionMatrix*p;
+   }`,
+  fragmentShader:`varying vec2 vUV;varying vec3 vTint;varying float vFade;
+   void main(){
+    float d=length(vUV-.5)*2.;
+    float density=exp(-d*d*3.2)*(1.-smoothstep(.76,1.,d));
+    gl_FragColor=vec4(vTint,.47*density*vFade);
+    #include <colorspace_fragment>
+   }`,
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false
+ });
+ const cloud=mesh(parent,geometry,material);cloud.frustumCulled=false;
+ halo(parent,0x7776dc,4.8,.12);
+ anchors=[vec(-.2,.2,.2),outerAnchor,cloudAnchor];
+ const orbitalNames=active.map(level=>`${level.n}${"spdf"[level.l]}`).join(" · ");
+ chips([["Nucleus",`Z ${element.z}`,"#ff9c97"],["Orbitals",orbitalNames,"#bba4ff"],
+  ["Cloud electrons",visibleCount,"#78e4ef"]]);
+ $("explanation").textContent="Dots sample the probability density of occupied outer orbitals, using hydrogen-like wavefunctions. Faint shells stand in for inner electrons. The cloud is not a photograph or a set of tracks.";
+ return time=>{core.cluster.rotation.y=time*.11;cloud.rotation.y=.09*Math.sin(time*.24)};
+}
+
+const packingNames={bcc:"Body-centred cubic",fcc:"Face-centred cubic",hcp:"Hexagonal close-packed",
+ diamond:"Diamond cubic",molecular:"Molecular solid",other:"Illustrative solid"};
+function latticePoints(packing){
+ const points=[],seen=new Set();
+ function add(x,y,z){
+  const key=[x,y,z].map(value=>Math.round(value*1000)).join(",");
+  if(seen.has(key))return;seen.add(key);
+  points.push(vec(x,y,z));
+ }
+ const fcc=[[0,0,0],[.5,.5,0],[.5,0,.5],[0,.5,.5]];
+ let basis=packing==="bcc"?[[0,0,0],[.5,.5,.5]]:fcc;
+ if(packing==="diamond")basis=[...fcc,...fcc.map(offset=>offset.map(value=>value+.25))];
+ for(let layer=-4;layer<=4;layer++){
+  for(let row=-4;row<=4;row++){
+   for(let column=-4;column<=4;column++){
+    if(packing==="hcp"){
+     const odd=Math.abs(layer)%2;
+     add(column+row*.5+odd*.5,layer*Math.sqrt(2/3),row*Math.sqrt(3)/2+odd*Math.sqrt(3)/6);
+    }else if(packing==="other"||packing==="molecular"){
+     add(column+.12*(row%2),layer*.95,row*.92);
+    }else for(const offset of basis)add(column+offset[0],layer+offset[1],row+offset[2]);
+   }
+  }
+ }
+ points.sort((first,second)=>first.lengthSq()-second.lengthSq());
+ const count=packing==="diamond"?104:91;
+ const chosen=points.slice(0,count);
+ const extent=Math.max(...chosen.map(point=>point.length()));
+ const spacing=chosen[1].length()/extent*2.17;
+ chosen.forEach(point=>point.multiplyScalar(2.17/extent));
+ return {points:chosen,spacing};
+}
+let temperature=293.15,heatMax=4000,phaseTarget=0,fieldStrength=.75,polarity=1;
+function heatState(){
+ const low=element.mp,high=element.bp;
+ if(low!=null&&high!=null)return temperature<low?0:temperature<high?1:2;
+ if(low!=null&&temperature<low)return 0;
+ if(high!=null&&temperature>=high)return 2;
+ return element.phase==="gas"?2:element.phase==="liquid"?1:0;
+}
+function updateTemperature(){
+ temperature=heatMax*Math.pow(+$("temperature").value,2);
+ phaseTarget=heatState();
+ $("kelvin").textContent=format(+temperature.toFixed(2));
+ $("state").textContent=["solid","liquid","gas"][phaseTarget];
+ if(mode==="phase"&&!cinema){
+  labels[1].querySelector("strong").textContent=title($("state").textContent);
+  viewportDirty=true;
+ }
+}
+function prepareTemperature(){
+ heatMax=Math.max(350,(element.bp??element.mp??2500)*1.32);
+ temperature=Math.min(293.15,heatMax);
+ $("temperature").value=Math.sqrt(temperature/heatMax);
+ $("temperature").disabled=element.mp==null&&element.bp==null;
+ updateTemperature();
+}
+function makePhase(parent){
+ const packing=element.packing||"other";
+ const {points,spacing}=latticePoints(packing);
+ const count=points.length,molecular=packing==="molecular";
+ const family=families[element.cat];
+ const color=new THREE.Color(family[0]).lerp(new THREE.Color(0x788dab),.36);
+ const material=physical(color,Math.min(.54,family[1]),.31,{clearcoat:.52,envMapIntensity:.53});
+ const atoms=instances(parent,smallSphere,material,count*(molecular?2:1));
+ const atomRadius=spacing*(packing==="diamond"?.29:molecular?.235:.414);
+ const crystal=group(parent);
+ crystal.add(atoms);
+ crystal.rotation.set(.23,-.42,.08);
+ const data=points.map((point,index)=>{
+  const liquid=direction().multiplyScalar(Math.cbrt(random())*1.97);
+  const gas=direction().multiplyScalar(1.35+random()*1.4);
+  return {point,liquid,gas,phase:random()*TAU,speed:.48+random()*.58,
+   axis:direction(),delay:point.length()*.28+random()*.1,index};
+ });
+ const shadow=contact(parent,-2.48,6,4);
+ const bonds=[];
+ let bondBatch;
+ if(packing==="diamond"){
+  for(let first=0;first<count;first++)for(let second=first+1;second<count;second++){
+   if(points[first].distanceTo(points[second])<spacing*1.035)bonds.push([first,second]);
+  }
+  bondBatch=instances(crystal,new THREE.CylinderGeometry(.033,.033,1,8),
+   physical(0x809ac7,.36,.34),bonds.length);
+ }
+ const positions=points.map(()=>vec()),scales=new Float32Array(count);
+ const axisY=vec(0,1,0),quaternion=new THREE.Quaternion(),delta=vec(),middle=vec(),offset=vec();
+ let currentPhase=phaseTarget;
+ anchors=[vec(-1.5,1,.3),vec(1.5,.5,.4),vec(-1,-1.4,.1)];
+ chips([["Solid packing",packing==="other"?"Model":packing.toUpperCase(),"#b9a8ff"],
+  ["Phase",title(["solid","liquid","gas"][phaseTarget]),"#7be6ef"],
+  ["Melting point",format(element.mp),"#ffaaa5"]]);
+ $("explanation").textContent=`${packingNames[packing]||packingNames.other}. `+
+  (element.mp==null&&element.bp==null?
+   "Transition temperatures are unavailable. The room-temperature state is shown.":
+   "Move the temperature slider to compare phases. The arrangement and motion are illustrative, not a molecular simulation.")+
+  (element.mp==null||element.bp==null?" Missing transitions are not inferred.":"");
+ return (time,dt,pose=false,autoPhase=null)=>{
+  const target=autoPhase??phaseTarget;
+  currentPhase=pose?target:mix(currentPhase,target,1-Math.exp(-dt*4.8));
+  const melted=ease(currentPhase),vapor=ease(currentPhase-1);
+  const growth=pose?2.2:time;
+  for(const item of data){
+   const {index,point,liquid,gas,phase,speed}=item;
+   const birth=ramp(growth,item.delay,item.delay+.65);
+   const position=positions[index];
+   const angle=time*speed+phase;
+   position.copy(point).lerp(liquid,melted);
+   const flow=.19*melted;
+   position.x+=flow*Math.sin(angle*1.6);
+   position.y+=flow*Math.cos(angle*1.4);
+   position.z+=flow*Math.sin(angle*1.25+1.2);
+   if(vapor>0){
+    const radius=gas.length();
+    const azimuth=Math.atan2(gas.z,gas.x)+time*speed*.49;
+    const latitude=Math.asin(gas.y/radius)+.27*Math.sin(angle);
+    offset.set(radius*Math.cos(latitude)*Math.cos(azimuth),radius*Math.sin(latitude),
+     radius*Math.cos(latitude)*Math.sin(azimuth));
+    position.lerp(offset,vapor);
+   }
+   position.addScaledVector(item.axis,.018*Math.sin(time*6.4+phase)*(1-vapor));
+   position.multiplyScalar(.52+.48*birth);
+   const size=atomRadius*birth*(1-.22*melted-.18*vapor);
+   scales[index]=birth;
+   if(molecular){
+    offset.copy(item.axis).multiplyScalar(size*.89);
+    place(atoms,index*2,middle.copy(position).add(offset),size);
+    place(atoms,index*2+1,middle.copy(position).sub(offset),size);
+   }else place(atoms,index,position,size);
+  }
+  atoms.instanceMatrix.needsUpdate=true;
+  if(bondBatch){
+   bonds.forEach(([first,second],index)=>{
+    delta.subVectors(positions[second],positions[first]);const length=delta.length();
+    middle.copy(positions[first]).lerp(positions[second],.5);
+    quaternion.setFromUnitVectors(axisY,delta.normalize());
+    const amount=(1-melted)*Math.min(scales[first],scales[second]);
+    offset.set(amount,length*amount,amount);
+    place(bondBatch,index,middle,offset,quaternion);
+   });
+   bondBatch.instanceMatrix.needsUpdate=true;
+  }
+  shadow.material.opacity=1-vapor;
+  shadow.visible=vapor<.85;
+ };
+}
+
+
+// Magnetism lives in ./magnetism.js (separate module so Particle's rebuild can replace it cleanly).
+const {makeMagnet}=createMagnetism({THREE,RoundedBoxGeometry,TAU,PI,vec,mix,ramp,random,gaussian,direction,physical,mesh,group,instances,place,contact,chips,$,families,
+ element:()=>element,fieldStrength:()=>fieldStrength,polarity:()=>polarity,compact:()=>compact,setAnchors:list=>{anchors=list}});
+
+function buildSample(){
+ if(cinema)return;
+ clear(sampleModel);
+ const [accent,metalness,roughness,finish]=families[element.cat];
+ const phase=element.phase;
+ const color=new THREE.Color(accent).lerp(new THREE.Color(0xb6c4d5),metalness*.82);
+ if(element.sym==="C")color.set(0x38445c);
+ const material=physical(color,metalness,roughness,{clearcoat:.31,envMapIntensity:.78});
+ const base=mesh(sampleModel,new THREE.CylinderGeometry(1.37,1.49,.17,80),
+  physical(0x334666,.71,.32));
+ base.position.y=-.82;
+ const rim=mesh(sampleModel,new THREE.TorusGeometry(1.36,.026,10,96),physical(0xa0b5d0,.86,.25));
+ rim.rotation.x=PI/2;rim.position.y=-.73;
+ contact(sampleModel,-.94,4.8,3.8);
+ if(phase==="gas"||phase==="liquid"){
+  const glass=physical(0xb7d7f3,.04,.13,{transparent:true,opacity:.2,
+   depthWrite:false,side:THREE.DoubleSide,clearcoat:.92});
+  const profile=[[.04,-.69],[.73,-.69],[.84,-.62],[.88,-.48],[.88,.48],
+   [.83,.63],[.64,.76],[.34,.9],[.31,1.08],[.36,1.1],[.36,1.18],[.28,1.18],
+   [.26,1.07],[.27,.9],[.58,.71],[.76,.56],[.8,.44],[.8,-.45],[.74,-.56],[.04,-.58]];
+  mesh(sampleModel,new THREE.LatheGeometry(profile.map(pair=>new THREE.Vector2(...pair)),64),glass);
+  const lid=mesh(sampleModel,new THREE.CylinderGeometry(.37,.37,.13,48),
+   physical(0xa8b9cf,.84,.24));lid.position.y=1.24;
+  if(phase==="gas"){
+   const molecules=instances(sampleModel,smallSphere,
+    physical(accent,.08,.22,{transparent:true,opacity:.64}),40);
+   for(let index=0;index<40;index++){
+    const angle=random()*TAU,radius=Math.sqrt(random())*.7;
+    place(molecules,index,vec(radius*Math.cos(angle),random()*.99-.48,radius*Math.sin(angle)),.035+random()*.022);
+   }
+   molecules.instanceMatrix.needsUpdate=true;
+  }else{
+   const liquid=mesh(sampleModel,new THREE.CylinderGeometry(.79,.775,.68,64),
+    physical(color,metalness,.17,{clearcoat:.9}));
+   liquid.position.y=-.22;
+   const meniscus=mesh(sampleModel,new THREE.TorusGeometry(.765,.025,8,64),material);
+   meniscus.rotation.x=PI/2;meniscus.position.y=.12;
+  }
+ }else{
+  const chunk=new THREE.DodecahedronGeometry(1.05,1);
+  const attr=chunk.attributes.position;
+  for(let index=0;index<attr.count;index++){
+   const x=attr.getX(index),y=attr.getY(index),z=attr.getZ(index);
+   const displacement=1+.055*Math.sin(7*x+3*y)*Math.cos(6*z-2*x)+.033*Math.sin(11*y+4*z);
+   attr.setXYZ(index,x*displacement*1.11,Math.max(-.68,y*displacement*.85),z*displacement*.87);
+  }
+  chunk.computeVertexNormals();
+  material.flatShading=true;
+  const specimen=mesh(sampleModel,chunk,material);
+  specimen.position.y=-.02;specimen.rotation.y=.57;
+  if(metalness>.5){
+   const swatch=mesh(sampleModel,new RoundedBoxGeometry(.82,.17,.52,5,.045),
+    physical(color,.81,.24,{clearcoat:.18}));
+   swatch.position.set(.74,-.63,.75);swatch.rotation.y=-.44;
+  }
+ }
+ const appearance=phase==="gas"?"A gas at room temperature. The vessel and particles make the sample visible; the dots are not its actual color.":
+  phase==="liquid"?"A liquid at room temperature, shown in a glass vial.":
+  element.sym==="C"?"Carbon can form graphite, diamond and other structures. This dark specimen suggests graphite.":
+  `${finish}. This is a family-based material study, not a measured color sample.`;
+ $("materialDescription").textContent=appearance;
+ $("facts").replaceChildren();
+ for(const fact of [`Room temperature: ${phase||"unknown"}`,`Melts: ${format(element.mp)}`,
+  `Boils: ${format(element.bp)}`])addText($("facts"),"span",fact);
+ renderSample();
+}
+
+const factories={bohr:makeBohr,cloud:makeCloud,phase:makePhase,magnet:makeMagnet};
+let updateModel=()=>{},cinematicScenes=[];
+function updateIdentity(){
+ const family=families[element.cat];
+ document.documentElement.style.setProperty("--accent",family[0]);
+ $("symbol").textContent=element.sym;$("family").textContent=element.cat;
+ $("elementName").textContent=element.name;
+ $("meta").textContent=`Z = ${element.z}  ·  Atomic mass ${element.mass} u`;
+ $("config").textContent=element.config;
+ $("shells").textContent=element.shells.join(" · ");
+ $("elementSelect").value=element.z;
+ tiles.forEach((tile,number)=>tile.setAttribute("aria-pressed",String(number===element.z)));
+ $("stage").setAttribute("aria-label",`${element.name}, ${mode} view. Drag to rotate; pinch or scroll to zoom.`);
+}
+function buildView(){
+ clear(model);cinematicScenes=[];localTime=0;
+ seed=element.z*991+17;
+ model.rotation.set(0,0,0);
+ $("temperatureControls").hidden=mode!=="phase";
+ $("magnetControls").hidden=mode!=="magnet";
+ document.querySelectorAll("#atomModes button").forEach(button=>
+  button.setAttribute("aria-pressed",String(button.dataset.mode===mode)));
+ if(cinema&&!paused){
+  for(const name of ["bohr","cloud","phase"]){
+   const root=group(model);
+   cinematicScenes.push({root,update:factories[name](root)});
+  }
+ }else updateModel=factories[mode](model);
+ viewportDirty=true;
+}
+function updateURL(){
+ if(cinema)return;
+ const url=new URL(location.href);
+ url.searchParams.set("el",element.sym);url.searchParams.set("mode",mode);
+ try{history.replaceState(null,"",url)}catch{}
+}
+function scrollToPanel(id){
+ $(id).scrollIntoView({behavior:motion.matches?"instant":"smooth",block:"start"});
+}
+function selectElement(index,scroll=false){
+ current=(index+elements.length)%elements.length;
+ element=elements[current];
+ updateIdentity();prepareTemperature();buildView();buildSample();resetCamera();updateURL();
+ if(scroll)scrollToPanel("atomPanel");
+}
+function setMode(next){
+ if(next===mode)return;
+ mode=next;updateIdentity();buildView();resetCamera();updateURL();
+}
+$("prev").onclick=()=>selectElement(current-1);
+$("next").onclick=()=>selectElement(current+1);
+$("elementSelect").onchange=event=>selectElement(elements.findIndex(item=>item.z===+event.target.value));
+$("back").onclick=()=>scrollToPanel("tablePanel");
+$("atomModes").addEventListener("click",event=>{
+ const button=event.target.closest("[data-mode]");if(button)setMode(button.dataset.mode);
+});
+$("temperature").oninput=updateTemperature;
+$("strength").oninput=event=>{
+ fieldStrength=+event.target.value/100;$("fieldValue").textContent=`${event.target.value}%`;
+};
+$("flip").onclick=()=>{
+ polarity*=-1;
+ const colors=polarity>0?["#74e7ef","#ff9692"]:["#ff9692","#74e7ef"];
+ for(let index=0;index<2;index++){
+  labels[index].querySelector("strong").textContent=(index===0)===(polarity>0)?"S":"N";
+  labels[index].style.setProperty("--chip",colors[index]);
+  paths[index].setAttribute("stroke",colors[index]);tips[index].setAttribute("fill",colors[index]);
+ }
+};
+$("reset").onclick=resetCamera;
+function updatePause(){
+ $("pause").textContent=paused?"Play":"Pause";
+ $("pause").setAttribute("aria-pressed",String(paused));
+ $("pause").disabled=still;
+ controls.enableDamping=!paused;
+}
+$("pause").onclick=()=>{
+ if(still)return;
+ paused=!paused;updatePause();
+};
+motion.addEventListener("change",()=>{
+ paused=still||motion.matches;updatePause();buildView();resetCamera();
+});
+let interacting=false,lastInteraction=-10;
+controls.addEventListener("start",()=>{interacting=true});
+controls.addEventListener("end",()=>{interacting=false;lastInteraction=clockTime});
+function cinematicFrame(time,dt){
+ const cycle=(time%8)/8;
+ const section=cycle*3;
+ const selected=Math.floor(section)%3;
+ const fraction=section-Math.floor(section);
+ const blend=ramp(fraction,.74,1);
+ const spin=TAU*cycle;
+ camera.position.set(.32+.22*Math.sin(spin),.19+.085*Math.cos(spin),1)
+  .normalize().multiplyScalar(baseDistance*(.97+.03*Math.cos(spin)));
+ camera.lookAt(0,0,0);
+ cinematicScenes.forEach((item,index)=>{
+  const incoming=index===(selected+1)%3;
+  const weight=index===selected?1-blend:incoming?blend:0;
+  item.root.visible=weight>.0002;
+  if(!item.root.visible)return;
+  const size=ease(weight);
+  item.root.scale.setScalar(Math.max(.0001,size));
+  item.root.rotation.y=.2*Math.sin(spin)+.36*(incoming?1-weight:weight-1);
+  const local=((section-index+3)%3)*8/3;
+  if(index===0)item.update(2.4*Math.sin(spin),dt,true);
+  if(index===1)item.update(3*Math.sin(spin),dt,true);
+  if(index===2){
+   const growth=incoming?fraction*.42:local+.38;
+   item.update(growth,dt,false,0);
+  }
+ });
+}
+let lastFrame=performance.now();
+function frame(now){
+ const dt=Math.min(.05,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
+ if(!paused){clockTime+=dt;localTime+=dt}
+ if(cinema&&!paused){
+  cinematicFrame(clockTime,dt);
+ }else{
+  controls.autoRotate=!paused&&!interacting&&clockTime-lastInteraction>3;
+  controls.autoRotateSpeed=.34;controls.update(dt);
+  const pose=paused||still;
+  const time=pose&&localTime===0?2.25:localTime;
+  updateModel(time,dt,pose);
+ }
+ renderer.setRenderTarget(null);renderer.render(scene,camera);
+ drawLeaders();
+ requestAnimationFrame(frame);
+}
+function fitTileName(tile){
+ const label=tile.querySelector("span");
+ if(!label||!tile.clientWidth)return;
+ const room=tile.clientWidth-4;
+ label.classList.remove("fit1","fit2","fit3");
+ for(const step of ["fit1","fit2","fit3"]){
+  if(label.scrollWidth<=room)return;
+  label.classList.add(step);
+ }
+}
+function fitTileNames(){tiles.forEach(fitTileName)}
+window.addEventListener("resize",fitTileNames,{passive:true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTileNames);
+fitTileNames();
+resize();updateIdentity();prepareTemperature();buildView();buildSample();updatePause();
+const observer=new ResizeObserver(()=>resize());
+observer.observe($("viewport"));
+if(!cinema)observer.observe($("sample"));
+window.addEventListener("resize",resize,{passive:true});
+if(!cinema&&(params.has("el")||params.has("mode"))){
+ requestAnimationFrame(()=>$("atomPanel").scrollIntoView({behavior:"instant",block:"start"}));
+}
+frame(performance.now());
+</script>
+<script>
+(function(){
+ if(window.parent===window||document.documentElement.classList.contains("cinema"))return;
+ let last=0;
+ const send=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(h!==last){last=h;parent.postMessage({elementViewerHeight:h},"*")}};
+ addEventListener("load",send);addEventListener("resize",send,{passive:true});
+ if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);
+ setInterval(send,700);
+})();
+</script>
+</body>
+</html>
