@@ -1,5 +1,7 @@
 # Inside the Atom
 
+![How Atoms Work](og.png)
+
 Intro chemistry · atom structure → nucleus → quarks → Standard Model atlas.
 
 **Live:** https://seethesystems.com/how-atoms-work/
